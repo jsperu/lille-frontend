@@ -66,9 +66,14 @@ gulp.task('fonts', function () {
         .pipe(gulp.dest('./public/assets/fonts'));
 });
 
-gulp.task('build', ['styles', 'images', 'scripts', 'fonts']);
+gulp.task('docs', function () {
+    gulp.src('docs/**/*')
+        .pipe(gulp.dest('./public/docs'));
+});
 
-gulp.task('default', ['styles', 'images', 'scripts', 'fonts', 'browser-sync'], function(){
+gulp.task('build', ['styles', 'images', 'scripts', 'fonts', 'docs']);
+
+gulp.task('default', ['styles', 'images', 'scripts', 'fonts', 'docs', 'browser-sync'], function(){
   gulp.watch("src/sass/**/*.scss", ['styles']);
   gulp.watch("src/js/**/*.js", ['scripts']);
   gulp.watch("public/*.html", ['bs-reload']);
