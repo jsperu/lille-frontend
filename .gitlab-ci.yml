@@ -1,16 +1,20 @@
-image: node:4.2.2
+image: node:latest
 
-pages:
-  cache:
-    paths:
-    - node_modules/
+cache:
+  paths:
+  - node_modules/
 
-  script:
-  - npm install gulp 
+before_script:
+  - npm install -g gulp 
   - npm install
+
+stages:
+  - build_deploy
+
+build:
+  script:
   - gulp build
-  artifacts:
-    paths:
+  paths:
     - public
   only:
     - master
