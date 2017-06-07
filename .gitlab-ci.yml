@@ -8,14 +8,10 @@ pages:
   before_script:
     - npm install -g gulp 
     - npm install
-
-  stages:
-    - build_deploy
-
-  build:
-    script:
-    - gulp build
+  script:
+  - gulp build
+  artifacts:
     paths:
       - public
-    only:
-      - master
+  only:
+    - master
