@@ -14,7 +14,7 @@ var browserSync = require('browser-sync');
 gulp.task('browser-sync', function() {
   browserSync({
     server: {
-       baseDir: "./"
+       baseDir: "./public"
     }
   });
 });
@@ -24,9 +24,9 @@ gulp.task('bs-reload', function () {
 });
 
 gulp.task('images', function(){
-  gulp.src('src/images/**/*')
+  gulp.src('src/img/**/*')
     .pipe(cache(imagemin({ optimizationLevel: 3, progressive: true, interlaced: true })))
-    .pipe(gulp.dest('assets/img/'));
+    .pipe(gulp.dest('public/assets/img/'));
 });
 
 gulp.task('styles', function(){
@@ -38,10 +38,10 @@ gulp.task('styles', function(){
     }}))
     .pipe(sass())
     .pipe(autoprefixer('last 2 versions'))
-    .pipe(gulp.dest('assets/css/'))
+    .pipe(gulp.dest('public/assets/css/'))
     .pipe(rename({suffix: '.min'}))
     .pipe(minifycss())
-    .pipe(gulp.dest('assets/css/'))
+    .pipe(gulp.dest('public/assets/css/'))
     .pipe(browserSync.reload({stream:true}))
 });
 
@@ -54,15 +54,22 @@ gulp.task('scripts', function(){
     }}))
     .pipe(concat('main.js'))
     .pipe(babel())
-    .pipe(gulp.dest('assets/js/'))
+    .pipe(gulp.dest('public/assets/js/'))
     .pipe(rename({suffix: '.min'}))
     .pipe(uglify())
-    .pipe(gulp.dest('assets/js/'))
+    .pipe(gulp.dest('public/assets/js/'))
     .pipe(browserSync.reload({stream:true}))
 });
 
-gulp.task('default', ['browser-sync'], function(){
+gulp.task('fonts', function () {
+    gulp.src('src/fonts/**/*')
+        .pipe(gulp.dest('./public/assets/fonts'));
+});
+
+gulp.task('build', ['styles', 'images', 'scripts', 'fonts']);
+
+gulp.task('default', ['styles', 'images', 'scripts', 'fonts', 'browser-sync'], function(){
   gulp.watch("src/sass/**/*.scss", ['styles']);
   gulp.watch("src/js/**/*.js", ['scripts']);
-  gulp.watch("*.html", ['bs-reload']);
+  gulp.watch("public/*.html", ['bs-reload']);
 });

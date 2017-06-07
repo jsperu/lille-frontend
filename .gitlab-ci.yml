@@ -4,9 +4,13 @@ pages:
   cache:
     paths:
     - node_modules/
+
   script:
-  - npm install gulp -g
+  - npm install gulp 
   - npm install
-  - gulp
+  - gulp build
+  artifacts:
+    paths:
+    - public
   only:
     - master
