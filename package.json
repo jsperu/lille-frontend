@@ -8,7 +8,7 @@
     "sass": "^1.26.2"
   },
   "scripts": {
-    "dev": "parcel --port 8000 watch src/index.html -d public",
+    "dev": "parcel --port 8000 watch src/index.html -d dev",
     "build": "parcel build src/index.html -d public --public-url ./",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
