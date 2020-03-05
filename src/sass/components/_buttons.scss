@@ -1,4 +1,4 @@
-button,.button{
+.button{
   cursor:pointer;
   font-family:inherit;
   font-weight:bold;
@@ -55,7 +55,7 @@ button,.button{
 }
 
 
-&:active{-webkit-box-shadow:0 1px 0 rgba(0,0,0,0.2) inset;box-shadow:0 1px 0 rgba(0,0,0,0.2) inset}
+//&:active{-webkit-box-shadow:0 1px 0 rgba(0,0,0,0.2) inset;box-shadow:0 1px 0 rgba(0,0,0,0.2) inset}
 
 @media only screen and (min-width: 768px){
     button,.button{display:inline-block}
