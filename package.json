@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "parcel --port 8000 watch src/index.html -d public",
-    "build": "parcel build src/index.html -d public",
+    "build": "parcel build src/index.html -d public --public-url ./",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
