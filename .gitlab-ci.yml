@@ -4,12 +4,10 @@ pages:
   cache:
     paths:
     - node_modules/
-
   before_script:
-    - npm install -g gulp 
     - npm install
   script:
-  - gulp build
+  - npm run build
   artifacts:
     paths:
       - public
