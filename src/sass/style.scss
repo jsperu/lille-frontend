@@ -7,6 +7,7 @@
 @import "components/portfolio";
 @import "components/experience";
 @import "components/divers";
+@import "components/skills";
 
 body {
   background: #fff;
@@ -103,10 +104,10 @@ ul li ul li {
 .superbig {
   display: block;
   margin: 0 auto;
-  width: 150px;
-  height: 150px;
-  line-height: 150px;
-  font-size: 80px;
+  width: 100px;
+  height: 100px;
+  line-height: 100px;
+  font-size: 60px;
   color: #fff;
   text-align: center;
   display: block;
@@ -130,6 +131,19 @@ ul li ul li {
 .input {
   border: 1px solid rgb(177, 177, 177);
   width: 100%;
+  margin: .5rem 0;
   padding: 1rem;
   border-radius: 3px;
+}
+
+.contact {
+  padding: 1rem;
+}
+
+.success {
+  font-size: 1.5rem;
+}
+
+.full {
+  width: 100%;
 }
