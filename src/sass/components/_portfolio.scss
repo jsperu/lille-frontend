@@ -8,6 +8,7 @@
   max-width: 1920px;
   position: relative;
   transition: background-size 1s;
+  clip-path: polygon(0% 15%, 100% 0%, 100% 85%, 0% 100%);
 
   &:hover {
     background-size: 55%;

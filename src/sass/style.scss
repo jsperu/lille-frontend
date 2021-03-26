@@ -107,12 +107,24 @@ ul li ul li {
   width: 100px;
   height: 100px;
   line-height: 100px;
-  font-size: 60px;
+  font-size: 40px;
   color: #fff;
   text-align: center;
   display: block;
   background: $secondary;
   border-radius: 50%;
+
+  &.blue {
+    background: $blue;
+  }
+  &.orange {
+    background: $orange;
+  }
+
+  &.dark {
+    background: $primary;
+  }
+
 }
 
 .lighter {
