@@ -2,15 +2,7 @@
   <section class="content contact" >
     <article class="row" >
       <h2><span>Contact</span></h2>
-      <div v-show="success">
-        <p class="center success">Merci pour votre message !<br>
-          Nous vous répondrons dans les plus brefs délais</p>
-        <div class="center">
-          <router-link to="/" class="large button center">Retour au site</router-link>
-        </div>
-      </div>
-      <form v-show="!success"
-            class="form"
+      <form class="form"
             method="post"
             name="contactForm"
             data-netlify="true"
@@ -47,10 +39,8 @@ export default {
   name: 'Contact',
   data () {
     return {
-      formData: {},
       emailAdress : "",
-      emailMessage : "",
-      success : false
+      emailMessage : ""
     }
   },
   methods: {
@@ -77,8 +67,6 @@ export default {
       ).then(() => {
         this.$router.push('/contact-ok')
       });
-      // this.success = true
-      // this.$router.push('/contact-ok')
     }
   }
 }
