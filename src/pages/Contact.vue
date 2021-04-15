@@ -28,6 +28,8 @@
 </style>
 
 <script>
+import axios from "axios";
+
 export default {
   name: 'Contact',
   data () {
@@ -37,8 +39,24 @@ export default {
     }
   },
   methods: {
+    encode (data) {
+      return Object.keys(data)
+          .map(
+              key => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`
+          )
+          .join("&");
+    },
     handleSubmit () {
-      this.$router.push('contact-ok')
+          axios.post("/contact",{
+            "form-name": "contact",
+            ...this.form
+          })
+          .then(() => {
+            this.$router.push('contact-ok')
+          })
+          .catch(() => {
+            this.$router.push('contact-ok')
+          })
     }
   }
 }
