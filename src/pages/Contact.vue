@@ -2,14 +2,14 @@
   <section class="content contact" >
     <article class="row" >
       <h2><span>Contact</span></h2>
-      <div v-if="success">
+      <div v-show="success">
         <p class="center success">Merci pour votre message !<br>
           Nous vous répondrons dans les plus brefs délais</p>
         <div class="center">
           <router-link to="/" class="large button center">Retour au site</router-link>
         </div>
       </div>
-      <form v-if="!success"
+      <form v-show="!success"
             class="form"
             method="post"
             name="contactForm"
