@@ -1,9 +1,0 @@
-.skills-column {
-    flex-basis: 25%;
-    @include media("<=desktop") {
-        flex-basis: 50%;
-   }
-    @include media("<=tablet") {
-        flex-basis: 100%;
-   }
-}

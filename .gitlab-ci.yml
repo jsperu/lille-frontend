@@ -1,15 +1,11 @@
-image: node:latest
-
-pages:
-  cache:
-    paths:
-    - node_modules/
-  before_script:
-    - npm install
+pages: # the job must be named pages
+  image: node:latest
+  stage: deploy
   script:
-  - npm run build
+    - npm install
+    - npm run build
   artifacts:
     paths:
-      - public
+      - public # artifact path must be /public for GitLab Pages to pick it up
   only:
-    - master
+    - refonte-vue

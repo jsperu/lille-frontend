@@ -1,16 +1,21 @@
 {
   "name": "jsperu",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "jsperu-cv",
-  "dependencies": {},
-  "devDependencies": {
-    "parcel-bundler": "^1.12.4",
-    "sass": "^1.26.2"
-  },
   "scripts": {
-    "dev": "parcel --port 8000 watch src/*.html -d dev",
-    "build": "parcel build src/*.html -d public --public-url ./",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.0.5",
+    "vue-router": "4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^1.2.1",
+    "@vue/compiler-sfc": "^3.0.5",
+    "sass": "^1.32.8",
+    "vite": "^2.1.5"
   },
   "repository": {
     "type": "git",
