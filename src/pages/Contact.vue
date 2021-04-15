@@ -3,7 +3,7 @@
     <article class="row">
       <h2><span>Contact</span></h2>
 
-      <form class="form" name="contact"  netlify action="/contact-success">
+      <form class="form" name="contact"  data-netlify="true" data-netlify-honeypot="bot-field" action="/contact-ok">
         <p>
           <label class="label">Votre Email:</label><br>
           <input type="email" name="email" class="input" required/>

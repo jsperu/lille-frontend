@@ -1,7 +1,7 @@
 import { createWebHistory, createRouter } from "vue-router";
 import Home from "../pages/Home.vue";
 import Contact from "../pages/Contact.vue";
-import ContactSuccess from "../pages/ContactSuccess.vue";
+import Success from "../pages/Success.vue";
 
 const routes = [
     {
@@ -15,9 +15,9 @@ const routes = [
         component: Contact,
     },
     {
-        path: "/contact-success",
-        name: "ContactSuccess",
-        component: ContactSuccess,
+        path: "/contact-ok",
+        name: "Success",
+        component: Success,
     },
 ];
 

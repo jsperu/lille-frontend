@@ -73,7 +73,7 @@
             Employeur : CommePromis (agence de communication)<br>
             Cambrai<br>
             <span class="points">...</span><br><br>
-            <a class="button" href="../docs/cv_jsperu_2021.pdf">La suite sur le CV</a>
+            <a class="button" href="../cv_jsperu_2021.pdf">La suite sur le CV</a>
           </li>
         </ul>
       </div>
