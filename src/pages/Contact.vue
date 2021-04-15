@@ -2,8 +2,11 @@
   <section class="content contact">
     <article class="row">
       <h2><span>Contact</span></h2>
-<!--      Test contactForm-->
-      <form class="form" name="contactForm" @submit.prevent="handleSubmit" >
+      <form class="form"
+            name="contactForm"
+            method="post"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field" >
         <input type="hidden" name="subject" />
         <input type="hidden" name="form-name" value="contactForm" />
         <p>
@@ -39,7 +42,7 @@ export default {
   },
   methods: {
     handleSubmit () {
-      this.$router.push('/contact-ok')
+      // this.$router.push('/contact-ok')
     }
   }
 }
