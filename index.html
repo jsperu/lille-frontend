@@ -9,7 +9,7 @@
   </head>
   <body>
     <div class="wrapper" id="app"></div>
-    <form name="contactFormHTML"  netlify netlify-honeypot="bot-field" hidden id="contactForm" action="/contact-ok">
+    <form name="contactFormHTML"  method="post" data-netlify="true" data-netlify-honeypot="bot-field" hidden id="contactFormHTML" action="/contact-ok">
         <input type="email" name="email" id="contactFormAdress" value=""/>
         <textarea name="message" id="contactFormMsg" value=""></textarea>
     </form>
