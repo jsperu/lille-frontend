@@ -3,7 +3,7 @@
     <article class="row">
       <h2><span>Contact</span></h2>
 
-      <form class="form" name="contactForm" method="post" data-netlify="true" data-netlify-honeypot="bot-field"  @submit.prevent="handleSubmit">
+      <form class="form" name="contactFormVue" method="post" data-netlify="true" @submit.prevent="handleSubmit" >
         <input type="hidden" name="subject" />
         <input type="hidden" name="form-name" value="contactForm" />
         <p>
@@ -38,25 +38,11 @@ export default {
     }
   },
   methods: {
-    encode(data) {
-      return Object.keys(data).map(key => encodeURIComponent((key) + '=' + encodeURIComponent(data[key])))
-      .join('&')
-    },
     handleSubmit () {
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded'},
-        body: this.encode({
-          'form-name' : 'contactForm',
-          ...this.formData
-        })
-      })
-      .then(() => {
-        this.formData = "";
-        this.$router.push('contact-ok')
-      })
-      .catch(error => alert(error))
-          console.log(this.emailAdress + this.emailMessage);
+      document.getElementById("contactFormAdress").value = this.emailAdress;
+      document.getElementById("contactFormMsg").value = this.emailMessage;
+      document.getElementById("contactFormHTML").submit();
+      this.$router.push('/contact-ok')
     }
   }
 }
