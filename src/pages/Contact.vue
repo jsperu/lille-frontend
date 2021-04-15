@@ -11,11 +11,10 @@
       </div>
       <form v-if="!success"
             class="form"
-            method="post"
             name="contactForm"
             data-netlify="true"
             data-netlify-honeypot="bot-field"
-            @submit.prevent="handleSubmit">
+            @submit="handleSubmit">
 <!--            @submit="this.$router.push('/contact-ok')"-->
         <input type="hidden" name="subject" />
         <input type="hidden" name="form-name" value="contactForm" />
