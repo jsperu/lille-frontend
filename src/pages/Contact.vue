@@ -2,10 +2,10 @@
   <section class="content contact">
     <article class="row">
       <h2><span>Contact</span></h2>
-
-      <form class="form" name="contactFormVue"  data-netlify="true" data-netlify-honeypot="bot-field" @submit.prevent="handleSubmit" >
+<!--      Test contactForm-->
+      <form class="form" name="contactForm" @submit.prevent="handleSubmit" >
         <input type="hidden" name="subject" />
-        <input type="hidden" name="form-name" value="contactFormVue" />
+        <input type="hidden" name="form-name" value="contactForm" />
         <p>
           <label class="label">Votre Email:</label><br>
           <input type="email" name="email" class="input" required v-model="emailAdress" maxlength="50" />
@@ -39,9 +39,6 @@ export default {
   },
   methods: {
     handleSubmit () {
-      document.getElementById("contactFormAdress").value = this.emailAdress;
-      document.getElementById("contactFormMsg").value = this.emailMessage;
-      document.getElementById("contactFormHTML").submit();
       this.$router.push('/contact-ok')
     }
   }
