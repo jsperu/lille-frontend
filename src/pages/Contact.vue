@@ -41,6 +41,8 @@
 </style>
 
 <script>
+import axios from "axios";
+
 export default {
   name: 'Contact',
   data () {
@@ -52,8 +54,28 @@ export default {
     }
   },
   methods: {
+    encode (data) {
+      return Object.keys(data)
+          .map(
+              key => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`
+          )
+          .join("&");
+    },
     handleSubmit () {
-      this.success = true
+      const axiosConfig = {
+        header: { "Content-Type": "application/x-www-form-urlencoded" }
+      };
+      axios.post(
+          "/",
+          this.encode({
+            "form-name": "contactForm",
+            ...this.form
+          }),
+          axiosConfig
+      ).then(() => {
+        this.$router.push('/contact-ok')
+      });
+      // this.success = true
       // this.$router.push('/contact-ok')
     }
   }
