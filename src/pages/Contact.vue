@@ -1,12 +1,21 @@
 <template>
-  <section class="content contact">
-    <article class="row">
+  <section class="content contact" >
+    <article class="row" >
       <h2><span>Contact</span></h2>
-      <form class="form"
+      <div v-if="success">
+        <p class="center success">Merci pour votre message !<br>
+          Nous vous répondrons dans les plus brefs délais</p>
+        <div class="center">
+          <router-link to="/" class="large button center">Retour au site</router-link>
+        </div>
+      </div>
+      <form v-if="!success"
+            class="form"
             name="contactForm"
-            method="post"
             data-netlify="true"
-            data-netlify-honeypot="bot-field" >
+            data-netlify-honeypot="bot-field"
+            @submit.prevent="handleSubmit">
+<!--            @submit="this.$router.push('/contact-ok')"-->
         <input type="hidden" name="subject" />
         <input type="hidden" name="form-name" value="contactForm" />
         <p>
@@ -37,11 +46,13 @@ export default {
     return {
       formData: {},
       emailAdress : "",
-      emailMessage : ""
+      emailMessage : "",
+      success : false
     }
   },
   methods: {
     handleSubmit () {
+      this.success = true
       // this.$router.push('/contact-ok')
     }
   }
