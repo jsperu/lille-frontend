@@ -69,6 +69,8 @@ export default {
           "/",
           this.encode({
             "form-name": "contactForm",
+            "email" : this.emailAdress,
+            "msg" : this.emailAdress,
             ...this.form
           }),
           axiosConfig
