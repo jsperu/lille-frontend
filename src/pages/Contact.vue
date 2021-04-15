@@ -15,7 +15,7 @@
             name="contactForm"
             data-netlify="true"
             data-netlify-honeypot="bot-field"
-            @submit="handleSubmit">
+            @submit.prevent="handleSubmit">
 <!--            @submit="this.$router.push('/contact-ok')"-->
         <input type="hidden" name="subject" />
         <input type="hidden" name="form-name" value="contactForm" />
