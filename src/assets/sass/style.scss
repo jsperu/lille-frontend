@@ -1,0 +1,67 @@
+@import "base/import_fonts";
+
+body {
+  background: #fff;
+  font-family: "OpenSansRegular", Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.row {
+  max-width: 62.5em;
+  margin: 0 auto;
+  width: 100%;
+  display : flex;
+  flex-wrap : wrap;
+  justify-content: center;
+  h2 {
+    flex-basis: 100%;
+    flex : 0 0 100%
+  }
+}
+
+.column, .columns {
+  position: relative;
+  padding-left: .9375em;
+  padding-right: .9375em;
+}
+
+article {
+  margin: 0 auto;
+  padding: 30px 0;
+}
+
+.square {
+  font-size: 1rem;
+
+  li {
+    font-size: 14px;
+  }
+}
+
+.center {
+  text-align: center;
+}
+
+.lighter {
+  background: #f1f1f2;
+}
+
+.input {
+  border: 1px solid rgb(177, 177, 177);
+  width: 100%;
+  margin: .5rem 0;
+  padding: 1rem;
+  border-radius: 3px;
+}
+
+.full {
+  width: 100%;
+}
