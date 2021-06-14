@@ -3,7 +3,7 @@
     <article class="row">
       <router-link to="/">
         <h1 class="header-title columns" id="title">JS <b>PERU</b><br>
-          <span>Chef de Projet / Product Owner</span>
+          <span>Dév Front-End / Scrum Master</span>
         </h1>
       </router-link>
       <nav class="header-social columns" id="social">

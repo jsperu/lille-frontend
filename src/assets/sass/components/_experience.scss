@@ -19,7 +19,7 @@
 .square li span {
   font-weight: 600;
   font-size: 1.2em;
-  color: $primary;
+  color: var(--primary);
 }
 .square li .points {
   font-size: 50px;
