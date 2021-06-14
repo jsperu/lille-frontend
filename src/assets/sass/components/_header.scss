@@ -1,5 +1,5 @@
 header[role="banner"] {
-  background: white;
+  background: var(--page-background);
 
   article {
     display : flex;
@@ -20,7 +20,7 @@ header[role="banner"] {
 }
 
 .header-title {
-    color: $primary;
+    color: var(--primary);
     font-size: 2rem;
     line-height: 1.5rem;
     margin:0;
@@ -45,7 +45,7 @@ header[role="banner"] {
   }
 
   a:hover {
-    color: $primary;
+    color: var(--primary);
     -webkit-transform: rotate(60deg);
 
     i {
