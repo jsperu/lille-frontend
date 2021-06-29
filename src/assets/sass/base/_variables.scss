@@ -23,16 +23,16 @@ $white: $magnolia;
   --input-color: #1a1616;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background-color: #030315;
-    --page-background: #0b0b15;
-    --text-color: #ededed;
-    --primary: #fff;
-    --secondary: #2a9d8fff;
-    --secondary-darken : #1f756a;
-    --input-background: #04041d;
-    --input-border: #fff;
-    --input-color: #fff;
-  }
-}
+//@media (prefers-color-scheme: dark) {
+//  :root {
+//    --background-color: #030315;
+//    --page-background: #0b0b15;
+//    --text-color: #ededed;
+//    --primary: #fff;
+//    --secondary: #2a9d8fff;
+//    --secondary-darken : #1f756a;
+//    --input-background: #04041d;
+//    --input-border: #fff;
+//    --input-color: #fff;
+//  }
+//}
