@@ -11,7 +11,7 @@
           <li><strong>Poste :</strong> Développeur Front-End / Scrum Master</li>
           <li><strong>Statut :</strong> Freelance</li>
           <li><strong>Précedemment :</strong> Altima, SQLI...</li>
-          <li><strong>Clients :</strong> Auchan, AXA, ...</li>
+          <li><strong>Clients :</strong> Decathlon, Auchan, AXA, ...</li>
           <li><strong>Localisation :</strong> Lille</li>
           <li><strong>Expertise :</strong> HTML5 / CSS3 / Javascript, Vue.js</li>
           <li><strong>Skills :</strong> Best Practices, Optimisation, Performances</li>

@@ -10,7 +10,13 @@
       <div class="exp-list columns">
         <ul class="square">
 
-          <li><span class="date">Sept 2020 - aujourd'hui</span><br>
+          <li><span class="date">Aout 2021 - {{ today }}</span><br>
+            Consultant Front-End<br>
+            Freelance
+            Client : Decathlon
+          </li>
+
+          <li><span class="date">Sept 2020 - juillet 21</span><br>
             Chef de projet SI<br>
             En formation OpenClassrooms
           </li>
@@ -80,6 +86,11 @@
     </article>
   </section>
 </template>
+
+<script setup>
+import {format} from "date-fns";
+const today = format(new Date(), "dd-MM-yyyy");
+</script>
 
 <style lang="scss">
 @import "./src/assets/sass/components/experience";
