@@ -9,20 +9,23 @@
 
       <div class="exp-list columns">
         <ul class="timeline">
-          <li v-for="item in experience">
-            <div class="indicator" />
-            <span class="time">{{ item.time }}</span>
-            <span v-if="item.titre">Poste : {{ item.titre }}</span>
-            <span v-if="item.client">Client(s) :{{ item.client }}</span>
-            <span v-if="item.status">Statut : {{ item.status }}</span>
-          </li>
-
+          <template  v-for="item in exp" >
+            <li v-if="!item.hide">
+              <div class="indicator" />
+              <span class="time">{{ item.time }}</span>
+              <span v-if="item.titre">Poste : {{ item.titre }}</span>
+              <span v-if="item.client">Client(s) :{{ item.client }}</span>
+              <span v-if="item.status">Statut : {{ item.status }}</span>
+              {{ item.hide }}
+            </li>
+          </template>
           <li>
             ...
           </li>
         </ul>
 
-        <a class="button" href="./cv_jsperu_2021.pdf">La suite sur le CV</a>
+        <button class="button" type="button" @click="showAll(false)" v-if="show">En voir plus ...</button>
+        <button class="button" type="button" @click="showAll(true)" v-if="!show">En voir moins ...</button>
       </div>
     </article>
   </section>
@@ -30,6 +33,7 @@
 
 <script setup>
 import { format } from "date-fns";
+import { ref } from "vue";
 const today = format(new Date(), "dd-MM-yyyy");
 
 const experience = [
@@ -84,18 +88,31 @@ const experience = [
     titre: "Dev Front-End",
     client: "Auchan, AXA...",
     status: "CDI Altima°",
+    hide: true
   },
   {
     time: "2010-2011",
     titre: "Intégrateur, Web Designer",
     status: "CDI Axecibles°",
+    hide: true
   },
   {
     time: "2008-2010",
     titre: "Intégrateur, Web Designer",
     status: "CDI CommePromis",
+    hide: true
   },
 ];
+
+const exp = ref(experience);
+const show = ref(true);
+
+const showAll = (bool) => {
+  show.value = bool;
+  exp.value.forEach(item => {
+    if(item.hide !== undefined) item.hide = bool
+  });
+}
 </script>
 
 <style lang="scss">
@@ -110,6 +127,13 @@ const experience = [
     margin: 1rem 0;
     padding: 0 2rem;
     position: relative;
+
+    transition: 200ms linear;
+
+    &:hover {
+      transform: scale(1.2 , 1.2);
+      transform-origin: left;
+    }
 
     span {
       display: block;
@@ -126,6 +150,7 @@ const experience = [
   height: 1rem;
   background: mix($secondary, black, 50%);
   border-radius: 50%;
+  border: .2rem solid white;
   position: absolute;
   left: -.6rem;
   top: .4rem;
