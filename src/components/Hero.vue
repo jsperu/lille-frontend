@@ -9,14 +9,13 @@
       </div>
       <div class="hero-resume columns">
         <h2>En bref :</h2>
-        <ul>
-          Dev Front-End / Scrum master
+        <ul class="bref">
           <li v-for="(value, key) in exp">
-            <strong>{{ key }} :</strong> {{ value }}
+            <span>{{ key }} : </span>
+            {{ value }}
           </li>
         </ul>
-
-        <img :src="opquast" width="150" />
+        <img :src="opquast" width="150" alt="Opquast Badge"/>
       </div>
     </article>
   </section>
@@ -25,18 +24,24 @@
 <script setup>
 import opquast from "../assets/img/badge_avance.svg";
 const exp = {
-  Poste: "Dev Front-End / Scrum master",
-  Statut: "Freelance",
-  Clients: "Decathlon, Auchan, AXA,...",
-  Localisation: "Lille",
-  Expertise: "HTML5 / CSS3 / Javascript, Vue.js",
-  Frameworks: "VUE.js , Svelte, Astro, React...",
-  Skills: "Best Practices, Optimisation, Performances",
-  Formation: "Gestion de projet SI / OpenClassrooms ",
-  Certifié: "Opquast 2020",
+  "Poste": "Dev Front-End / Scrum master",
+  "Statut": "Freelance",
+  "Clients": "Decathlon, Auchan, AXA,...",
+  "Localisation": "Lille",
+  "Expertise": "HTML5 / CSS3 / Javascript, Vue.js",
+  "Frameworks": "VUE.js , Svelte, Astro, React...",
+  "Skills": "Best Practices, Optimisation, Performances",
+  "Formation": "Gestion de projet SI / OpenClassrooms ",
+  "Certification" : "Opquast 2020",
 };
 </script>
 
 <style lang="scss">
 @import "./src/assets/sass/components/hero";
+
+.bref {
+  span {
+    font-weight: 900;
+  }
+}
 </style>

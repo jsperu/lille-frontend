@@ -8,93 +8,21 @@
       </div>
 
       <div class="exp-list columns">
-        <ul class="square">
-          <li>
-            <span class="date">Aout 2021 - {{ today }}</span
-            ><br />
-            Consultant Front-End<br />
-            Freelance Client : Decathlon
+        <ul class="timeline">
+          <li v-for="item in experience">
+            <div class="indicator" />
+            <span class="time">{{ item.time }}</span>
+            <span v-if="item.titre">Poste : {{ item.titre }}</span>
+            <span v-if="item.client">Client(s) :{{ item.client }}</span>
+            <span v-if="item.status">Statut : {{ item.status }}</span>
           </li>
 
           <li>
-            <span class="date">Sept 2020 - juillet 21</span><br />
-            Chef de projet SI<br />
-            En formation OpenClassrooms
-          </li>
-
-          <li>
-            <span class="date">Mai 2020 - Aout 2020</span><br />
-            Puericulture, pizzas et certification Opquast <br />
-            Famille Peru :)
-          </li>
-
-          <li>
-            <span class="date">Oct 2018 - Avril 2020</span><br />
-            Développeur Front-End<br />
-            Freelance<br />
-            Client: Verspieren<br />
-            Lille<br />
-          </li>
-
-          <li>
-            <span class="date">Nov 2017 - sept 2018</span><br />
-            Développeur Front-End<br />
-            Freelance<br />
-            Client: Auchan<br />
-            Lille<br />
-          </li>
-
-          <li>
-            <span class="date">Mai 2017 - Nov 2017</span><br />
-            Développeur Front-End<br />
-            Freelance<br />
-            Clients: AXA (pour Altima°) / Leroy Merlin<br />
-            Lille<br />
-          </li>
-
-          <li>
-            <span class="date">Août 2016 - Mai 2017</span><br />
-            Développeur Front-End<br />
-            Freelance<br />
-            Client: Auchan<br />
-            Lille<br />
-          </li>
-
-          <li>
-            <span class="date">Mars 2016 - Août 2016</span><br />
-            Lead Developpeur Front-End<br />
-            Employeur :
-            <a href="https://www.sqli-digital-experience.com/">SQLI</a><br />
-            Roubaix<br />
-          </li>
-
-          <li>
-            <span class="date">2011 - Mars 2016</span><br />
-            Développeur Front-End<br />
-            Employeur : Altima°<br />
-            Clients : Auchan, AXA...<br />
-            <a href="https://www.accentureinteractive.fr/">Altima°</a><br />
-            Paris + Lille<br />
-          </li>
-
-          <li>
-            <span class="date">2010-2011</span><br />
-            Intégrateur, Web Designer<br />
-            Employeur : Axecibles<br />
-            Lille<br />
-          </li>
-
-          <li>
-            <span class="date">2008-2010</span><br />
-            Intégrateur, Web Designer<br />
-            Employeur : CommePromis (agence de communication)<br />
-            Cambrai<br />
-            <span class="points">...</span><br /><br />
-            <a class="button" href="../cv_jsperu_2021.pdf"
-              >La suite sur le CV</a
-            >
+            ...
           </li>
         </ul>
+
+        <a class="button" href="./cv_jsperu_2021.pdf">La suite sur le CV</a>
       </div>
     </article>
   </section>
@@ -106,15 +34,100 @@ const today = format(new Date(), "dd-MM-yyyy");
 
 const experience = [
   {
-    time: "",
-    titre: "",
-    status: "",
-    client: "",
-
-  }
-]
+    time: "Aout 2021 -" + today,
+    titre: "Consultant Front-End",
+    status: "Freelance",
+    client: "Decathlon",
+  },
+  {
+    time: "Sept 2020 - juillet 21",
+    titre: "Chef de projet SI",
+    status: "Formation OpenClassrooms",
+  },
+  {
+    time: "Mai 2020 - Aout 2020",
+    titre: "Puericulture, pizzas et certification Opquast",
+    client: "Famille Peru :)",
+  },
+  {
+    time: "Oct 2018 - Avril 2020",
+    titre: "Développeur Front-End",
+    status: "Freelance",
+    client: "Verspieren",
+  },
+  {
+    time: "Nov 2017 - sept 2018",
+    titre: "Dev Front-End",
+    client: "Auchan",
+    status: "Freelance",
+  },
+  {
+    time: "Mai 2017 - Nov 2017",
+    titre: "Dev Front-End",
+    client: "AXA (pour Altima°) / Leroy Merlin",
+    status: "Freelance",
+  },
+  {
+    time: "Août 2016 - Mai 2017",
+    titre: "Dev Front-End",
+    client: "Auchan",
+    status: "Freelance",
+  },
+  {
+    time: "Mars 2016 - Août 2016",
+    titre: "Lead Dev Front-End",
+    client: "SQLI",
+    status: "Freelance",
+  },
+  {
+    time: "2011 - Mars 2016",
+    titre: "Dev Front-End",
+    client: "Auchan, AXA...",
+    status: "CDI Altima°",
+  },
+  {
+    time: "2010-2011",
+    titre: "Intégrateur, Web Designer",
+    status: "CDI Axecibles°",
+  },
+  {
+    time: "2008-2010",
+    titre: "Intégrateur, Web Designer",
+    status: "CDI CommePromis",
+  },
+];
 </script>
 
 <style lang="scss">
 @import "./src/assets/sass/components/experience";
+
+.timeline {
+  border-left: 0.2rem solid $secondary;
+  padding: 0;
+
+  li {
+    display: block;
+    margin: 1rem 0;
+    padding: 0 2rem;
+    position: relative;
+
+    span {
+      display: block;
+      &.time {
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+.indicator {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  background: mix($secondary, black, 50%);
+  border-radius: 50%;
+  position: absolute;
+  left: -.6rem;
+  top: .4rem;
+}
 </style>

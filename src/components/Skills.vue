@@ -24,12 +24,11 @@
         <h3>Développement Front-End</h3>
         <ul class="square">
           <li>Développement d'interfaces utilisateurs</li>
-          <li>Vue.js enthousiaste</li>
-          <li>Préprocesseurs (SASS). Webpack</li>
-          <li>Task runners (GULP)</li>
+          <li>VUE.js enthousiaste</li>
+          <li>VITE, Rollup, Webpack</li>
+          <li>Svelte, Vue.js, React</li>
           <li>Java templating (Thymeleaf)</li>
           <li>Javascript templating (Mustache, Handlebars, Pug...)</li>
-          <li>Angular, Vue.js, React</li>
         </ul>
       </div>
 
