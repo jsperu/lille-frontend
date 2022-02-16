@@ -4,7 +4,7 @@
       <div class="hero-photo columns">
         <span class="img_left" id="avatar"></span>
         <a href="./cv_jsperu.pdf" class="large button" id="btn_CV"
-          >CV complet (2021)</a
+          >CV complet (2022)</a>
         >
       </div>
       <div class="hero-resume columns">
