@@ -4,6 +4,19 @@
       <h2><span>Compétences</span></h2>
 
       <div class="skills-column columns center">
+        <i class="icon_cogs superbig orange"></i>
+        <h3>Développement Front-End</h3>
+        <ul class="square">
+          <li>Développement d'interfaces utilisateurs</li>
+          <li>VUE.js enthousiaste</li>
+          <li>VITE, Rollup, Webpack</li>
+          <li>Svelte, Vue.js, React</li>
+          <li>Java templating (Thymeleaf)</li>
+          <li>Javascript templating (Mustache, Handlebars, Pug...)</li>
+        </ul>
+      </div>
+
+      <div class="skills-column columns center">
         <i class="icon_accessibility superbig"></i>
         <h3>Gestion de projet</h3>
         <ul class="square">
@@ -16,19 +29,6 @@
           <li>Methode agile</li>
           <li>AMAO / Product Owner</li>
           <li>UML</li>
-        </ul>
-      </div>
-
-      <div class="skills-column columns center">
-        <i class="icon_cogs superbig orange"></i>
-        <h3>Développement Front-End</h3>
-        <ul class="square">
-          <li>Développement d'interfaces utilisateurs</li>
-          <li>VUE.js enthousiaste</li>
-          <li>VITE, Rollup, Webpack</li>
-          <li>Svelte, Vue.js, React</li>
-          <li>Java templating (Thymeleaf)</li>
-          <li>Javascript templating (Mustache, Handlebars, Pug...)</li>
         </ul>
       </div>
 
@@ -46,8 +46,9 @@
 
       <div class="skills-column columns center">
         <i class="icon_screen superbig dark"></i>
-        <h3>Webdesign</h3>
+        <h3>WUX / UI</h3>
         <ul class="square">
+          <li>Design Systems</li>
           <li>Design de sites web</li>
           <li>Experience pro de webdesign</li>
           <li>Interêt pour l' UX</li>
