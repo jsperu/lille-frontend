@@ -42,7 +42,8 @@
     flex-basis: 33%;
     @include media(">=tablet") {
         display: flex;
-        flex-direction : column  
+        flex-direction : column;
+        margin: auto;
     }
 }
 
