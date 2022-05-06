@@ -10,6 +10,10 @@
       <div class="hero-resume columns">
         <h2>En bref :</h2>
         <ul class="bref">
+          <li>
+            <span>Situation : </span>
+            <span class="tag">En mission chez Decathlon</span>
+          </li>
           <li v-for="(value, key) in exp">
             <span>{{ key }} : </span>
             {{ value }}
@@ -43,5 +47,11 @@ const exp = {
   span {
     font-weight: 900;
   }
+}
+
+.tag {
+  background: $orange;
+  padding: .2rem .4rem;
+  border-radius: .3rem;
 }
 </style>
