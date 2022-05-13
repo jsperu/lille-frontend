@@ -45,7 +45,7 @@
 
       <div class="skills-column columns center">
         <i class="icon_screen superbig dark"></i>
-        <h3>WUX / UI</h3>
+        <h3>UX / UI</h3>
         <ul class="square">
           <li>Design Systems</li>
           <li>Design de sites web</li>
