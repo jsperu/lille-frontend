@@ -50,7 +50,7 @@ const experience = [
   },
   {
     time: "Mai 2020 - Aout 2020",
-    titre: "Puericulture, pizzas et certification Opquast",
+    titre: "Puériculture, pizzas et certification Opquast",
     client: "Famille Peru :)",
   },
   {

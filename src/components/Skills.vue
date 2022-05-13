@@ -24,9 +24,9 @@
           <li>Cahier des charges technique</li>
           <li>Benchmarking</li>
           <li>Etudes de faisabilité</li>
-          <li>Retroplanning</li>
+          <li>Rétroplanning</li>
           <li>Methode agile</li>
-          <li>AMAO / Product Owner</li>
+          <li>AMOA / Product Owner</li>
           <li>UML</li>
         </ul>
       </div>
@@ -37,7 +37,7 @@
         <ul class="square">
           <li>Interfaces HTML5 / CSS3 / JS</li>
           <li>Responsive design (Mobile/ Tablettes)</li>
-          <li>Accéssiblité & UX</li>
+          <li>Accessibilité & UX</li>
           <li>SASS / LESS</li>
           <li>Templating PHP et Java: TWIG, Thymeleaf, etc...</li>
         </ul>
@@ -50,8 +50,8 @@
           <li>Design Systems</li>
           <li>Design de sites web</li>
           <li>Experience pro de webdesign</li>
-          <li>Interêt pour l' UX</li>
-          <li>Interêt pour l'accessibilité</li>
+          <li>Intérêt pour l' UX</li>
+          <li>Intérêt pour l'accessibilité</li>
           <li>Création vectorielle</li>
           <li>Déclinaisons de chartes</li>
         </ul>
