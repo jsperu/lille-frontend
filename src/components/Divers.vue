@@ -1,8 +1,7 @@
 <template>
-  <section class="page content divers" data-speed="10" data-type="background">
+  <section class="page content divers flex-column flex-center" data-speed="10" data-type="background">
+    <h2>Divers</h2>
     <article class="row">
-      <h2>Divers</h2>
-
       <div class="big_icons">
         <div>
           <i class=" icon_vinyl"></i>

@@ -11,12 +11,28 @@ h1 b {
 }
 
 h2 {
-  color: $secondary;
-  font-family: "OpenSansLight";
-  font-size: 3em;
-  text-transform: uppercase;
+  color: $primary;
+  font-family: "OpenSansRegular";
+  font-size: 3rem;
+  line-height: 3.6rem;
+  //text-transform: uppercase;
   text-align: center;
-  transition: all 1s; 
+  transition: all 1s;
+  position: relative;
+  display: inline-block;
+
+  &:before {
+    content: "";
+    background: $secondary;
+    position: absolute;
+    left: -.5rem;
+    bottom: 0;
+    height: 1.4rem;
+    width: 100%;
+    z-index: -1;
+    opacity: .8;
+    transform: rotate(-3deg);
+  }
 
   @include media("<=tablet") {
       font-size: 2em;

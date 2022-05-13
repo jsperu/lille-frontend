@@ -1,8 +1,8 @@
 <template>
-  <section class="content exp">
-    <article class="row">
-      <h2>Expériences</h2>
+  <section class="content exp flex-column flex-center">
+    <h2>Expériences</h2>
 
+    <article class="row">
       <div class="exp-icon columns">
         <i class="icon_briefcase superbig"></i>
       </div>

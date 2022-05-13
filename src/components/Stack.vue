@@ -58,6 +58,8 @@ import linux from "../assets/img/linux-tux.svg";
 
 .icons {
   display: flex;
+  max-width: 100%;
+  overflow-x: auto;
 
   img {
     margin: 2rem;

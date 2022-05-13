@@ -1,8 +1,7 @@
 <template>
-  <section class="content skills">
+  <section class="content skills flex-column flex-center">
+    <h2>Compétences</h2>
     <article class="row">
-      <h2><span>Compétences</span></h2>
-
       <div class="skills-column columns center">
         <i class="icon_cogs superbig orange"></i>
         <h3>Développement Front-End</h3>
