@@ -8,6 +8,7 @@
         <ul class="square">
           <li>Développement d'interfaces utilisateurs</li>
           <li>VUE.js enthousiaste</li>
+          <li>Cypress</li>
           <li>VITE, Rollup, Webpack</li>
           <li>Svelte, Vue.js, React</li>
           <li>Java templating (Thymeleaf)</li>
