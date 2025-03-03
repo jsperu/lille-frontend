@@ -24,8 +24,8 @@
 <script setup>
 import opquast from "../assets/img/badge_avance.svg";
 const exp = [
-  { title: "Situation", value: "En mission chez Decathlon", tag: true },
-  { title: "Poste", value: "Dev Front-End / Scrum master" },
+  { title: "Situation", value: "Disponible !", tag: true },
+  { title: "Poste", value: "Dev Front-End" },
   { title: "Statut", value: "Freelance" },
   { title: "Clients", value: "Decathlon, Auchan, AXA,..." },
   { title: "Localisation", value: "Lille" },
