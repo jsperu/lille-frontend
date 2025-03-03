@@ -1,0 +1,262 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Jean-Sébastien Peru",
+    "label": "Développeur Front-End",
+    "image": "",
+    "email": "jsperu@ik.me",
+    "phone": "",
+    "url": "https://lille-frontend.dev",
+    "summary": "A completer , phrase d'accroche",
+    "location": {
+      "countryCode": "FR",
+      "address": "Lille"
+    },
+    "profiles": [
+      {
+        "network": "Linkedin",
+        "username": "jsperu",
+        "url": "https://www.linkedin.com/in/jsperu/"
+      },
+    ]
+  },
+  "work": [
+    {
+      "name": "Decathlon France",
+      "position": "Développeur front-end",
+      "startDate": "2021-08-31",
+      "endDate": "2025-02-22",
+      "highlights": [],
+      "summary": "BU Logistique - SI entrepôts de Decathlon =>Transformation WMS vers Spring/ Vue.js / REST\n- Développement Frontend (Vue.js 3 )\n- Déploiement et intégration continue (Github Actions, Docker, Kub)\n- Design System\n- Tests Front Cypress",
+      "url": "https://www.linkedin.com/company/decathlon/",
+      "location": "Croix, Hauts-de-France, France"
+    },
+    {
+      "name": "Verspieren",
+      "position": "Développeur front-end",
+      "startDate": "2018-10-31",
+      "endDate": "2020-04-30",
+      "highlights": [],
+      "summary": "- Refonte d'une app de gestion de parc assurance. Symfony 4 / Vue.js -> Développement from scratch du code Javascript, CSS et des template PHP (responsive, deploiement continu Gitlab, specs et gestion de projet sur Jira, au sein d'une équipe Agile Front/ Back )\n- Développement d'un prototype en Vue.js / Nuxt.js pour avant-vente\n- Refonte Theme application interne  (SASS / JS/ JSP) \n- Consulting / formation front-end des developpeurs",
+      "url": "https://www.linkedin.com/company/verspieren/",
+      "location": "Région de Lille, France"
+    },
+    {
+      "name": "Auchan Retail",
+      "position": "Développeur front-end",
+      "startDate": "2017-11-30",
+      "endDate": "2018-09-30",
+      "highlights": [],
+      "summary": "- Refonte front-end d'auchandrive.fr .\n- Javascript Vanilla / ES6 / Webpack, SASS, HTML Thymeleaf, SpringBoot\n- Du début du projet à sa mise en ligne",
+      "url": "https://www.linkedin.com/company/auchan/",
+      "location": "Villeneuve d'asq"
+    },
+    {
+      "name": "Leroy Merlin",
+      "position": "Développeur front-end",
+      "startDate": "2017-09-30",
+      "endDate": "2017-11-30",
+      "highlights": [],
+      "summary": "- Renfort sur le developpement frontend de leroymerlin.fr",
+      "url": "https://www.linkedin.com/company/leroy-merlin/",
+      "location": "Région de Lille, France"
+    },
+    {
+      "name": "AXA",
+      "position": "Développeur web front-end",
+      "startDate": "2017-05-31",
+      "endDate": "2017-09-30",
+      "highlights": [],
+      "summary": "Renfort Front-End sur applications web  métier du groupe AXA.\n- AngularJS \n- SASS, CSS3",
+      "url": "https://www.linkedin.com/company/axa/",
+      "location": "Région de Lille, France"
+    },
+    {
+      "name": "Auchan e-Commerce France",
+      "position": "Développeur Front-end",
+      "startDate": "2016-08-31",
+      "endDate": "2017-04-30",
+      "highlights": [],
+      "summary": "Développeur FrontEnd au sein d'une petite équipe agile sur technologie JAVA/Spring. En charge de l'intégration des templates (HTML/ Thymeleaf), du CSS (SASS) et du Javascript sur le nouveau site client du groupe Auchan.\nhttps://mon-compte.auchan.fr/\n\nFreelance. En portage salarial.",
+      "url": "https://www.linkedin.com/company/auchan/",
+      "location": "Lille"
+    },
+    {
+      "name": "HR Team Group",
+      "position": "Lead Développeur Front-end",
+      "startDate": "2016-04-30",
+      "endDate": "2016-07-31",
+      "highlights": [],
+      "summary": "En charge d'une équipe d'intégrateurs / developpeurs front-end de l'agence WAX Interactive Lille (SQLI Enterprise).\n- Consulting en avant-projet\n- Estimation de charges\n- Montage d'un plan de formation\n- Architecture FrontEnd\n- Dévelopement FrontEnd (technologie PHP, Wordrpress, Drupal...).\n\nCDI",
+      "url": "https://www.linkedin.com/company/hr-team-group/",
+      "location": "Roubaix"
+    },
+    {
+      "name": "altima°",
+      "position": "Développeur Front-end",
+      "startDate": "2011-09-30",
+      "endDate": "2016-03-31",
+      "highlights": [],
+      "summary": "Régie chez AXA et Auchan\n\nClient : AUCHAN E-Commerce International (2014-2016)\nDevellopement front-end du socle e-commerce international (Auchan Direct, Auchan Drive). Responsive mobile/ tablette/ desktop.\nTechnos: .SASS, GULP, JS.\nSur solution Hybris et app Android (Webviews)\n\nClient : AXA France (2011-2014)\nIngénieur Interfaces Riches\nExpert Best Practices. Optimisation. Methodologie\nIntégration HTML/CSS/Javascript. Design d'interfaces UI. Responsive mobile/ tablette/ desktop.\nSites web publics + applis métiers. Technos:, HTML4, HTML5, .NET, CMS et iOS\nAXA France Services : Nanterre (1 an) / Marcq en Baroeul (2 ans)\n\nCDI",
+      "url": ""
+    },
+    {
+      "name": "AXECIBLES",
+      "position": "Intégrateur / Web Designer",
+      "startDate": "2010-09-30",
+      "endDate": "2011-09-30",
+      "highlights": [],
+      "summary": "Design + Intégration de sites web pour PME. \nDirection artistique, ergonomie, intégration + choix technologiques (HTML + CSS + JS sur socle PHP)\n\nCDI",
+      "url": "https://www.linkedin.com/company/axecibles/"
+    },
+    {
+      "name": "Commepromis",
+      "position": "Web Designer",
+      "startDate": "2008-08-31",
+      "endDate": "2009-12-31",
+      "highlights": [],
+      "summary": "Au sein d'une micro agence de communication :\n- Intégration HTML/ CSS/ JS\n- Création graphique sur supports Print (Affiches, Logos, Publicités).\n- Webdesign (création graphique de sites web).\n- Webmastering (Joomla, Wordpress)\n\nCDD",
+      "url": "",
+      "location": "Cambrai"
+    },
+    {
+      "name": "Projectil'",
+      "position": "Chargé de communication",
+      "startDate": "2006-07-31",
+      "endDate": "2008-07-31",
+      "highlights": [],
+      "summary": "Au sein d'une association musicale (organisation de concerts / développement artistique).\n- Création graphique, supports de communication Print\n- Rédaction contenus de communication presse / web\n- Creation graphique Internet.\n- Intégration HTML/ CSS\n\nCDI",
+      "url": ""
+    },
+  ],
+  "volunteer": [],
+  "education": [
+    {
+      "institution": "OpenClassrooms",
+      "area": "Manager en systèmes d'information",
+      "studyType": "Bac +5",
+      "startDate": "2020-12-31",
+      "endDate": "2021-12-31",
+      "score": "",
+      "courses": []
+    },
+    {
+      "institution": "Université Lille 3",
+      "area": "IUP Métiers des Arts et de la Culture",
+      "studyType": "Maîtrise",
+      "startDate": "1998-12-31",
+      "endDate": "2003-12-31",
+      "score": "",
+      "courses": []
+    },
+    {
+      "institution": "Lycée Chatelet, Douai",
+      "area": "",
+      "studyType": "Bac S",
+      "startDate": "1997-12-31",
+      "endDate": "1997-12-31",
+      "score": "Mention bien",
+      "courses": []
+    }
+  ],
+  "awards": [],
+  "certificates": [
+    {
+      "name": "Maîtrise de la qualité en projet Web",
+      "issuer": "Opquast",
+      "endDate": "2025-08-31",
+      "startDate": "2020-08-31",
+      "url": "https://directory.opquast.com/fr/certificat/5HN4GQ/"
+    }
+  ],
+  "publications": [],
+  "skills": [
+    {
+      "name": "Vue.js",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "Nuxt",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "React",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "Svelte",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "TypeScript",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "JavaScript",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "CSS",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "HTML",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "Gestion de projet ",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "Webdesign",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "Méthodes agiles",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "Design System",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "Accessibilité W3C",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "Symfony",
+      "level": "",
+      "keywords": []
+    },
+  ],
+  "languages": [
+    {
+      "fluency": "Professional Working",
+      "language": "anglais"
+    },
+    {
+      "fluency": "Native Speaker",
+      "language": "francais"
+    }
+  ],
+  "interests": [],
+  "references": [],
+  "projects": [],
+  "meta": {
+    "version": "v1.0.0",
+    "canonical": "https://github.com/jsonresume/resume-schema/blob/v1.0.0/schema.json"
+  }
+}

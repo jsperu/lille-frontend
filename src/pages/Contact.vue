@@ -29,7 +29,7 @@
 </template>
 
 <style lang="scss">
-@import "./src/assets/sass/components/_contact";
+@use "@/assets/sass/components/_contact.scss";
 </style>
 
 <script>

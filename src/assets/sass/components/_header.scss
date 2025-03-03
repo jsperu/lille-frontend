@@ -1,3 +1,6 @@
+@use "../base/_variables.scss";
+@use "../base/_mq.scss";
+
 header[role="banner"] {
   background: var(--page-background);
 
@@ -5,9 +8,9 @@ header[role="banner"] {
     display : flex;
     align-items: center;
     padding: 1rem 0;
-    @include media("<=tablet") {
-        flex-direction : column
-    }
+    //@include media("<=tablet") {
+    //    flex-direction : column
+    //}
   }
 
   a {
@@ -27,10 +30,11 @@ header[role="banner"] {
     span {
       font-size: 12px;
       line-height: 12px;
-      font-family : 'OpenSansLightItalic';
+      font-family: "Open Sans", serif;
+      font-weight: 300;
     }
 
-    @include media( "<=tablet") {
+    @media( "<=tablet") {
       width: 100%;
       text-align: center;
       margin: 0;
@@ -46,10 +50,8 @@ header[role="banner"] {
 
   a:hover {
     color: var(--primary);
-    -webkit-transform: rotate(60deg);
 
     i {
-      -webkit-transform: rotate(70deg);
       transform: rotate(70deg);
     }
   }
