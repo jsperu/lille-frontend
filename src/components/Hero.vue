@@ -3,7 +3,7 @@
     <article class="row">
       <div class="hero-photo columns">
         <span class="img_left" id="avatar"></span>
-        <a href="../../docs/CV_JSPERU_2025.pdf" class="large button" id="btn_CV"
+        <a href="../../CV_JSPERU_2025.pdf" class="large button" id="btn_CV"
           >CV complet (2025)</a
         >
       </div>
