@@ -38,13 +38,13 @@ const today = format(new Date(), "dd-MM-yyyy");
 
 const experience = [
   {
-    time: "Aout 2021 -" + today,
-    titre: "Consultant Front-End",
+    time: "Aout 2021 - Février 2025",
+    titre: "Développeur Front-End",
     status: "Freelance",
     client: "Decathlon",
   },
   {
-    time: "Sept 2020 - juillet 21",
+    time: "Sept 2020 - Juillet 2021",
     titre: "Chef de projet SI",
     status: "Formation OpenClassrooms",
   },
@@ -116,7 +116,33 @@ const showAll = (bool) => {
 </script>
 
 <style lang="scss">
-@import "./src/assets/sass/components/experience";
+@use "sass:color";
+.exp-icon {
+  flex-basis: 33%;
+}
+
+.exp-list {
+  flex-basis: 66%;
+  text-align: left;
+}
+
+.square {
+  padding: 0;
+}
+.square li {
+  padding: 5px 0;
+  line-height: 1.3em;
+  display: block;
+}
+.square li span {
+  font-weight: 600;
+  font-size: 1.2em;
+  color: var(--primary);
+}
+.square li .points {
+  font-size: 50px;
+  margin-bottom: 40px;
+}
 
 .timeline {
   border-left: 0.2rem solid $secondary;
@@ -148,7 +174,7 @@ const showAll = (bool) => {
   display: block;
   width: 1rem;
   height: 1rem;
-  background: mix($secondary, black, 50%);
+  background: color.mix($secondary, black, 50%);
   border-radius: 50%;
   border: .2rem solid white;
   position: absolute;

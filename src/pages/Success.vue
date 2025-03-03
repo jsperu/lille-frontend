@@ -13,5 +13,10 @@
 </template>
 
 <style lang="scss">
-@import "./src/assets/sass/components/_contact";
+.contact {
+  padding: 1rem;
+}
+.success {
+  font-size: 1.5rem;
+}
 </style>

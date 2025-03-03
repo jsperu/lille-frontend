@@ -3,7 +3,7 @@
     <article class="row">
       <div class="hero-photo columns">
         <span class="img_left" id="avatar"></span>
-        <a href="./CV_JSPERU_2025.pdf" class="large button" id="btn_CV"
+        <a href="../../docs/CV_JSPERU_2025.pdf" class="large button" id="btn_CV"
           >CV complet (2025)</a
         >
       </div>
@@ -38,7 +38,79 @@ const exp = [
 </script>
 
 <style lang="scss">
-@import "./src/assets/sass/components/hero";
+@use "sass:color";
+
+.hero {
+  background-color: $primary;
+  min-height: 300px;
+  background-size: cover;
+  height: auto;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1920px;
+  position: relative;
+  clip-path: polygon(0% 5%, 100% 0%, 100% 95%, 0% 100%);
+  transition: background-color 1s;
+
+  &:hover {
+    background-color : color.adjust($primary, $lightness: -2%);
+  }
+
+  article {
+    text-align: left;
+  }
+
+  li {
+    color: #fff;
+    padding: 0.5em;
+    font-size: 14px;
+  }
+
+  h2 {
+    text-align: left;
+    color: #fff;
+  }
+}
+
+.hero-photo {
+  text-align: center;
+  flex-basis: 33%;
+  @include media(">=tablet") {
+    display: flex;
+    flex-direction : column;
+    margin: auto;
+  }
+}
+
+.hero-resume {
+  flex-basis: 66%;
+}
+
+#avatar {
+  display: block;
+  margin: 0 auto 20px;
+  background-size: 280px;
+  width: 200px;
+  height: 200px;
+  background-image: url(../assets/img/lomo.jpg);
+  background-repeat: no-repeat;
+  background-position: 75% 50%;
+  border-radius: 50%;
+}
+
+
+@media only screen and (max-width: 470px) {
+  #avatar {
+    margin: 0 auto;
+    float: none;
+  }
+
+  #btn_CV {
+    margin: 10px auto;
+    display: block;
+    font-size: 1rem;
+  }
+}
 
 .bref {
   .title {
