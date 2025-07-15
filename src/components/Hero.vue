@@ -3,8 +3,8 @@
     <article class="row">
       <div class="hero-photo columns">
         <span class="img_left" id="avatar"></span>
-        <a href="../../CV_JSPERU_2025_07_15.pdf" class="large button" id="btn_CV">CV (pdf)</a>
-        <a href="../../dc_jsperu.md" class="medium button alternate" id="btn_DC">Dossier de compétences</a>
+        <a href="../../CV_JSPERU.pdf" class="large button" id="btn_CV">CV (pdf)</a>
+        <a href="../../DC_JSPERU.pdf" class="medium button alternate" id="btn_DC">Dossier de compétences</a>
       </div>
       <div class="hero-resume columns">
         <h2>En bref :</h2>
