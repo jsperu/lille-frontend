@@ -24,9 +24,20 @@
     top: 2px;
     box-shadow: 0 6px color.adjust($secondary, $lightness: -10%);
   }
+
   &:focus, &:hover {
     background-color: color.adjust($secondary, $lightness: -10%);
     color:#fff
+  }
+
+  &.alternate{
+    background-color: $alternate;
+    box-shadow: 0 8px color.adjust($alternate, $lightness: -10%);
+  }
+
+  &.alternate:hover , &.alternate:focus{
+    box-shadow: 0 6px color.adjust($alternate, $lightness: -10%);
+    background-color: color.adjust($alternate, $lightness: -10%);
   }
 
   &.large {

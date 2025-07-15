@@ -3,7 +3,8 @@
     <article class="row">
       <div class="hero-photo columns">
         <span class="img_left" id="avatar"></span>
-        <a href="../../CV_JSPERU_2025_05_07.pdf" class="large button" id="btn_CV">CV complet (2025)</a>
+        <a href="../../CV_JSPERU_2025_07_15.pdf" class="large button" id="btn_CV">CV (pdf)</a>
+        <a href="../../dc_jsperu.md" class="medium button alternate" id="btn_DC">Dossier de compétences</a>
       </div>
       <div class="hero-resume columns">
         <h2>En bref :</h2>
@@ -23,15 +24,14 @@
 import opquast from "../assets/img/badge_avance.svg";
 const exp = [
   { title: "Situation", value: "Disponible !", tag: true },
-  { title: "Poste", value: "Dev Front-End" },
+  { title: "Poste", value: "Développeur Full-stack" },
   { title: "Statut", value: "Freelance" },
   { title: "Clients", value: "Decathlon, Auchan, AXA,..." },
   { title: "Localisation", value: "Lille" },
-  { title: "Expertise", value: "HTML5 / CSS3 / Javascript, Vue.js" },
-  { title: "Frameworks", value: "VUE.js , Svelte, Astro, React..." },
-  { title: "Skills", value: "Best Practices, Optimisation, Performances" },
-  { title: "Formation", value: "Gestion de projet SI / OpenClassrooms " },
-  { title: "Certification", value: "Opquast 2020" },
+  { title: "Expertise", value: "Frontend, UI" },
+  { title: "Frameworks", value: "VUE , Svelte, React..." },
+  { title: "Skills", value: "Best Practices, Optimisation, Accessibilité, Performances" },
+  { title: "Certification", value: "Opquast" },
 ];
 </script>
 
