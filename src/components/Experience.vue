@@ -38,6 +38,12 @@ const today = format(new Date(), "dd-MM-yyyy");
 
 const experience = [
   {
+    time: "Aout 2025 - Février 2026",
+    titre: "Développeur Full-stack",
+    status: "Freelance",
+    client: "Adeo",
+  },
+  {
     time: "Aout 2021 - Février 2025",
     titre: "Développeur Front-End",
     status: "Freelance",

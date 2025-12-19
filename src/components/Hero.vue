@@ -3,7 +3,7 @@
     <article class="row">
       <div class="hero-photo columns">
         <span class="img_left" id="avatar"></span>
-        <a href="../../CV_JSPERU.pdf" class="large button" id="btn_CV">CV (pdf)</a>
+        <a href="../../CV_JSPERU_12_25.pdf" class="large button" id="btn_CV">CV (pdf)</a>
         <a href="../../DC_JSPERU.pdf" class="medium button alternate" id="btn_DC">Dossier de compétences</a>
       </div>
       <div class="hero-resume columns">
@@ -23,10 +23,10 @@
 <script setup>
 import opquast from "../assets/img/badge_avance.svg";
 const exp = [
-  { title: "Situation", value: "Disponible !", tag: true },
+  { title: "Situation", value: "Dispo Fev 2026 !", tag: true },
   { title: "Poste", value: "Développeur Full-stack" },
   { title: "Statut", value: "Freelance" },
-  { title: "Clients", value: "Decathlon, Auchan, AXA,..." },
+  { title: "Clients", value: "Adeo, Decathlon, Auchan, AXA,..." },
   { title: "Localisation", value: "Lille" },
   { title: "Expertise", value: "Frontend, UI" },
   { title: "Frameworks", value: "VUE , Svelte, React..." },
