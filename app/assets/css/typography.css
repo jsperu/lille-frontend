@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Typography Classes - Playful Editorial Style
+   ========================================================================== */
+
+/* -------------------------------------------------------------------------
+   Base Typography
+   ------------------------------------------------------------------------- */
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* -------------------------------------------------------------------------
+   Title Classes
+   ------------------------------------------------------------------------- */
+
+/* Hero - Très grand, impact maximum */
+.title-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+/* XL - Gros statements */
+.title-xl {
+  font-family: var(--font-display);
+  font-size: var(--text-title-xl);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+/* LG - Titres de section */
+.title-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-title-lg);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+/* MD - Sous-sections */
+.title-md {
+  font-family: var(--font-display);
+  font-size: var(--text-title-md);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+/* SM - Cards, items */
+.title-sm {
+  font-family: var(--font-display);
+  font-size: var(--text-title-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+/* -------------------------------------------------------------------------
+   Accent Font (Serif Italic)
+   ------------------------------------------------------------------------- */
+.font-accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+}
+
+/* Accent inline - pour les mots en italique dans les titres */
+.title-hero .accent,
+.title-xl .accent,
+.title-lg .accent,
+.title-md .accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-primary);
+}
+
+/* -------------------------------------------------------------------------
+   Body Text
+   ------------------------------------------------------------------------- */
+.body-lg {
+  font-size: var(--text-body-lg);
+  line-height: 1.7;
+}
+
+.body {
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+.body-sm {
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.body-xs {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+/* -------------------------------------------------------------------------
+   Text Colors
+   ------------------------------------------------------------------------- */
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-secondary {
+  color: var(--color-secondary);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+/* -------------------------------------------------------------------------
+   Font Families
+   ------------------------------------------------------------------------- */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* -------------------------------------------------------------------------
+   Links
+   ------------------------------------------------------------------------- */
+a:not([class]) {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-smooth);
+}
+
+a:not([class]):hover {
+  color: var(--color-primary-hover);
+}
+
+/* -------------------------------------------------------------------------
+   Prose (for blog content)
+   ------------------------------------------------------------------------- */
+.prose {
+  max-width: 65ch;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+}
+
+.prose h1 { font-size: var(--text-title-md); }
+.prose h2 { font-size: var(--text-title-sm); }
+.prose h3 { font-size: 1.25rem; }
+.prose h4 { font-size: 1.125rem; }
+
+.prose p {
+  margin-bottom: 1.25em;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose em {
+  font-family: var(--font-accent);
+  font-style: italic;
+}

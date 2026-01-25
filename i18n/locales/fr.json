@@ -1,0 +1,97 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "contact": "Contact",
+    "blog": "Blog"
+  },
+  "home": {
+    "title": {
+      "line1": "Studio Front-End",
+      "accent": "Créatif"
+    },
+    "subtitle": "Conception et développement d'interfaces web modernes, accessibles et performantes.",
+    "tagline_lille": "Lille",
+    "tagline_freelance": "Freelance",
+    "cta": {
+      "contact": "Nous contacter",
+      "about": "Qui sommes-nous"
+    },
+    "services": {
+      "title": "Nos services",
+      "carte": {
+        "title": "Développement à la Carte",
+        "description": "Landing pages performantes, sites vitrines, emails HTML, animations CSS avancées. Du prototype au code production, création complète avec attention aux détails."
+      },
+      "renfort": {
+        "title": "Renfort d'Équipe",
+        "description": "Intégration au sein de vos équipes pour monter en cadence. Expertise front-end quotidienne, méthodologie agile, collaboration étroite."
+      },
+      "conseil": {
+        "title": "Conseil & Audit",
+        "description": "Audit de performance et accessibilité. Revue d'architecture front-end, recommandations technologiques, formation équipes. Du diagnostic aux solutions concrètes."
+      }
+    },
+    "about_section": {
+      "title": "Qui sommes-nous ?",
+      "description": "15 ans d'expérience au service de grandes entreprises et startups. Expertise front-end reconnue, méthodologie éprouvée, qualité sans compromis.",
+      "cta": "Découvrir le studio",
+      "clients_label": "Ils nous ont fait confiance"
+    },
+    "values": {
+      "title": "Pourquoi nous choisir",
+      "quality": {
+        "title": "Qualité Premium",
+        "description": "Code propre, performant et maintenable. Standards de l'industrie, revue systématique, zéro dette technique."
+      },
+      "accessibility": {
+        "title": "Accessibilité AAA",
+        "description": "Conformité WCAG niveau AAA. Interfaces utilisables par tous, audits réguliers, engagement inclusif."
+      },
+      "performance": {
+        "title": "Performance Optimale",
+        "description": "Core Web Vitals au vert. Temps de chargement optimisés, animations fluides, expérience utilisateur sans friction."
+      },
+      "expertise": {
+        "title": "Expertise Reconnue",
+        "description": "15 ans de développement front-end. Veille technologique constante, formations continues, certifications qualité web."
+      }
+    },
+    "stack": {
+      "title": "Technologies Maîtrisées",
+      "description": "Stack moderne et éprouvée pour des projets durables et évolutifs."
+    }
+  },
+  "about": {
+    "title": "À propos",
+    "description": "Un studio créatif spécialisé dans le développement front-end sur-mesure.",
+    "team": "L'équipe",
+    "jsperu": {
+      "role": "Fondateur & Développeur Front-End",
+      "bio": "Développeur front-end créatif avec plus de 10 ans d'expérience. Passionné par les interfaces soignées, l'accessibilité et les animations."
+    }
+  },
+  "contact": {
+    "eyebrow": "Travaillons ensemble",
+    "title": {
+      "line1": "Parlons de",
+      "accent": "votre",
+      "line2": "projet"
+    },
+    "description": "Une idée, une question, un devis ? Que vous souhaitiez lancer un nouveau projet, améliorer une interface existante ou simplement échanger sur vos besoins, nous sommes à votre écoute.",
+    "cta": "Nous écrire",
+    "emailLabel": "Ou directement par email"
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Articles et réflexions sur le développement web.",
+    "empty": "Aucun article pour le moment."
+  },
+  "footer": {
+    "social": {
+      "linkedin": "Profil LinkedIn",
+      "github": "Profil GitHub",
+      "gitlab": "Profil GitLab"
+    }
+  }
+}

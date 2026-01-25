@@ -1,11 +1,83 @@
-pages: # the job must be named pages
-  image: node:latest
-  stage: deploy
+# GitLab CI pour jsperu.gitlab.io (Nuxt 4)
+# Déploiement géré par Vercel - Ce pipeline valide la qualité du code
+
+image: node:20
+
+# Cache des dépendances npm
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - node_modules/
+    - .nuxt/
+    - .output/
+
+stages:
+  - quality
+  - build
+  - test
+
+# Installation des dépendances (job réutilisable)
+.install_deps: &install_deps
+  before_script:
+    - npm ci --prefer-offline --no-audit
+
+# ===========================
+# QUALITY STAGE
+# ===========================
+
+lint:
+  stage: quality
+  <<: *install_deps
   script:
-    - npm install
+    - npx nuxt prepare
+    - npx eslint .
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "refonte"'
+    - if: '$CI_COMMIT_BRANCH == "master"'
+
+# ===========================
+# BUILD STAGE
+# ===========================
+
+build:
+  stage: build
+  <<: *install_deps
+  script:
     - npm run build
   artifacts:
     paths:
-      - public # artifact path must be /public for GitLab Pages to pick it up
-  only:
-    - master
+      - .output/
+    expire_in: 1 day
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "refonte"'
+    - if: '$CI_COMMIT_BRANCH == "master"'
+
+# ===========================
+# TEST STAGE
+# ===========================
+
+# Tests unitaires (à activer quand vous ajouterez des tests)
+# test:unit:
+#   stage: test
+#   <<: *install_deps
+#   script:
+#     - npm run test
+#   rules:
+#     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+#     - if: '$CI_COMMIT_BRANCH == "refonte"'
+#     - if: '$CI_COMMIT_BRANCH == "master"'
+
+# Tests E2E (à activer quand vous ajouterez des tests)
+# test:e2e:
+#   stage: test
+#   <<: *install_deps
+#   script:
+#     - npm run test:e2e
+#   rules:
+#     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+#     - if: '$CI_COMMIT_BRANCH == "refonte"'
+#     - if: '$CI_COMMIT_BRANCH == "master"'
