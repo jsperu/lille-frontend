@@ -7,7 +7,7 @@ const localePath = useLocalePath()
 const navItems = computed<NavigationMenuItem[]>(() => [
   { label: t('nav.home'), to: localePath('/') },
   { label: t('nav.about'), to: localePath('/about/jsperu') }, // TODO: pointer vers /about quand la page sera prête
-  // { label: t('nav.blog'), to: localePath('/blog') }, // TODO: réactiver quand il y aura du contenu
+  { label: t('nav.blog'), to: localePath('/blog') }, // TODO: réactiver quand il y aura du contenu
   { label: t('nav.contact'), to: localePath('/contact') },
 ])
 
