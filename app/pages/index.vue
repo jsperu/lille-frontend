@@ -1,0 +1,472 @@
+<script setup lang="ts">
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+if (import.meta.client) {
+  gsap.registerPlugin(ScrollTrigger)
+}
+
+const { t } = useI18n()
+const localePath = useLocalePath()
+
+// Refs
+const heroContent = ref<HTMLElement | null>(null)
+const brushLille = ref<HTMLElement | null>(null)
+const brushFreelance = ref<HTMLElement | null>(null)
+const servicesCards = ref<HTMLElement | null>(null)
+
+onMounted(() => {
+  // Animation hero
+  if (heroContent.value) {
+    const children = heroContent.value.children
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+
+    tl.fromTo(children,
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, duration: 1, stagger: 0.2 }
+    )
+
+    // Animation brushs à la fin (de gauche à droite)
+    if (brushLille.value) {
+      tl.fromTo(brushLille.value,
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.7, ease: 'power2.out' },
+        '-=0.3'
+      )
+    }
+    if (brushFreelance.value) {
+      tl.fromTo(brushFreelance.value,
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.7, ease: 'power2.out' },
+        '+=0.2'
+      )
+    }
+  }
+
+  // Animation services au scroll
+  if (servicesCards.value) {
+    const cards = servicesCards.value.children
+    gsap.fromTo(cards,
+      { opacity: 0, y: 40 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        stagger: 0.12,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: servicesCards.value,
+          start: 'top 80%',
+        },
+      }
+    )
+  }
+})
+
+const services = computed(() => [
+  {
+    key: 'carte',
+    icon: 'i-lucide-sparkles',
+  },
+  {
+    key: 'renfort',
+    icon: 'i-lucide-handshake',
+  },
+  {
+    key: 'conseil',
+    icon: 'i-lucide-lightbulb',
+  },
+])
+
+// TODO: Logos clients à ajouter (SVG custom fournis par l'utilisateur)
+// Auchan, Adeo, Decathlon, AXA, Verspieren, Leroy Merlin, SQLI, Accenture
+// const clients = [ ... ]
+
+// Valeurs
+const values = [
+  { key: 'quality', icon: 'i-lucide-badge-check' },
+  { key: 'accessibility', icon: 'i-lucide-accessibility' },
+  { key: 'performance', icon: 'i-lucide-gauge' },
+  { key: 'expertise', icon: 'i-lucide-award' },
+]
+
+// Technologies / Stack
+const technologies = [
+  { name: 'Vue.js', icon: 'i-simple-icons-vuedotjs' },
+  { name: 'Nuxt', icon: 'i-simple-icons-nuxtdotjs' },
+  { name: 'React', icon: 'i-simple-icons-react' },
+  { name: 'Svelte', icon: 'i-simple-icons-svelte' },
+  { name: 'TypeScript', icon: 'i-simple-icons-typescript' },
+  { name: 'CSS3', icon: 'i-simple-icons-css3' },
+  { name: 'GSAP', icon: 'i-simple-icons-greensock' },
+  { name: 'Figma', icon: 'i-simple-icons-figma' },
+  { name: 'Shopify', icon: 'i-simple-icons-shopify' },
+  { name: 'WordPress', icon: 'i-simple-icons-wordpress' },
+]
+</script>
+
+<template>
+  <div>
+    <!-- Hero Section -->
+    <section class="section bg-dots-subtle">
+      <div class="container">
+        <div ref="heroContent" class="max-w-4xl">
+          <!-- Tagline -->
+          <p class="tagline mb-8">
+            <span class="highlight-brush">
+              <span ref="brushLille" class="highlight-brush__mark highlight-brush__mark--green" aria-hidden="true" />
+              {{ t('home.tagline_lille') }}
+            </span>
+            <span class="tagline__separator">·</span>
+            <span class="highlight-brush">
+              <span ref="brushFreelance" class="highlight-brush__mark highlight-brush__mark--cyan" aria-hidden="true" />
+              {{ t('home.tagline_freelance') }}
+            </span>
+          </p>
+
+          <!-- Title with accent -->
+          <h1 class="title-hero mb-6">
+            {{ t('home.title.line1') }}
+            <span class="accent">{{ t('home.title.accent') }}</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="body-lg text-muted max-w-2xl mb-10">
+            {{ t('home.subtitle') }}
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap gap-4">
+            <NuxtLink :to="localePath('/contact')" class="btn btn-primary btn-lg">
+              {{ t('home.cta.contact') }}
+            </NuxtLink>
+            <NuxtLink :to="localePath('/about')" class="btn btn-outline btn-lg">
+              {{ t('home.cta.about') }}
+            </NuxtLink>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section bg-surface bg-lines-diagonal">
+      <div class="container">
+        <h2 class="title-lg text-center mb-16">
+          {{ t('home.services.title') }}
+        </h2>
+
+        <div ref="servicesCards" class="grid gap-8 md:grid-cols-3">
+          <article
+            v-for="service in services"
+            :key="service.key"
+            class="card card-hover text-center"
+          >
+            <!-- Icon -->
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary/10 mb-6">
+              <UIcon :name="service.icon" class="w-7 h-7 text-primary" />
+            </div>
+
+            <!-- Title -->
+            <h3 class="title-sm mb-3">
+              {{ t(`home.services.${service.key}.title`) }}
+            </h3>
+
+            <!-- Description -->
+            <p class="body-sm text-muted">
+              {{ t(`home.services.${service.key}.description`) }}
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section">
+      <div class="container">
+        <div class="max-w-3xl mx-auto text-center">
+          <h2 class="title-lg mb-6">
+            {{ t('home.about_section.title') }}
+          </h2>
+
+          <p class="body-lg text-muted mb-10">
+            {{ t('home.about_section.description') }}
+          </p>
+
+          <NuxtLink :to="localePath('/about')" class="btn btn-outline btn-lg">
+            {{ t('home.about_section.cta') }}
+          </NuxtLink>
+
+          <!-- TODO: Ajouter logos clients (SVG custom) -->
+          <!-- <div class="clients-section">...</div> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="section section-values">
+      <div class="container">
+        <h2 class="title-lg section-title">
+          {{ t('home.values.title') }}
+        </h2>
+
+        <div class="values-grid">
+          <article
+            v-for="value in values"
+            :key="value.key"
+            class="value-item"
+          >
+            <div class="value-icon">
+              <UIcon :name="value.icon" class="icon" />
+            </div>
+
+            <h3 class="value-title">
+              {{ t(`home.values.${value.key}.title`) }}
+            </h3>
+
+            <p class="value-description">
+              {{ t(`home.values.${value.key}.description`) }}
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack / Technologies Section -->
+    <section class="section section-stack">
+      <div class="container">
+        <div class="stack-content">
+          <h2 class="title-lg">
+            {{ t('home.stack.title') }}
+          </h2>
+
+          <p class="stack-description">
+            {{ t('home.stack.description') }}
+          </p>
+
+          <div class="tech-grid">
+            <div
+              v-for="tech in technologies"
+              :key="tech.name"
+              class="tech-item"
+              :title="tech.name"
+            >
+              <UIcon :name="tech.icon" class="tech-icon" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+/* Tagline */
+.tagline {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.tagline__separator {
+  opacity: 0.4;
+}
+
+/* Effet surlignage brush */
+.highlight-brush {
+  position: relative;
+  display: inline-block;
+  padding: 0.15em 0.4em;
+}
+
+.highlight-brush__mark {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 45%;
+  height: 30%;
+  transform-origin: left center;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Variante verte - Lille */
+.highlight-brush__mark--green {
+  background: linear-gradient(
+    92deg,
+    transparent 2%,
+    rgba(34, 197, 94, 0.4) 8%,
+    rgba(34, 197, 94, 0.55) 20%,
+    rgba(34, 197, 94, 0.5) 50%,
+    rgba(34, 197, 94, 0.55) 80%,
+    rgba(34, 197, 94, 0.35) 92%,
+    transparent 98%
+  );
+  transform: rotate(-1.5deg) skewX(-4deg);
+  border-radius: 3px 2px 4px 2px;
+}
+
+/* Variante cyan - Freelance (plus épais, angle inversé) */
+.highlight-brush__mark--cyan {
+  background: linear-gradient(
+    88deg,
+    transparent 3%,
+    rgba(6, 182, 212, 0.35) 10%,
+    rgba(6, 182, 212, 0.5) 25%,
+    rgba(6, 182, 212, 0.45) 50%,
+    rgba(6, 182, 212, 0.5) 75%,
+    rgba(6, 182, 212, 0.3) 90%,
+    transparent 97%
+  );
+  transform: rotate(1.5deg) skewX(3deg);
+  border-radius: 4px 2px 3px 4px;
+  top: 40%;
+  height: 38%;
+}
+
+/* Mode sombre */
+:global(.dark) .highlight-brush__mark--green {
+  background: linear-gradient(
+    92deg,
+    transparent 2%,
+    rgba(34, 197, 94, 0.3) 8%,
+    rgba(34, 197, 94, 0.45) 20%,
+    rgba(34, 197, 94, 0.4) 50%,
+    rgba(34, 197, 94, 0.45) 80%,
+    rgba(34, 197, 94, 0.25) 92%,
+    transparent 98%
+  );
+}
+
+:global(.dark) .highlight-brush__mark--cyan {
+  background: linear-gradient(
+    88deg,
+    transparent 3%,
+    rgba(6, 182, 212, 0.3) 10%,
+    rgba(6, 182, 212, 0.4) 25%,
+    rgba(6, 182, 212, 0.35) 50%,
+    rgba(6, 182, 212, 0.4) 75%,
+    rgba(6, 182, 212, 0.25) 90%,
+    transparent 97%
+  );
+}
+
+/* -- Clients Section (TODO: à réactiver quand logos ajoutés) -- */
+/* .clients-section { ... } */
+
+/* -- Values Section -- */
+.section-values {
+  background: var(--color-surface, #f9fafb);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.values-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .values-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.value-item {
+  text-align: center;
+}
+
+.value-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgba(var(--color-primary-rgb, 6, 182, 212), 0.1);
+  margin-bottom: 1rem;
+}
+
+.value-icon .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-primary, #06b6d4);
+}
+
+.value-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.value-description {
+  font-size: 0.875rem;
+  color: var(--color-muted, #888);
+  line-height: 1.6;
+}
+
+/* -- Stack Section -- */
+.section-stack {
+  background: var(--color-bg, #fff);
+}
+
+.stack-content {
+  max-width: 48rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stack-description {
+  color: var(--color-muted, #888);
+  margin-bottom: 3rem;
+}
+
+.tech-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .tech-grid {
+    gap: 2rem;
+  }
+}
+
+.tech-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tech-icon {
+  width: 3rem;
+  height: 3rem;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.tech-icon:hover {
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .tech-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+}
+</style>

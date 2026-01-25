@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* Design System - Playful Editorial */
+@import "./tokens.css";
+@import "./typography.css";
+@import "./components.css";
+
+/* Override Tailwind font with our design tokens */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+  --font-mono: 'Fira Code', ui-monospace, monospace;
+}
+
+/* ==========================================================================
+   Print Styles for CV Page
+   ========================================================================== */
+
+@media print {
+  /* Page setup - A4 format */
+  @page {
+    size: A4;
+    margin: 10mm 12mm;
+  }
+
+  /* Hide site header/footer/nav */
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Reset UMain padding */
+  main,
+  [data-slot="main"] {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  /* CV page - no breaks at start */
+  .cv-page,
+  .cv-page > div {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+    background: none !important;
+  }
+
+  /* Reset body styles */
+  body {
+    background: white !important;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    font-size: 9pt;
+    line-height: 1.4;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Base text color */
+  body, p, li, span, time, div {
+    color: #1a1a1a !important;
+  }
+
+  /* CV Header */
+  .cv-header {
+    display: block !important;
+    margin-bottom: 12pt !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .cv-header h1 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    font-size: 18pt !important;
+    font-weight: 700 !important;
+    color: #000 !important;
+    margin-bottom: 2pt !important;
+  }
+
+  /* Title (job role) in header */
+  .cv-header .title-sm {
+    font-size: 11pt !important;
+    color: #444 !important;
+    font-weight: 500 !important;
+  }
+
+  /* Section titles - Serif font preserved */
+  .cv-section-title {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: 11pt !important;
+    font-weight: 500 !important;
+    color: #222 !important;
+    border-bottom: 0.5pt solid #ddd;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt !important;
+  }
+
+  /* Hide icons in section titles */
+  .cv-section-title svg,
+  .cv-section-title [class*="UIcon"],
+  .cv-section-title > span:first-child:has(svg) {
+    display: none !important;
+  }
+
+  /* Keep header and layout together */
+  .cv-layout {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+    gap: 16pt !important;
+  }
+
+  .cv-sidebar > *:first-child,
+  .cv-main > *:first-child {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+  }
+
+  /* Typography */
+  h1 { font-size: 18pt !important; }
+  h2 { font-size: 11pt !important; margin-bottom: 6pt; }
+  h3 { font-size: 9pt !important; font-weight: 600 !important; }
+
+  p, li, span, time {
+    font-size: 8pt !important;
+  }
+
+  /* Muted text */
+  .text-muted,
+  .body-sm,
+  .body-xs {
+    color: #555 !important;
+  }
+
+  /* Primary color text -> dark gray */
+  .text-primary {
+    color: #333 !important;
+  }
+
+  /* Links */
+  a {
+    color: #1a1a1a !important;
+    text-decoration: none !important;
+  }
+
+  /* Page break control */
+  .cv-section {
+    page-break-inside: avoid;
+    margin-bottom: 10pt !important;
+  }
+
+  .cv-experience-item {
+    page-break-inside: avoid;
+    margin-bottom: 10pt !important;
+    border-left-color: #ccc !important;
+  }
+
+  /* Timeline dot */
+  .cv-experience-item > div:first-child {
+    background-color: #666 !important;
+  }
+
+  h2, h3 {
+    page-break-after: avoid;
+  }
+
+  /* CV Layout */
+  .cv-page {
+    padding: 0 !important;
+  }
+
+  .cv-sidebar {
+    width: 145pt !important;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block !important;
+    border: 0.5pt solid #888 !important;
+    padding: 1pt 5pt !important;
+    font-size: 7pt !important;
+    background: #f8f8f8 !important;
+    color: #333 !important;
+    border-radius: 2pt !important;
+    margin: 1pt !important;
+  }
+
+  /* Ensure content is visible */
+  .cv-main,
+  .cv-sidebar {
+    overflow: visible !important;
+  }
+
+  /* Summary text */
+  .cv-header .body-lg {
+    font-size: 9pt !important;
+    line-height: 1.5 !important;
+    color: #444 !important;
+  }
+
+  /* Contact info */
+  .cv-header .body-sm {
+    font-size: 8pt !important;
+  }
+
+  /* Skills section headers */
+  .cv-section .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  }
+}

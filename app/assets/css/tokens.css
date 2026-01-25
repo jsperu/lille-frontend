@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Design Tokens - Playful Editorial Style
+   ========================================================================== */
+
+:root {
+  /* -------------------------------------------------------------------------
+     Colors - Light Mode
+     ------------------------------------------------------------------------- */
+  --color-bg: #F5F5F3;
+  --color-surface: #FFFFFF;
+  --color-text: #1A1A1A;
+  --color-text-muted: #6B6B6B;
+  --color-primary: #FF6B3D;
+  --color-primary-hover: #E55A2D;
+  --color-secondary: #1D8348;
+  --color-secondary-hover: #166638;
+  --color-border: #E5E5E3;
+
+  /* -------------------------------------------------------------------------
+     Typography - Fonts
+     ------------------------------------------------------------------------- */
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-accent: 'Playfair Display', ui-serif, Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, monospace;
+
+  /* -------------------------------------------------------------------------
+     Typography - Sizes (Mobile-first)
+     ------------------------------------------------------------------------- */
+  --text-hero: clamp(3rem, 10vw, 10rem);
+  --text-title-xl: clamp(2.5rem, 8vw, 7rem);
+  --text-title-lg: clamp(2rem, 6vw, 5rem);
+  --text-title-md: clamp(1.75rem, 4vw, 3rem);
+  --text-title-sm: clamp(1.25rem, 2vw, 1.75rem);
+  --text-body-lg: clamp(1.125rem, 1.5vw, 1.375rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* -------------------------------------------------------------------------
+     Spacing
+     ------------------------------------------------------------------------- */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-section: clamp(4rem, 10vw, 8rem);
+
+  /* -------------------------------------------------------------------------
+     Border Radius
+     ------------------------------------------------------------------------- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* -------------------------------------------------------------------------
+     Shadows
+     ------------------------------------------------------------------------- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+  /* -------------------------------------------------------------------------
+     Transitions
+     ------------------------------------------------------------------------- */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* -------------------------------------------------------------------------
+   Dark Mode
+   ------------------------------------------------------------------------- */
+.dark {
+  --color-bg: #0D0D0D;
+  --color-surface: #1A1A1A;
+  --color-text: #F5F5F3;
+  --color-text-muted: #999999;
+  --color-primary: #FF7A50;
+  --color-primary-hover: #FF8B66;
+  --color-secondary: #7DCEA0;
+  --color-secondary-hover: #A9DFBF;
+  --color-border: #333333;
+}

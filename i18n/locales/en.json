@@ -1,0 +1,96 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact",
+    "blog": "Blog"
+  },
+  "home": {
+    "title": {
+      "line1": "Creative Front-End",
+      "accent": "Studio"
+    },
+    "subtitle": "Design and development of modern, accessible and performant web interfaces.",
+    "tagline_lille": "Lille",
+    "tagline_freelance": "Freelance",
+    "cta": {
+      "contact": "Contact us",
+      "about": "About us"
+    },
+    "services": {
+      "title": "Our services",
+      "carte": {
+        "title": "Bespoke Development",
+        "description": "High-performance landing pages, showcase websites, HTML emails, advanced CSS animations. From prototype to production code, complete creation with attention to detail."
+      },
+      "renfort": {
+        "title": "Team Reinforcement",
+        "description": "Integration within your teams to scale up. Daily front-end expertise, agile methodology, close collaboration."
+      },
+      "conseil": {
+        "title": "Consulting & Audit",
+        "description": "Performance and accessibility audits. Front-end architecture review, technology recommendations, team training. From diagnosis to concrete solutions."
+      }},
+    "about_section": {
+      "title": "Who are we?",
+      "description": "15 years of experience serving large companies and startups. Recognized front-end expertise, proven methodology, uncompromising quality.",
+      "cta": "Discover the studio",
+      "clients_label": "They trusted us"
+    },
+    "values": {
+      "title": "Why choose us",
+      "quality": {
+        "title": "Premium Quality",
+        "description": "Clean, performant and maintainable code. Industry standards, systematic review, zero technical debt."
+      },
+      "accessibility": {
+        "title": "AAA Accessibility",
+        "description": "WCAG AAA compliance. Interfaces usable by everyone, regular audits, inclusive commitment."
+      },
+      "performance": {
+        "title": "Optimal Performance",
+        "description": "Core Web Vitals in the green. Optimized loading times, smooth animations, frictionless user experience."
+      },
+      "expertise": {
+        "title": "Recognized Expertise",
+        "description": "15 years of front-end development. Constant technology watch, continuous training, web quality certifications."
+      }
+    },
+    "stack": {
+      "title": "Mastered Technologies",
+      "description": "Modern and proven stack for sustainable and scalable projects."
+    }
+  },
+  "about": {
+    "title": "About",
+    "description": "A creative studio specialized in bespoke front-end development.",
+    "team": "The team",
+    "jsperu": {
+      "role": "Founder & Front-End Developer",
+      "bio": "Creative front-end developer with over 10 years of experience. Passionate about polished interfaces, accessibility and animations."
+    }
+  },
+  "contact": {
+    "eyebrow": "Let's work together",
+    "title": {
+      "line1": "Let's talk",
+      "accent": "about",
+      "line2": "your project"
+    },
+    "description": "An idea, a question, a quote? Whether you want to launch a new project, improve an existing interface or simply discuss your needs, we're here to listen.",
+    "cta": "Get in touch",
+    "emailLabel": "Or email us directly"
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Articles and thoughts on web development.",
+    "empty": "No articles yet."
+  },
+  "footer": {
+    "social": {
+      "linkedin": "LinkedIn profile",
+      "github": "GitHub profile",
+      "gitlab": "GitLab profile"
+    }
+  }
+}

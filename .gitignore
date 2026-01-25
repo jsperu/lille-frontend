@@ -1,6 +1,41 @@
-.DS_Store
-node_modules/
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
 .cache
-errors.txt
-public
-*.local
+dist
+
+prospection
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+pnpm-lock.yaml
+
+# Claude Code
+.claude/
+.claude/skills*
+
+# Gemini
+.gemini/
+
+# Mistral Vibe
+.mistral-vibe/
+
+# idea
+.idea/
