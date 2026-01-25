@@ -84,7 +84,7 @@
   },
   "blog": {
     "title": "Blog",
-    "description": "Articles et réflexions sur le développement web.",
+    "description": "Articles et réflexions sur la tech, et sur la culture.",
     "empty": "Aucun article pour le moment."
   },
   "footer": {
