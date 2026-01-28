@@ -1,6 +1,17 @@
 <script setup lang="ts">
 const { t } = useI18n()
 
+// SEO
+useSeoMeta({
+  title: () => t('seo.blog.title'),
+  description: () => t('seo.blog.description'),
+  ogTitle: () => t('seo.blog.title'),
+  ogDescription: () => t('seo.blog.description'),
+  ogImage: 'https://lille-frontend.dev/og-image.png',
+  twitterTitle: () => t('seo.blog.title'),
+  twitterDescription: () => t('seo.blog.description'),
+})
+
 const { data: articles } = await useAsyncData('blog-list', () => {
   return queryCollection('content').where('path', 'LIKE', '/blog/%').all()
 })

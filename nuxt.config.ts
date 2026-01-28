@@ -1,8 +1,26 @@
 export default defineNuxtConfig({
+  site: {
+    url: 'https://lille-frontend.dev',
+    name: 'lille-frontend.dev',
+  },
   app: {
     head: {
+      htmlAttrs: {
+        lang: 'fr',
+      },
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+      ],
+      meta: [
+        { name: 'author', content: 'Jean-Sébastien Peru' },
+        { name: 'theme-color', content: '#0D0D0D' },
+        // Open Graph
+        { property: 'og:site_name', content: 'lille-frontend.dev' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:locale', content: 'fr_FR' },
+        { property: 'og:locale:alternate', content: 'en_US' },
+        // Twitter
+        { name: 'twitter:card', content: 'summary_large_image' },
       ],
     },
   },
@@ -16,6 +34,7 @@ export default defineNuxtConfig({
     '@nuxt/test-utils',
     '@nuxt/ui',
     '@nuxtjs/i18n',
+    '@nuxtjs/seo',
   ],
   devtools: { enabled: true },
   ui: {
@@ -42,5 +61,41 @@ export default defineNuxtConfig({
     defaultLocale: 'fr',
     strategy: 'prefix_except_default',
     langDir: 'locales',
+  },
+
+  // SEO Configuration
+  sitemap: {
+    exclude: ['/lab', '/lab/**'],
+    xslColumns: [
+      { label: 'URL', width: '65%' },
+      { label: 'Last Modified', select: 'sitemap:lastmod', width: '25%' },
+    ],
+  },
+
+  robots: {
+    disallow: ['/lab', '/lab/'],
+  },
+
+  schemaOrg: {
+    identity: {
+      type: 'Person',
+      name: 'Jean-Sébastien Peru',
+      url: 'https://lille-frontend.dev',
+      logo: 'https://lille-frontend.dev/favicon.svg',
+      sameAs: [
+        'https://www.linkedin.com/in/jsperu/',
+        'https://github.com/jsMusic',
+        'https://gitlab.com/jsperu',
+      ],
+    },
+  },
+
+  ogImage: {
+    defaults: {
+      component: 'NuxtSeo',
+      props: {
+        colorMode: 'dark',
+      },
+    },
   },
 })

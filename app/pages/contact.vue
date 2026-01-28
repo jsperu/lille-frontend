@@ -1,5 +1,16 @@
 <script setup lang="ts">
 const { t } = useI18n()
+
+// SEO
+useSeoMeta({
+  title: () => t('seo.contact.title'),
+  description: () => t('seo.contact.description'),
+  ogTitle: () => t('seo.contact.title'),
+  ogDescription: () => t('seo.contact.description'),
+  ogImage: 'https://lille-frontend.dev/og-image.png',
+  twitterTitle: () => t('seo.contact.title'),
+  twitterDescription: () => t('seo.contact.description'),
+})
 </script>
 
 <template>

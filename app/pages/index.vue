@@ -9,6 +9,29 @@ if (import.meta.client) {
 const { t } = useI18n()
 const localePath = useLocalePath()
 
+// SEO
+useSeoMeta({
+  title: () => t('seo.home.title'),
+  description: () => t('seo.home.description'),
+  ogTitle: () => t('seo.home.title'),
+  ogDescription: () => t('seo.home.description'),
+  ogImage: 'https://lille-frontend.dev/og-image.png',
+  twitterTitle: () => t('seo.home.title'),
+  twitterDescription: () => t('seo.home.description'),
+})
+
+// Schema.org structured data
+useSchemaOrg([
+  defineWebSite({
+    name: 'lille-frontend.dev',
+    description: 'Studio front-end créatif à Lille',
+  }),
+  defineWebPage({
+    name: 'Accueil',
+    description: 'Studio front-end freelance à Lille. Développement d\'interfaces web modernes, accessibles et performantes.',
+  }),
+])
+
 // Refs
 const heroContent = ref<HTMLElement | null>(null)
 const brushLille = ref<HTMLElement | null>(null)
