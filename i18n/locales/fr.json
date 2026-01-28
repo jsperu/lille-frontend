@@ -1,4 +1,26 @@
 {
+  "seo": {
+    "home": {
+      "title": "Développeur Front-End Freelance Lille Nord | lille-frontend.dev",
+      "description": "Dev frontend freelance à Lille (Nord). Développeur fullstack Vue.js, Nuxt, TypeScript. Interfaces web accessibles et performantes. 15 ans d'expertise."
+    },
+    "about": {
+      "title": "Studio Dev Front-End Lille | À propos | lille-frontend.dev",
+      "description": "Studio créatif développement front-end à Lille, Nord. Freelance fullstack expérimenté. 15 ans au service de grandes entreprises et startups."
+    },
+    "contact": {
+      "title": "Contact Développeur Freelance Lille | lille-frontend.dev",
+      "description": "Freelance dev frontend Lille Nord. Devis gratuit : développement web, landing pages, sites vitrines, renfort d'équipe. Contactez-nous !"
+    },
+    "blog": {
+      "title": "Blog Dev Front-End | lille-frontend.dev",
+      "description": "Articles développement front-end, Vue.js, Nuxt, JavaScript. Tutoriels, accessibilité web, bonnes pratiques. Par un dev freelance Lille."
+    },
+    "cv": {
+      "title": "CV Jean-Sébastien Peru | Dev Front-End Freelance Lille Nord",
+      "description": "Développeur frontend freelance Lille. 15 ans d'expérience fullstack. Expert Vue.js, Nuxt, TypeScript. Auchan, Decathlon, AXA, Leroy Merlin."
+    }
+  },
   "nav": {
     "home": "Accueil",
     "about": "À propos",

@@ -1,7 +1,39 @@
 <script setup lang="ts">
 import resumeData from '../../../content/resume/jsperu.json'
 
+const { t } = useI18n()
 const resume = resumeData
+
+// SEO
+useSeoMeta({
+  title: () => t('seo.cv.title'),
+  description: () => t('seo.cv.description'),
+  ogTitle: () => t('seo.cv.title'),
+  ogDescription: () => t('seo.cv.description'),
+  ogImage: 'https://lille-frontend.dev/og-image.png',
+  twitterTitle: () => t('seo.cv.title'),
+  twitterDescription: () => t('seo.cv.description'),
+})
+
+// Schema.org structured data for Person/CV
+useSchemaOrg([
+  definePerson({
+    name: resume.basics?.name || 'Jean-Sébastien Peru',
+    jobTitle: resume.basics?.label || 'Développeur Front-End Senior',
+    url: 'https://lille-frontend.dev/about/jsperu',
+    email: resume.basics?.email,
+    sameAs: [
+      'https://www.linkedin.com/in/jsperu/',
+      'https://github.com/jsMusic',
+      'https://gitlab.com/jsperu',
+    ],
+    worksFor: {
+      '@type': 'Organization',
+      name: 'lille-frontend.dev',
+      url: 'https://lille-frontend.dev',
+    },
+  }),
+])
 
 const handlePrint = () => {
   window.print()

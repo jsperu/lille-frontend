@@ -1,4 +1,26 @@
 {
+  "seo": {
+    "home": {
+      "title": "Freelance Front-End Developer Lille France | lille-frontend.dev",
+      "description": "Freelance frontend developer in Lille, Northern France. Fullstack dev: Vue.js, Nuxt, TypeScript. Accessible, performant web interfaces. 15 years of expertise."
+    },
+    "about": {
+      "title": "Front-End Dev Studio Lille | About | lille-frontend.dev",
+      "description": "Creative frontend development studio in Lille, Northern France. Experienced fullstack freelance. 15 years serving enterprises and startups."
+    },
+    "contact": {
+      "title": "Contact Freelance Developer Lille | lille-frontend.dev",
+      "description": "Freelance frontend dev in Lille, France. Free quote: web development, landing pages, websites, team reinforcement. Get in touch!"
+    },
+    "blog": {
+      "title": "Front-End Dev Blog | lille-frontend.dev",
+      "description": "Front-end development articles: Vue.js, Nuxt, JavaScript tutorials, web accessibility, best practices. By a freelance dev from Lille."
+    },
+    "cv": {
+      "title": "Resume Jean-Sébastien Peru | Freelance Front-End Dev Lille France",
+      "description": "Freelance frontend developer Lille. 15 years fullstack experience. Vue.js, Nuxt, TypeScript expert. Auchan, Decathlon, AXA, Leroy Merlin."
+    }
+  },
   "nav": {
     "home": "Home",
     "about": "About",
