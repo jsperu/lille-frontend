@@ -101,9 +101,17 @@ const services = computed(() => [
   },
 ])
 
-// TODO: Logos clients à ajouter (SVG custom fournis par l'utilisateur)
-// Auchan, Adeo, Decathlon, AXA, Verspieren, Leroy Merlin, SQLI, Accenture
-// const clients = [ ... ]
+// Logos clients - SVG locaux ou texte fallback
+const clients = [
+  { name: 'Auchan', logo: '/logos/auchan.svg' },
+  { name: 'Decathlon', logo: '/logos/decathlon.svg' },
+  { name: 'Leroy Merlin', logo: '/logos/leroymerlin.svg' },
+  { name: 'AXA', logo: '/logos/axa.svg' },
+  { name: 'Accenture', logo: '/logos/accenture.svg' },
+  { name: 'Adeo', logo: '/logos/adeo.svg' },
+  { name: 'SQLI', logo: null },
+  { name: 'Verspieren', logo: null },
+]
 
 // Valeurs
 const values = [
@@ -215,12 +223,30 @@ const technologies = [
             {{ t('home.about_section.description') }}
           </p>
 
-          <NuxtLink :to="localePath('/about')" class="btn btn-outline btn-lg">
+          <NuxtLink :to="localePath('/about')" class="btn btn-outline btn-lg mb-16">
             {{ t('home.about_section.cta') }}
           </NuxtLink>
 
-          <!-- TODO: Ajouter logos clients (SVG custom) -->
-          <!-- <div class="clients-section">...</div> -->
+          <!-- Clients logos -->
+          <div class="clients-section">
+            <p class="clients-label">{{ t('home.about_section.clients_label') }}</p>
+            <div class="clients-grid">
+              <div
+                v-for="client in clients"
+                :key="client.name"
+                class="client-logo"
+                :title="client.name"
+              >
+                <img
+                  v-if="client.logo"
+                  :src="client.logo"
+                  :alt="client.name"
+                  class="client-img"
+                >
+                <span v-else class="client-text">{{ client.name }}</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -375,8 +401,86 @@ const technologies = [
   );
 }
 
-/* -- Clients Section (TODO: à réactiver quand logos ajoutés) -- */
-/* .clients-section { ... } */
+/* -- Clients Section -- */
+.clients-section {
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--color-border, #e5e7eb);
+}
+
+.clients-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-muted, #888);
+  margin-bottom: 1.5rem;
+}
+
+.clients-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .clients-grid {
+    gap: 3rem;
+  }
+}
+
+.client-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.client-img {
+  height: 1.75rem;
+  width: auto;
+  max-width: 6rem;
+  object-fit: contain;
+  opacity: 0.5;
+  filter: grayscale(100%) brightness(0.8);
+  transition: all 0.3s ease;
+}
+
+.client-img:hover {
+  opacity: 1;
+  filter: grayscale(0%) brightness(1);
+}
+
+/* Dark mode - invert dark logos */
+:global(.dark) .client-img {
+  filter: grayscale(100%) brightness(0.8) invert(1);
+  opacity: 0.6;
+}
+
+:global(.dark) .client-img:hover {
+  filter: grayscale(0%) brightness(1) invert(0);
+  opacity: 1;
+}
+
+.client-text {
+  font-family: var(--font-display, system-ui);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text, #111);
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+}
+
+.client-text:hover {
+  opacity: 0.7;
+}
+
+:global(.dark) .client-text {
+  color: var(--color-text, #fff);
+}
 
 /* -- Values Section -- */
 .section-values {
