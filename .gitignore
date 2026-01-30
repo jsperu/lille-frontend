@@ -35,7 +35,7 @@ pnpm-lock.yaml
 .gemini/
 
 # Mistral Vibe
-.mistral-vibe/
+.vibe/
 
 # idea
 .idea/
