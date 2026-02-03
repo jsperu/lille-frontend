@@ -8,9 +8,6 @@ dist
 
 prospection
 
-# Blog images (auto-generated from content/blog)
-/public/blog
-
 # Node dependencies
 node_modules
 

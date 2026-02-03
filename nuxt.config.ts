@@ -103,4 +103,8 @@ export default defineNuxtConfig({
       },
     },
   },
+
+  routeRules: {
+    '/blog/**': { ssr: true },
+  },
 })
