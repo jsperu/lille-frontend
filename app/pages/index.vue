@@ -564,10 +564,23 @@ const technologies = [
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .tech-grid {
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+  }
 }
 
 @media (min-width: 768px) {
+  .tech-grid {
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
   .tech-grid {
     gap: 2rem;
   }
@@ -577,11 +590,12 @@ const technologies = [
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .tech-icon {
-  width: 3rem;
-  height: 3rem;
+  width: 2rem;
+  height: 2rem;
   opacity: 0.6;
   transition: opacity 0.3s ease;
 }
@@ -592,8 +606,15 @@ const technologies = [
 
 @media (min-width: 768px) {
   .tech-icon {
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tech-icon {
+    width: 2.5rem;
+    height: 2.5rem;
   }
 }
 </style>

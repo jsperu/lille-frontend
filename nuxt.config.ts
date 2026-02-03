@@ -3,6 +3,11 @@ export default defineNuxtConfig({
     url: 'https://lille-frontend.dev',
     name: 'lille-frontend.dev',
   },
+  runtimeConfig: {
+    public: {
+      siteUrl: 'https://lille-frontend.dev',
+    },
+  },
   app: {
     head: {
       htmlAttrs: {
