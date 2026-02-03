@@ -13,8 +13,24 @@ useSeoMeta({
 })
 
 const { data: articles } = await useAsyncData('blog-list', () => {
-  return queryCollection('content').where('path', 'LIKE', '/blog/%').all()
+  return queryCollection('content')
+    .where('path', 'LIKE', '/blog/%')
+    .all()
 })
+
+const { resolveImagePath } = useBlogImage()
+
+// Helper pour extraire le slug de l'article depuis le path
+const getArticleSlug = (path: string) => {
+  const parts = path.split('/').filter(Boolean)
+  return parts[parts.length - 1] || ''
+}
+
+// Helper pour résoudre le chemin de l'image de couverture
+const getCoverImagePath = (article: { path: string; meta?: { cover?: string } }) => {
+  if (!article.meta?.cover) return ''
+  return resolveImagePath(article.meta.cover, getArticleSlug(article.path))
+}
 </script>
 
 <template>
@@ -25,12 +41,21 @@ const { data: articles } = await useAsyncData('blog-list', () => {
         {{ t('blog.description') }}
       </p>
       <div class="mt-8 grid gap-6">
-        <UCard v-for="article in articles" :key="article.path">
-          <NuxtLink :to="article.path" class="block">
-            <h2 class="text-xl font-semibold">{{ article.title }}</h2>
-            <p v-if="article.description" class="mt-2 text-gray-600 dark:text-gray-400">
-              {{ article.description }}
-            </p>
+        <UCard v-for="article in articles" :key="article.path" class="overflow-hidden">
+          <NuxtLink :to="article.path" class="block hover:opacity-90 transition-opacity">
+            <!-- Image de couverture -->
+            <img
+              v-if="getCoverImagePath(article)"
+              :src="getCoverImagePath(article)"
+              :alt="article.title"
+              class="w-full object-cover rounded-t-lg aspect-[4/1] max-h-24"
+            >
+            <div class="p-4">
+              <h2 class="text-xl font-semibold">{{ article.title }}</h2>
+              <p v-if="article.description" class="mt-2 text-gray-600 dark:text-gray-400">
+                {{ article.description }}
+              </p>
+            </div>
           </NuxtLink>
         </UCard>
         <p v-if="!articles?.length" class="text-gray-500">

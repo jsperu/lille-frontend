@@ -6,7 +6,9 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "preview": "nuxt preview"
+    "preview": "nuxt preview",
+    "blog:image": "node scripts/optimize-blog-image.js",
+    "blog:copy": "node server/plugins/copy-blog-images.ts"
   },
   "dependencies": {
     "@nuxt/content": "^3.9.0",

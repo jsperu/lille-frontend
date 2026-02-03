@@ -8,6 +8,9 @@ dist
 
 prospection
 
+# Blog images (auto-generated from content/blog)
+/public/blog
+
 # Node dependencies
 node_modules
 
@@ -34,7 +37,7 @@ pnpm-lock.yaml
 # Gemini
 .gemini/
 
-# Mistral Vibe
+# Mistral
 .vibe/
 
 # idea
