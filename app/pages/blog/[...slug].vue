@@ -67,7 +67,7 @@ useSchemaOrg([
       :alt="page.title"
       class="w-full mb-12 object-cover aspect-[3/1]"
       loading="lazy"
-    />
+    >
 
     <UContainer>
       <article class="max-w-2xl mx-auto">

@@ -5,7 +5,7 @@ import { join, extname } from 'node:path'
  * Plugin Nuxt qui copie automatiquement les images des articles de blog
  * depuis /content/blog vers /public/blog pour qu'elles soient servies statiquement
  */
-export default defineNitroPlugin((nitroApp) => {
+export default defineNitroPlugin(() => {
   // Ne s'exécute qu'au démarrage
   const contentBlogDir = join(process.cwd(), 'content', 'blog')
   const publicBlogDir = join(process.cwd(), 'public', 'blog')

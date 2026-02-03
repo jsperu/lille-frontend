@@ -27,7 +27,7 @@ const getArticleSlug = (path: string) => {
 }
 
 // Helper pour résoudre le chemin de l'image de couverture
-const getCoverImagePath = (article: any) => {
+const getCoverImagePath = (article: { path: string; meta?: { cover?: string } }) => {
   if (!article.meta?.cover) return ''
   return resolveImagePath(article.meta.cover, getArticleSlug(article.path))
 }
@@ -49,7 +49,7 @@ const getCoverImagePath = (article: any) => {
               :src="getCoverImagePath(article)"
               :alt="article.title"
               class="w-full object-cover rounded-t-lg aspect-[4/1] max-h-24"
-            />
+            >
             <div class="p-4">
               <h2 class="text-xl font-semibold">{{ article.title }}</h2>
               <p v-if="article.description" class="mt-2 text-gray-600 dark:text-gray-400">
