@@ -28,6 +28,8 @@ defineProps<{
   basics: Basics
 }>()
 
+const phoneRevealed = ref(false)
+
 const getNetworkIcon = (network: string): string => {
   const icons: Record<string, string> = {
     LinkedIn: 'i-simple-icons-linkedin',
@@ -55,10 +57,21 @@ const getNetworkIcon = (network: string): string => {
             <UIcon name="i-lucide-map-pin" class="w-4 h-4" />
             {{ basics.location.postalCode }} {{ basics.location.city }}
           </span>
-          <a v-if="basics.phone" :href="`tel:${basics.phone}`" class="flex items-center gap-1.5 hover:text-primary transition-colors">
-            <UIcon name="i-lucide-phone" class="w-4 h-4" />
-            {{ basics.phone }}
-          </a>
+          <template v-if="basics.phone">
+            <a v-if="phoneRevealed" :href="`tel:${basics.phone}`" class="flex items-center gap-1.5 hover:text-primary transition-colors">
+              <UIcon name="i-lucide-phone" class="w-4 h-4" />
+              {{ basics.phone }}
+            </a>
+            <button v-else class="flex items-center gap-1.5 hover:text-primary transition-colors print:hidden" @click="phoneRevealed = true">
+              <UIcon name="i-lucide-phone" class="w-4 h-4" />
+              Afficher le téléphone
+            </button>
+            <!-- Version print : toujours visible -->
+            <span v-if="!phoneRevealed" class="hidden print:flex items-center gap-1.5">
+              <UIcon name="i-lucide-phone" class="w-4 h-4" />
+              {{ basics.phone }}
+            </span>
+          </template>
           <a v-if="basics.email" :href="`mailto:${basics.email}`" class="flex items-center gap-1.5 hover:text-primary transition-colors">
             <UIcon name="i-lucide-mail" class="w-4 h-4" />
             {{ basics.email }}

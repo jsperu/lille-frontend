@@ -85,12 +85,49 @@
     }
   },
   "about": {
-    "title": "À propos",
-    "description": "Un studio créatif spécialisé dans le développement front-end sur-mesure.",
-    "team": "L'équipe",
-    "jsperu": {
+    "hero": {
+      "eyebrow": "Freelance UI · Lille",
+      "title": "Conception d'interfaces depuis 2010",
+      "description": "Applications métier, e-commerce, landing pages. Disponible en régie ou à la mission."
+    },
+    "approach": {
+      "title": "Une approche sur-mesure",
+      "intro": "Chaque projet est unique. L'approche du studio repose sur trois piliers fondamentaux :",
+      "quality": {
+        "title": "Qualité artisanale",
+        "description": "Code propre, maintenable et documenté. Zéro dette technique, revue systématique. Des fondations solides pour des projets durables."
+      },
+      "accessibility": {
+        "title": "Accessibilité native",
+        "description": "Conformité WCAG AAA intégrée dès la conception. Interfaces inclusives par design, utilisables par tous, sans compromis."
+      },
+      "performance": {
+        "title": "Performance obsessionnelle",
+        "description": "Core Web Vitals optimisés, temps de chargement minimaux. Une expérience utilisateur fluide, sans friction."
+      }
+    },
+    "journey": {
+      "title": "15 ans au cœur du front-end",
+      "description": "Le studio capitalise sur une expérience forgée auprès de grandes entreprises : Decathlon, Auchan, AXA, Leroy Merlin… Cette expertise acquise sur des projets d'envergure est aujourd'hui mise au service de clients exigeants : éditeurs, labels musicaux, startups et PME ambitieuses."
+    },
+    "founder": {
+      "title": "Qui sommes-nous ?",
+      "name": "JS Peru",
       "role": "Fondateur & Développeur Front-End",
-      "bio": "Développeur front-end créatif avec plus de 10 ans d'expérience. Passionné par les interfaces soignées, l'accessibilité et les animations."
+      "bio": "D'abord webdesigner, puis développeur front-end, aujourd'hui fullstack. 15 ans à concevoir des interfaces pour le web.",
+      "passionStart": "Passionné de musique, de cinéma et de culture — convaincu que c'est ce qui nous rapproche le plus.",
+      "passionLink": "J'écris un peu là-dessus",
+      "passionEnd": ", je poste des playlists et des top 10, à mes heures perdues.",
+      "hook": "Peut-être que ça vous donnera envie de travailler ensemble.",
+      "network": "Pour les projets plus larges, nous nous appuyons sur un réseau de freelances de confiance : UX, direction artistique, back-end, SEO.",
+      "ctaResume": "Voir le parcours complet"
+    },
+    "clients": {
+      "title": "Ils nous ont fait confiance"
+    },
+    "cta": {
+      "title": "Un projet en tête ?",
+      "button": "Discutons-en"
     }
   },
   "contact": {
