@@ -4,6 +4,7 @@
 .nuxt
 .nitro
 .cache
+.vercel
 dist
 
 prospection
@@ -39,3 +40,6 @@ pnpm-lock.yaml
 
 # idea
 .idea/
+
+# vercel
+.vercel/
