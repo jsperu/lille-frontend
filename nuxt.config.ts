@@ -41,6 +41,14 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@nuxtjs/seo',
   ],
+
+  // Content configuration - use native Node.js SQLite connector (Node 22+)
+  // Fixes better-sqlite3 binary compatibility issues on Vercel
+  content: {
+    experimental: {
+      sqliteConnector: 'native',
+    },
+  },
   devtools: { enabled: true },
   ui: {
     theme: {
@@ -106,5 +114,9 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/blog/**': { ssr: true },
+  },
+
+  nitro: {
+    preset: 'vercel',
   },
 })
