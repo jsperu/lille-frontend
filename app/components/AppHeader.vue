@@ -4,7 +4,7 @@ const localePath = useLocalePath()
 const colorMode = useColorMode()
 
 const navItems = computed(() => [
-  { label: t('nav.about'), to: localePath('/about/jsperu') }, // TODO: pointer vers /about quand la page sera prête
+  { label: t('nav.about'), to: localePath('/about') },
   { label: t('nav.blog'), to: localePath('/blog') }, // TODO: réactiver quand il y aura du contenu
   { label: t('nav.contact'), to: localePath('/contact') },
 ])

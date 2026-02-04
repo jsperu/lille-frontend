@@ -59,13 +59,13 @@ useSchemaOrg([
 </script>
 
 <template>
-  <div class="py-12">
+  <div class="py-6">
     <!-- Image de couverture - pleine largeur -->
     <img
       v-if="coverImagePath"
       :src="coverImagePath"
       :alt="page.title"
-      class="w-full mb-12 object-cover aspect-[3/1]"
+      class="w-full mb-6 object-cover aspect-[5/1]"
       loading="lazy"
     >
 

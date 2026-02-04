@@ -84,12 +84,49 @@
     }
   },
   "about": {
-    "title": "About",
-    "description": "A creative studio specialized in bespoke front-end development.",
-    "team": "The team",
-    "jsperu": {
+    "hero": {
+      "eyebrow": "Freelance UI · Lille, France",
+      "title": "Designing interfaces since 2010",
+      "description": "Business applications, e-commerce, landing pages. Available on-site or per project."
+    },
+    "approach": {
+      "title": "A tailored approach",
+      "intro": "Every project is unique. The studio's approach rests on three fundamental pillars:",
+      "quality": {
+        "title": "Artisanal quality",
+        "description": "Clean, maintainable, documented code. Zero technical debt, systematic review. Solid foundations for lasting projects."
+      },
+      "accessibility": {
+        "title": "Native accessibility",
+        "description": "WCAG AAA compliance built in from the design phase. Inclusive interfaces by design, usable by everyone, no compromises."
+      },
+      "performance": {
+        "title": "Obsessive performance",
+        "description": "Optimized Core Web Vitals, minimal loading times. A smooth, frictionless user experience."
+      }
+    },
+    "journey": {
+      "title": "15 years at the heart of front-end",
+      "description": "The studio builds on experience forged with major companies: Decathlon, Auchan, AXA, Leroy Merlin… This expertise gained on large-scale projects is now at the service of demanding clients: publishers, music labels, startups and ambitious SMEs."
+    },
+    "founder": {
+      "title": "Who are we?",
+      "name": "JS Peru",
       "role": "Founder & Front-End Developer",
-      "bio": "Creative front-end developer with over 10 years of experience. Passionate about polished interfaces, accessibility and animations."
+      "bio": "Started as a webdesigner, then front-end developer, now fullstack. 15 years designing interfaces for the web.",
+      "passionStart": "Passionate about music, cinema and culture — convinced that's what brings us closer.",
+      "passionLink": "I write about it",
+      "passionEnd": ", post playlists and top 10s, in my spare time.",
+      "hook": "Maybe it'll make you want to work together.",
+      "network": "For larger projects, we rely on a trusted network of freelancers: UX, art direction, back-end, SEO.",
+      "ctaResume": "View full background"
+    },
+    "clients": {
+      "title": "They trusted us"
+    },
+    "cta": {
+      "title": "Have a project in mind?",
+      "button": "Let's talk"
     }
   },
   "contact": {

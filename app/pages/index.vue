@@ -452,16 +452,7 @@ const technologies = [
   filter: grayscale(0%) brightness(1);
 }
 
-/* Dark mode - invert dark logos */
-:global(.dark) .client-img {
-  filter: grayscale(100%) brightness(0.8) invert(1);
-  opacity: 0.6;
-}
 
-:global(.dark) .client-img:hover {
-  filter: grayscale(0%) brightness(1) invert(0);
-  opacity: 1;
-}
 
 .client-text {
   font-family: var(--font-display, system-ui);
@@ -616,5 +607,18 @@ const technologies = [
     width: 2.5rem;
     height: 2.5rem;
   }
+}
+</style>
+
+<style>
+/* Dark mode - non scoped pour fonctionner avec .dark sur html */
+.dark .client-img {
+  filter: grayscale(100%) brightness(1.5);
+  opacity: 0.6;
+}
+
+.dark .client-img:hover {
+  filter: grayscale(0%) brightness(1);
+  opacity: 1;
 }
 </style>
