@@ -43,3 +43,9 @@ pnpm-lock.yaml
 
 # vercel
 .vercel/
+
+# ai
+.agent/
+
+# opencode
+.opencode/

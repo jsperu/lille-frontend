@@ -15,6 +15,7 @@ useSeoMeta({
 const { data: articles } = await useAsyncData('blog-list', () => {
   return queryCollection('content')
     .where('path', 'LIKE', '/blog/%')
+    .order('date', 'DESC')
     .all()
 })
 
@@ -27,9 +28,9 @@ const getArticleSlug = (path: string) => {
 }
 
 // Helper pour résoudre le chemin de l'image de couverture
-const getCoverImagePath = (article: { path: string; meta?: { cover?: string } }) => {
-  if (!article.meta?.cover) return ''
-  return resolveImagePath(article.meta.cover, getArticleSlug(article.path))
+const getCoverImagePath = (article: { path: string; cover?: string }) => {
+  if (!article.cover) return ''
+  return resolveImagePath(article.cover, getArticleSlug(article.path))
 }
 </script>
 
