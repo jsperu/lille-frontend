@@ -1,139 +1,144 @@
 <script setup lang="ts">
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 if (import.meta.client) {
-  gsap.registerPlugin(ScrollTrigger)
+  gsap.registerPlugin(ScrollTrigger);
 }
 
-const { t } = useI18n()
-const localePath = useLocalePath()
+const { t } = useI18n();
+const localePath = useLocalePath();
 
 // SEO
 useSeoMeta({
-  title: () => t('seo.home.title'),
-  description: () => t('seo.home.description'),
-  ogTitle: () => t('seo.home.title'),
-  ogDescription: () => t('seo.home.description'),
-  ogImage: 'https://lille-frontend.dev/og-image.png',
-  twitterTitle: () => t('seo.home.title'),
-  twitterDescription: () => t('seo.home.description'),
-})
+  title: () => t("seo.home.title"),
+  description: () => t("seo.home.description"),
+  ogTitle: () => t("seo.home.title"),
+  ogDescription: () => t("seo.home.description"),
+  ogImage: "https://lille-frontend.dev/og-image.png",
+  twitterTitle: () => t("seo.home.title"),
+  twitterDescription: () => t("seo.home.description"),
+});
 
 // Schema.org structured data
 useSchemaOrg([
   defineWebSite({
-    name: 'lille-frontend.dev',
-    description: 'Studio front-end créatif à Lille',
+    name: "lille-frontend.dev",
+    description: "Studio front-end créatif à Lille",
   }),
   defineWebPage({
-    name: 'Accueil',
-    description: 'Studio front-end freelance à Lille. Développement d\'interfaces web modernes, accessibles et performantes.',
+    name: "Accueil",
+    description:
+      "Studio front-end freelance à Lille. Développement d'interfaces web modernes, accessibles et performantes.",
   }),
-])
+]);
 
 // Refs
-const heroContent = ref<HTMLElement | null>(null)
-const brushLille = ref<HTMLElement | null>(null)
-const brushFreelance = ref<HTMLElement | null>(null)
-const servicesCards = ref<HTMLElement | null>(null)
+const heroContent = ref<HTMLElement | null>(null);
+const brushLille = ref<HTMLElement | null>(null);
+const brushFreelance = ref<HTMLElement | null>(null);
+const servicesCards = ref<HTMLElement | null>(null);
 
 onMounted(() => {
   // Animation hero
   if (heroContent.value) {
-    const children = heroContent.value.children
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+    const children = heroContent.value.children;
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-    tl.fromTo(children,
+    tl.fromTo(
+      children,
       { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 1, stagger: 0.2 }
-    )
+      { opacity: 1, y: 0, duration: 1, stagger: 0.2 },
+    );
 
     // Animation brushs à la fin (de gauche à droite)
     if (brushLille.value) {
-      tl.fromTo(brushLille.value,
+      tl.fromTo(
+        brushLille.value,
         { scaleX: 0 },
-        { scaleX: 1, duration: 0.7, ease: 'power2.out' },
-        '-=0.3'
-      )
+        { scaleX: 1, duration: 0.7, ease: "power2.out" },
+        "-=0.3",
+      );
     }
     if (brushFreelance.value) {
-      tl.fromTo(brushFreelance.value,
+      tl.fromTo(
+        brushFreelance.value,
         { scaleX: 0 },
-        { scaleX: 1, duration: 0.7, ease: 'power2.out' },
-        '+=0.2'
-      )
+        { scaleX: 1, duration: 0.7, ease: "power2.out" },
+        "+=0.2",
+      );
     }
   }
 
   // Animation services au scroll
   if (servicesCards.value) {
-    const cards = servicesCards.value.children
-    gsap.fromTo(cards,
+    const cards = servicesCards.value.children;
+    gsap.fromTo(
+      cards,
       { opacity: 0, y: 40 },
       {
         opacity: 1,
         y: 0,
         duration: 0.6,
         stagger: 0.12,
-        ease: 'power3.out',
+        ease: "power3.out",
         scrollTrigger: {
           trigger: servicesCards.value,
-          start: 'top 80%',
+          start: "top 80%",
         },
-      }
-    )
+      },
+    );
   }
-})
+});
 
 const services = computed(() => [
   {
-    key: 'carte',
-    icon: 'i-lucide-sparkles',
+    key: "carte",
+    icon: "i-lucide-sparkles",
   },
   {
-    key: 'renfort',
-    icon: 'i-lucide-handshake',
+    key: "renfort",
+    icon: "i-lucide-handshake",
   },
   {
-    key: 'conseil',
-    icon: 'i-lucide-lightbulb',
+    key: "conseil",
+    icon: "i-lucide-lightbulb",
   },
-])
+]);
 
 // Logos clients - SVG locaux ou texte fallback
 const clients = [
-  { name: 'Auchan', logo: '/logos/auchan.svg' },
-  { name: 'Decathlon', logo: '/logos/decathlon.svg' },
-  { name: 'Leroy Merlin', logo: '/logos/leroymerlin.svg' },
-  { name: 'AXA', logo: '/logos/axa.svg' },
-  { name: 'Accenture', logo: '/logos/accenture.svg' },
-  { name: 'Adeo', logo: '/logos/adeo.svg' },
-  { name: 'SQLI', logo: null },
-  { name: 'Verspieren', logo: null },
-]
+  { name: "Auchan", logo: "/logos/auchan.svg" },
+  { name: "Decathlon", logo: "/logos/decathlon.svg" },
+  { name: "Leroy Merlin", logo: "/logos/leroymerlin.svg" },
+  { name: "AXA", logo: "/logos/axa.svg" },
+  { name: "Accenture", logo: "/logos/accenture.svg" },
+  { name: "Adeo", logo: "/logos/adeo.svg" },
+  { name: "SQLI", logo: null },
+  { name: "Verspieren", logo: null },
+];
 
 // Valeurs
 const values = [
-  { key: 'quality', icon: 'i-lucide-badge-check' },
-  { key: 'accessibility', icon: 'i-lucide-accessibility' },
-  { key: 'performance', icon: 'i-lucide-gauge' },
-  { key: 'expertise', icon: 'i-lucide-award' },
-]
+  { key: "quality", icon: "i-lucide-badge-check" },
+  { key: "accessibility", icon: "i-lucide-accessibility" },
+  { key: "performance", icon: "i-lucide-gauge" },
+  { key: "expertise", icon: "i-lucide-award" },
+];
 
 // Technologies / Stack
 const technologies = [
-  { name: 'Vue.js', icon: 'i-simple-icons-vuedotjs' },
-  { name: 'Nuxt', icon: 'i-simple-icons-nuxtdotjs' },
-  { name: 'React', icon: 'i-simple-icons-react' },
-  { name: 'Svelte', icon: 'i-simple-icons-svelte' },
-  { name: 'TypeScript', icon: 'i-simple-icons-typescript' },
-  { name: 'CSS3', icon: 'i-simple-icons-css3' },
-  { name: 'GSAP', icon: 'i-simple-icons-greensock' },
-  { name: 'Figma', icon: 'i-simple-icons-figma' },
-  { name: 'Shopify', icon: 'i-simple-icons-shopify' },
-  { name: 'WordPress', icon: 'i-simple-icons-wordpress' },
-]
+  { name: "Vue.js", icon: "i-simple-icons-vuedotjs" },
+  { name: "Nuxt", icon: "i-simple-icons-nuxtdotjs" },
+  { name: "React", icon: "i-simple-icons-react" },
+  { name: "Svelte", icon: "i-simple-icons-svelte" },
+  { name: "TypeScript", icon: "i-simple-icons-typescript" },
+  { name: "CSS3", icon: "i-simple-icons-css3" },
+  { name: "GSAP", icon: "i-simple-icons-greensock" },
+  { name: "Figma", icon: "i-simple-icons-figma" },
+  { name: "Shopify", icon: "i-simple-icons-shopify" },
+  { name: "WordPress", icon: "i-simple-icons-wordpress" },
+];
 </script>
 
 <template>
@@ -145,34 +150,45 @@ const technologies = [
           <!-- Tagline -->
           <p class="tagline mb-8">
             <span class="highlight-brush">
-              <span ref="brushLille" class="highlight-brush__mark highlight-brush__mark--green" aria-hidden="true" />
-              {{ t('home.tagline_lille') }}
+              <span
+                ref="brushLille"
+                class="highlight-brush__mark highlight-brush__mark--green"
+                aria-hidden="true"
+              />
+              {{ t("home.tagline_lille") }}
             </span>
             <span class="tagline__separator">·</span>
             <span class="highlight-brush">
-              <span ref="brushFreelance" class="highlight-brush__mark highlight-brush__mark--cyan" aria-hidden="true" />
-              {{ t('home.tagline_freelance') }}
+              <span
+                ref="brushFreelance"
+                class="highlight-brush__mark highlight-brush__mark--cyan"
+                aria-hidden="true"
+              />
+              {{ t("home.tagline_freelance") }}
             </span>
           </p>
 
           <!-- Title with accent -->
           <h1 class="title-hero mb-6">
-            {{ t('home.title.line1') }}
-            <span class="accent">{{ t('home.title.accent') }}</span>
+            {{ t("home.title.line1") }}
+            <span class="accent">{{ t("home.title.accent") }}</span>
           </h1>
 
           <!-- Subtitle -->
           <p class="body-lg text-muted max-w-2xl mb-10">
-            {{ t('home.subtitle') }}
+            {{ t("home.subtitle") }}
           </p>
 
           <!-- CTAs -->
           <div class="flex flex-wrap gap-4">
-            <NuxtLink :to="localePath('/contact')" class="btn btn-primary btn-lg">
-              {{ t('home.cta.contact') }}
+            <NuxtLink
+              :to="localePath('/contact')"
+              class="btn btn-primary btn-lg"
+            >
+              {{ t("home.cta.contact") }}
             </NuxtLink>
             <NuxtLink :to="localePath('/about')" class="btn btn-outline btn-lg">
-              {{ t('home.cta.about') }}
+              {{ t("home.cta.about") }}
             </NuxtLink>
           </div>
         </div>
@@ -183,18 +199,23 @@ const technologies = [
     <section class="section bg-surface bg-lines-diagonal">
       <div class="container">
         <h2 class="title-lg text-center mb-16">
-          {{ t('home.services.title') }}
+          {{ t("home.services.title") }}
         </h2>
 
         <div ref="servicesCards" class="grid gap-8 md:grid-cols-3">
           <article
-            v-for="service in services"
+            v-for="(service, index) in services"
             :key="service.key"
             class="card card-hover text-center"
           >
-            <!-- Icon -->
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary/10 mb-6">
-              <UIcon :name="service.icon" class="w-7 h-7 text-primary" />
+            <!-- Illustrations hand-drawn pour chaque service -->
+            <div class="mb-6">
+              <ServiceCreation v-if="index === 0" class="w-34 h-34 mx-auto" />
+              <ServiceTeam v-else-if="index === 1" class="w-34 h-34 mx-auto" />
+              <ServiceConsulting
+                v-else-if="index === 2"
+                class="w-34 h-34 mx-auto"
+              />
             </div>
 
             <!-- Title -->
@@ -216,20 +237,25 @@ const technologies = [
       <div class="container">
         <div class="max-w-3xl mx-auto text-center">
           <h2 class="title-lg mb-6">
-            {{ t('home.about_section.title') }}
+            {{ t("home.about_section.title") }}
           </h2>
 
           <p class="body-lg text-muted mb-10">
-            {{ t('home.about_section.description') }}
+            {{ t("home.about_section.description") }}
           </p>
 
-          <NuxtLink :to="localePath('/about')" class="btn btn-outline btn-lg mb-16">
-            {{ t('home.about_section.cta') }}
+          <NuxtLink
+            :to="localePath('/about')"
+            class="btn btn-outline btn-lg mb-16"
+          >
+            {{ t("home.about_section.cta") }}
           </NuxtLink>
 
           <!-- Clients logos -->
           <div class="clients-section">
-            <p class="clients-label">{{ t('home.about_section.clients_label') }}</p>
+            <p class="clients-label">
+              {{ t("home.about_section.clients_label") }}
+            </p>
             <div class="clients-grid">
               <div
                 v-for="client in clients"
@@ -242,7 +268,7 @@ const technologies = [
                   :src="client.logo"
                   :alt="client.name"
                   class="client-img"
-                >
+                />
                 <span v-else class="client-text">{{ client.name }}</span>
               </div>
             </div>
@@ -255,15 +281,11 @@ const technologies = [
     <section class="section section-values">
       <div class="container">
         <h2 class="title-lg section-title">
-          {{ t('home.values.title') }}
+          {{ t("home.values.title") }}
         </h2>
 
         <div class="values-grid">
-          <article
-            v-for="value in values"
-            :key="value.key"
-            class="value-item"
-          >
+          <article v-for="value in values" :key="value.key" class="value-item">
             <div class="value-icon">
               <UIcon :name="value.icon" class="icon" />
             </div>
@@ -285,11 +307,11 @@ const technologies = [
       <div class="container">
         <div class="stack-content">
           <h2 class="title-lg">
-            {{ t('home.stack.title') }}
+            {{ t("home.stack.title") }}
           </h2>
 
           <p class="stack-description">
-            {{ t('home.stack.description') }}
+            {{ t("home.stack.description") }}
           </p>
 
           <div class="tech-grid">
@@ -451,8 +473,6 @@ const technologies = [
   opacity: 1;
   filter: grayscale(0%) brightness(1);
 }
-
-
 
 .client-text {
   font-family: var(--font-display, system-ui);

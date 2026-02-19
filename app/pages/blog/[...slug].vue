@@ -19,14 +19,14 @@ const { resolveImagePath, getAbsoluteImageUrl } = useBlogImage()
 
 // Résoudre le chemin de l'image de couverture
 const coverImagePath = computed(() =>
-  page.value?.meta?.cover
-    ? resolveImagePath(page.value.meta.cover, articleSlug.value)
+  page.value?.cover
+    ? resolveImagePath(page.value.cover, articleSlug.value)
     : ''
 )
 
 const coverImageAbsolute = computed(() =>
-  page.value?.meta?.cover
-    ? getAbsoluteImageUrl(page.value.meta.cover, articleSlug.value)
+  page.value?.cover
+    ? getAbsoluteImageUrl(page.value.cover, articleSlug.value)
     : 'https://lille-frontend.dev/og-image.png'
 )
 

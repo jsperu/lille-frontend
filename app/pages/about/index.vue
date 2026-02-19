@@ -1,94 +1,98 @@
 <script setup lang="ts">
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 if (import.meta.client) {
-  gsap.registerPlugin(ScrollTrigger)
+  gsap.registerPlugin(ScrollTrigger);
 }
 
-const { t } = useI18n()
-const localePath = useLocalePath()
+const { t } = useI18n();
+const localePath = useLocalePath();
 
 // SEO
 useSeoMeta({
-  title: () => t('seo.about.title'),
-  description: () => t('seo.about.description'),
-  ogTitle: () => t('seo.about.title'),
-  ogDescription: () => t('seo.about.description'),
-  ogImage: 'https://lille-frontend.dev/og-image.png',
-  twitterTitle: () => t('seo.about.title'),
-  twitterDescription: () => t('seo.about.description'),
-})
+  title: () => t("seo.about.title"),
+  description: () => t("seo.about.description"),
+  ogTitle: () => t("seo.about.title"),
+  ogDescription: () => t("seo.about.description"),
+  ogImage: "https://lille-frontend.dev/og-image.png",
+  twitterTitle: () => t("seo.about.title"),
+  twitterDescription: () => t("seo.about.description"),
+});
 
 // Schema.org structured data
 useSchemaOrg([
   defineWebPage({
-    name: 'À propos',
-    description: 'Studio front-end créatif à Lille. 15 ans d\'expérience au service de grandes entreprises et startups.',
+    name: "À propos",
+    description:
+      "Studio front-end créatif à Lille. 15 ans d'expérience au service de grandes entreprises et startups.",
   }),
-])
+]);
 
 // Refs for animations
-const heroContent = ref<HTMLElement | null>(null)
-const journeySection = ref<HTMLElement | null>(null)
-const founderSection = ref<HTMLElement | null>(null)
+const heroContent = ref<HTMLElement | null>(null);
+const journeySection = ref<HTMLElement | null>(null);
+const founderSection = ref<HTMLElement | null>(null);
 
 onMounted(() => {
   // Hero animation
   if (heroContent.value) {
-    const children = heroContent.value.children
-    gsap.fromTo(children,
+    const children = heroContent.value.children;
+    gsap.fromTo(
+      children,
       { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: 'power3.out' }
-    )
+      { opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: "power3.out" },
+    );
   }
 
   // Journey section animation
   if (journeySection.value) {
-    gsap.fromTo(journeySection.value,
+    gsap.fromTo(
+      journeySection.value,
       { opacity: 0, y: 30 },
       {
         opacity: 1,
         y: 0,
         duration: 0.8,
-        ease: 'power3.out',
+        ease: "power3.out",
         scrollTrigger: {
           trigger: journeySection.value,
-          start: 'top 80%',
+          start: "top 80%",
         },
-      }
-    )
+      },
+    );
   }
 
   // Founder section animation
   if (founderSection.value) {
-    gsap.fromTo(founderSection.value,
+    gsap.fromTo(
+      founderSection.value,
       { opacity: 0, y: 30 },
       {
         opacity: 1,
         y: 0,
         duration: 0.8,
-        ease: 'power3.out',
+        ease: "power3.out",
         scrollTrigger: {
           trigger: founderSection.value,
-          start: 'top 80%',
+          start: "top 80%",
         },
-      }
-    )
+      },
+    );
   }
-})
+});
 
 // Client logos (reused from homepage)
 const clients = [
-  { name: 'Auchan', logo: '/logos/auchan.svg' },
-  { name: 'Decathlon', logo: '/logos/decathlon.svg' },
-  { name: 'Leroy Merlin', logo: '/logos/leroymerlin.svg' },
-  { name: 'AXA', logo: '/logos/axa.svg' },
-  { name: 'Accenture', logo: '/logos/accenture.svg' },
-  { name: 'Adeo', logo: '/logos/adeo.svg' },
-  { name: 'SQLI', logo: null },
-  { name: 'Verspieren', logo: null },
-]
+  { name: "Auchan", logo: "/logos/auchan.svg" },
+  { name: "Decathlon", logo: "/logos/decathlon.svg" },
+  { name: "Leroy Merlin", logo: "/logos/leroymerlin.svg" },
+  { name: "AXA", logo: "/logos/axa.svg" },
+  { name: "Accenture", logo: "/logos/accenture.svg" },
+  { name: "Adeo", logo: "/logos/adeo.svg" },
+  { name: "SQLI", logo: null },
+  { name: "Verspieren", logo: null },
+];
 </script>
 
 <template>
@@ -96,21 +100,28 @@ const clients = [
     <!-- Hero Section -->
     <section class="section bg-dots-subtle">
       <div class="container">
-        <div ref="heroContent" class="max-w-3xl">
-          <!-- Eyebrow -->
-          <p class="eyebrow mb-6">
-            {{ t('about.hero.eyebrow') }}
-          </p>
+        <div class="hero-grid">
+          <div ref="heroContent" class="hero-content">
+            <!-- Eyebrow -->
+            <p class="eyebrow mb-6">
+              {{ t("about.hero.eyebrow") }}
+            </p>
 
-          <!-- Title -->
-          <h1 class="title-lg mb-6">
-            {{ t('about.hero.title') }}
-          </h1>
+            <!-- Title -->
+            <h1 class="title-lg mb-6">
+              {{ t("about.hero.title") }}
+            </h1>
 
-          <!-- Description -->
-          <p class="body-lg text-muted max-w-2xl">
-            {{ t('about.hero.description') }}
-          </p>
+            <!-- Description -->
+            <p class="body-lg text-muted max-w-2xl">
+              {{ t("about.hero.description") }}
+            </p>
+          </div>
+
+          <!-- Hero Illustration -->
+          <div class="hero-illustration">
+            <AboutHeroIllu />
+          </div>
         </div>
       </div>
     </section>
@@ -120,11 +131,11 @@ const clients = [
       <div class="container">
         <div ref="journeySection" class="max-w-3xl mx-auto text-center">
           <h2 class="title-lg mb-6">
-            {{ t('about.journey.title') }}
+            {{ t("about.journey.title") }}
           </h2>
 
           <p class="body-lg text-muted">
-            {{ t('about.journey.description') }}
+            {{ t("about.journey.description") }}
           </p>
         </div>
       </div>
@@ -135,38 +146,44 @@ const clients = [
       <div class="container">
         <div ref="founderSection" class="max-w-3xl mx-auto">
           <h2 class="title-lg text-center mb-10">
-            {{ t('about.founder.title') }}
+            {{ t("about.founder.title") }}
           </h2>
 
           <div class="founder-card">
-            <!-- Avatar placeholder -->
-            <div class="founder-avatar">
-              <span class="founder-initials">JS</span>
+            <!-- Avatar illustration -->
+            <div class="founder-avatar-illu">
+              <AboutFounderIllu />
             </div>
 
             <div class="founder-info">
               <h3 class="founder-name">
-                {{ t('about.founder.name') }}
+                {{ t("about.founder.name") }}
               </h3>
               <p class="founder-role">
-                {{ t('about.founder.role') }}
+                {{ t("about.founder.role") }}
               </p>
               <p class="founder-bio">
-                {{ t('about.founder.bio') }}
+                {{ t("about.founder.bio") }}
               </p>
               <p class="founder-passion">
-                {{ t('about.founder.passionStart') }}
-                <NuxtLink :to="localePath('/blog')" class="founder-link">{{ t('about.founder.passionLink') }}</NuxtLink>{{ t('about.founder.passionEnd') }}
+                {{ t("about.founder.passionStart") }}
+                <NuxtLink :to="localePath('/blog')" class="founder-link">{{
+                  t("about.founder.passionLink")
+                }}</NuxtLink
+                >{{ t("about.founder.passionEnd") }}
               </p>
               <p class="founder-hook">
-                {{ t('about.founder.hook') }}
+                {{ t("about.founder.hook") }}
               </p>
               <p class="founder-network">
-                {{ t('about.founder.network') }}
+                {{ t("about.founder.network") }}
               </p>
               <div class="founder-ctas">
-                <NuxtLink :to="localePath('/about/jsperu')" class="btn btn-primary">
-                  {{ t('about.founder.ctaResume') }}
+                <NuxtLink
+                  :to="localePath('/about/jsperu')"
+                  class="btn btn-primary"
+                >
+                  {{ t("about.founder.ctaResume") }}
                 </NuxtLink>
               </div>
             </div>
@@ -180,7 +197,7 @@ const clients = [
       <div class="container">
         <div class="max-w-3xl mx-auto text-center">
           <h2 class="title-lg mb-10">
-            {{ t('about.clients.title') }}
+            {{ t("about.clients.title") }}
           </h2>
 
           <div class="clients-grid">
@@ -195,7 +212,7 @@ const clients = [
                 :src="client.logo"
                 :alt="client.name"
                 class="client-img"
-              >
+              />
               <span v-else class="client-text">{{ client.name }}</span>
             </div>
           </div>
@@ -207,9 +224,9 @@ const clients = [
     <section class="section bg-surface">
       <div class="container">
         <div class="cta-inline">
-          <span class="cta-text">{{ t('about.cta.title') }}</span>
+          <span class="cta-text">{{ t("about.cta.title") }}</span>
           <NuxtLink :to="localePath('/contact')" class="btn btn-primary">
-            {{ t('about.cta.button') }}
+            {{ t("about.cta.button") }}
           </NuxtLink>
         </div>
       </div>
@@ -244,21 +261,38 @@ const clients = [
   }
 }
 
-.founder-avatar {
+.founder-avatar-illu {
   flex-shrink: 0;
-  width: 6rem;
-  height: 6rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-primary, #06b6d4) 0%, rgba(6, 182, 212, 0.6) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-.founder-initials {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: white;
+/* Hero Grid */
+.hero-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.hero-content {
+  max-width: 3xl;
+}
+
+.hero-illustration {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-illustration {
+    display: block;
+    max-width: 400px;
+    margin: 0 auto;
+  }
 }
 
 .founder-info {
