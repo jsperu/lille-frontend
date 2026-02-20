@@ -144,7 +144,8 @@
   "blog": {
     "title": "Blog",
     "description": "Articles et réflexions sur la tech, et sur la culture.",
-    "empty": "Aucun article pour le moment."
+    "empty": "Aucun article pour le moment.",
+    "by": "Par"
   },
   "footer": {
     "social": {

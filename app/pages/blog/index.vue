@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 // SEO
 useSeoMeta({
@@ -20,6 +20,11 @@ const { data: articles } = await useAsyncData('blog-list', () => {
 })
 
 const { resolveImagePath } = useBlogImage()
+
+const formatDate = (dateStr: string | Date) => {
+  if (!dateStr) return ''
+  return new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(dateStr))
+}
 
 // Helper pour extraire le slug de l'article depuis le path
 const getArticleSlug = (path: string) => {
@@ -53,6 +58,17 @@ const getCoverImagePath = (article: { path: string; cover?: string }) => {
             >
             <div class="p-4">
               <h2 class="text-xl font-semibold">{{ article.title }}</h2>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-gray-500 dark:text-gray-400">
+                <time v-if="article.date" :datetime="String(article.date)">{{ formatDate(article.date) }}</time>
+                <span v-if="article.date" aria-hidden="true">·</span>
+                <span>{{ t('blog.by') }} {{ article.author || 'Jean-Sébastien Peru' }}</span>
+                <template v-if="article.tags?.length">
+                  <span aria-hidden="true">·</span>
+                  <div class="flex flex-wrap gap-1">
+                    <UBadge v-for="tag in article.tags" :key="tag" variant="soft" size="xs">{{ tag }}</UBadge>
+                  </div>
+                </template>
+              </div>
               <p v-if="article.description" class="mt-2 text-gray-600 dark:text-gray-400">
                 {{ article.description }}
               </p>

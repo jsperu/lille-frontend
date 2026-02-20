@@ -30,7 +30,7 @@ A voir aussi, dans le même esprit, version latino et cryptobro , le documentair
 
 Moi, en, tous cas, ca m'a remis dans une thématique secte. J'adore les sectes  🤔 . J'enchaine sur un podcast sur l'O[rdre du Temple Solaire](https://www.rts.ch/audio-podcast/2024/audio/soleil-noir-l-empire-ep5-28643561.html){target="_blank" rel="noopener noreferrer"} au ton plus rude, où il y a plein de convergences avec nos escrocs belges. L'épisode sur l'empire par exemple, qui parle du buisiness de la secte, on voit le marketing pré-influenceurs qu'ils avaient déjà dès les années 80:  k7 audio, conférences, et formations. On apprend aussi qu'ils avaient réussi à infiltrer une énorme entreprise du Cac 40 (?) canadien, en vendant du "conseil" et des formations à des hauts cadres dirigeants, et embarquant dans la secte managers et ingénieurs qu'on croirait à priori à l'abri de ces loufoqueries.
 
-Je me remet ce formidable documentaire Netflix où on est un peu plus dans un esprit "toge et meditation", mais qui est un classique du documentaire sur les sectes : **Wild Wild Country** ([avec une super BO au passage](https://www.youtube.com/playlist?list=PLGWBWdIrPcpo8Yb1YsMf77nxSjdQ-MIO6)).
+Je me remet ce formidable documentaire Netflix où on est un peu plus dans un esprit "toge et meditation", mais qui est un classique du documentaire sur les sectes : **Wild Wild Country** ([avec une super BO au passage](https://www.youtube.com/playlist?list=PLGWBWdIrPcpo8Yb1YsMf77nxSjdQ-MIO6){target="_blank" rel="noopener noreferrer"}).
 
 Pour finir, évidemment, si vous voulez en savoir plus sur les pièges du développement personnel, **n'hésitez pas à suivre ma formation spéciale** (lien en DM). 🤡
 
