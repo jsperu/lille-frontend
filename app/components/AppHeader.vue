@@ -2,46 +2,100 @@
 const { t } = useI18n()
 const localePath = useLocalePath()
 const colorMode = useColorMode()
+const route = useRoute()
+
+const menuOpen = ref(false)
+const scrolled = ref(false)
+
+onMounted(() => {
+  const onScroll = () => { scrolled.value = window.scrollY > 20 }
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onUnmounted(() => window.removeEventListener('scroll', onScroll))
+})
 
 const navItems = computed(() => [
   { label: t('nav.about'), to: localePath('/about') },
-  { label: t('nav.blog'), to: localePath('/blog') }, // TODO: réactiver quand il y aura du contenu
+  { label: t('nav.blog'), to: localePath('/blog') },
   { label: t('nav.contact'), to: localePath('/contact') },
 ])
 
 function toggleColorMode() {
   colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
 }
+
+watch(() => route.path, () => {
+  menuOpen.value = false
+})
 </script>
 
 <template>
-  <header class="fixed top-0 left-0 right-0 z-50 print:hidden">
+  <header class="fixed top-0 left-0 right-0 z-50 print:hidden" :class="{ 'header-scrolled': scrolled }">
     <div class="container py-4">
       <div class="flex items-center justify-between">
-        <!-- Logo -->
         <NuxtLink :to="localePath('/')" class="logo-label">
           <span class="font-accent not-italic">Lille</span><br>
           <span class="uppercase tracking-wide">Frontend.</span>
         </NuxtLink>
 
-        <!-- Right side: Nav + CTA + Controls -->
         <div class="flex items-center gap-4">
-          <!-- Navigation pill -->
-          <nav class="hidden md:flex nav-pill">
-            <NuxtLink
-              v-for="item in navItems"
-              :key="item.to"
-              :to="item.to"
-              class="nav-link"
+          <div class="hidden md:flex items-center gap-4">
+            <nav class="nav-pill">
+              <NuxtLink
+                v-for="item in navItems"
+                :key="item.to"
+                :to="item.to"
+                class="nav-link"
+              >
+                {{ item.label }}
+              </NuxtLink>
+            </nav>
+            <LanguageSwitcher />
+            <button
+              class="icon-btn bg-surface"
+              :aria-label="colorMode.value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+              @click="toggleColorMode"
             >
-              {{ item.label }}
-            </NuxtLink>
-          </nav>
+              <UIcon
+                :name="colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon'"
+                class="w-5 h-5"
+              />
+            </button>
+          </div>
 
-          <!-- Language Switcher -->
+          <button
+            class="icon-btn bg-surface md:!hidden"
+            :aria-label="menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
+            :aria-expanded="menuOpen"
+            @click="menuOpen = !menuOpen"
+          >
+            <UIcon
+              :name="menuOpen ? 'i-lucide-x' : 'i-lucide-menu'"
+              class="w-5 h-5"
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <Transition name="mobile-menu">
+    <div
+      v-if="menuOpen"
+      class="mobile-menu fixed inset-0 z-40 md:hidden"
+      @click.self="menuOpen = false"
+    >
+      <nav class="mobile-nav">
+        <NuxtLink
+          v-for="item in navItems"
+          :key="item.to"
+          :to="item.to"
+          class="mobile-nav-link"
+        >
+          {{ item.label }}
+        </NuxtLink>
+
+        <div class="mobile-nav-controls">
           <LanguageSwitcher />
-
-          <!-- Dark Mode Toggle -->
           <button
             class="icon-btn bg-surface"
             :aria-label="colorMode.value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
@@ -53,15 +107,23 @@ function toggleColorMode() {
             />
           </button>
         </div>
-      </div>
+      </nav>
     </div>
-  </header>
+  </Transition>
 
-  <!-- Spacer to prevent content from going under fixed header -->
   <div class="h-20 print:hidden" />
 </template>
 
 <style scoped>
+header {
+  transition: background-color var(--duration-fast) var(--ease-smooth), box-shadow var(--duration-fast) var(--ease-smooth);
+}
+
+.header-scrolled {
+  background-color: var(--color-bg);
+  box-shadow: 0 1px 0 var(--color-surface), 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
 .logo-label {
   display: inline-block;
   font-family: var(--font-display);
@@ -72,7 +134,6 @@ function toggleColorMode() {
   padding: 0.6rem 0.85rem;
   background-color: var(--color-text);
   color: var(--color-bg);
-  /* Coin coupé en haut à droite */
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
   transition: transform var(--duration-fast) var(--ease-smooth);
 }
@@ -107,5 +168,58 @@ function toggleColorMode() {
 
 .bg-surface {
   background-color: var(--color-surface);
+}
+
+.mobile-menu {
+  background-color: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  padding-top: 5rem;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.5rem 1.5rem;
+}
+
+.mobile-nav-link {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-surface);
+  transition: color var(--duration-fast) var(--ease-smooth), padding-left var(--duration-fast) var(--ease-smooth);
+}
+
+.mobile-nav-link:hover {
+  color: var(--color-primary);
+  padding-left: 0.5rem;
+}
+
+.mobile-nav-link.router-link-active {
+  color: var(--color-primary);
+}
+
+.mobile-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.mobile-menu-enter-active,
+.mobile-menu-leave-active {
+  transition: opacity var(--duration-fast) var(--ease-smooth), transform var(--duration-fast) var(--ease-smooth);
+}
+
+.mobile-menu-enter-from,
+.mobile-menu-leave-to {
+  opacity: 0;
+  transform: translateY(-0.5rem);
 }
 </style>
