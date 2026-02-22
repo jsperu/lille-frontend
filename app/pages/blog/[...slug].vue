@@ -1,5 +1,11 @@
 <script setup lang="ts">
 const route = useRoute()
+const { t, locale } = useI18n()
+
+const formatDate = (dateStr: string | Date) => {
+  if (!dateStr) return ''
+  return new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(dateStr))
+}
 
 const { data: page } = await useAsyncData('page-' + route.path, () => {
   return queryCollection('content').path(route.path).first()
@@ -73,6 +79,17 @@ useSchemaOrg([
       <article class="max-w-2xl mx-auto">
         <div class="prose dark:prose-invert max-w-none px-6">
           <h1>{{ page.title }}</h1>
+          <div class="not-prose flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-500 dark:text-gray-400 mt-2 mb-8">
+            <time v-if="page.date" :datetime="String(page.date)">{{ formatDate(page.date) }}</time>
+            <span v-if="page.date" aria-hidden="true">·</span>
+            <span>{{ t('blog.by') }} {{ page.author || 'Jean-Sébastien Peru' }}</span>
+            <template v-if="page.tags?.length">
+              <span aria-hidden="true">·</span>
+              <div class="flex flex-wrap gap-1">
+                <UBadge v-for="tag in page.tags" :key="tag" variant="soft" size="sm">{{ tag }}</UBadge>
+              </div>
+            </template>
+          </div>
           <ContentRenderer v-if="page" :value="page" />
         </div>
       </article>
