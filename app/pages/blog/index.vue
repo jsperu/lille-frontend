@@ -40,7 +40,8 @@ const getCoverImagePath = (article: { path: string; cover?: string }) => {
 </script>
 
 <template>
-  <UContainer>
+  <div class="bg-dots-subtle">
+    <UContainer>
     <div class="py-12">
       <h1 class="text-3xl font-bold">{{ t('blog.title') }}</h1>
       <p class="mt-4 text-gray-600 dark:text-gray-400">
@@ -80,5 +81,6 @@ const getCoverImagePath = (article: { path: string; cover?: string }) => {
         </p>
       </div>
     </div>
-  </UContainer>
+    </UContainer>
+  </div>
 </template>

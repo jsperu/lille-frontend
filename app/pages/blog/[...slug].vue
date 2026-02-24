@@ -65,7 +65,7 @@ useSchemaOrg([
 </script>
 
 <template>
-  <div class="py-6">
+  <div class="py-6 bg-dots-subtle">
     <!-- Image de couverture - pleine largeur -->
     <img
       v-if="coverImagePath"
