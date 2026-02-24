@@ -3,7 +3,7 @@ title: "La (sur)-productivité à l'heure des agents"
 description: "Retour d'expérience au sein d'une équipe hyper-productive"
 tags: ["IA" , "développement", "agilité"]
 date: 2026-02-20
-cover: ./le-monde-apres-nous.png
+cover: ./le-monde-apres-nous.webp
 ---
 
 ## Les défis de la revue de code à l'heure agentique
