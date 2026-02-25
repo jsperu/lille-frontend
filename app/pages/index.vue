@@ -1,10 +1,4 @@
 <script setup lang="ts">
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-if (import.meta.client) {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 const { t } = useI18n();
 const localePath = useLocalePath();
@@ -34,40 +28,32 @@ useSchemaOrg([
 ]);
 
 // Refs
-const heroContent = ref<HTMLElement | null>(null);
 const brushLille = ref<HTMLElement | null>(null);
 const brushFreelance = ref<HTMLElement | null>(null);
 const servicesCards = ref<HTMLElement | null>(null);
 
-onMounted(() => {
-  // Animation hero
-  if (heroContent.value) {
-    const children = heroContent.value.children;
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+onMounted(async () => {
+  const { default: gsap } = await import("gsap");
+  const { ScrollTrigger } = await import("gsap/ScrollTrigger");
+  gsap.registerPlugin(ScrollTrigger);
 
+  // Animation brushs uniquement (hero text visible via CSS)
+  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+  if (brushLille.value) {
     tl.fromTo(
-      children,
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 1, stagger: 0.2 },
+      brushLille.value,
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.7, ease: "power2.out" },
     );
-
-    // Animation brushs à la fin (de gauche à droite)
-    if (brushLille.value) {
-      tl.fromTo(
-        brushLille.value,
-        { scaleX: 0 },
-        { scaleX: 1, duration: 0.7, ease: "power2.out" },
-        "-=0.3",
-      );
-    }
-    if (brushFreelance.value) {
-      tl.fromTo(
-        brushFreelance.value,
-        { scaleX: 0 },
-        { scaleX: 1, duration: 0.7, ease: "power2.out" },
-        "+=0.2",
-      );
-    }
+  }
+  if (brushFreelance.value) {
+    tl.fromTo(
+      brushFreelance.value,
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.7, ease: "power2.out" },
+      "+=0.2",
+    );
   }
 
   // Animation services au scroll
@@ -146,7 +132,7 @@ const technologies = [
     <!-- Hero Section -->
     <section class="section bg-dots-subtle">
       <div class="container">
-        <div ref="heroContent" class="max-w-4xl">
+        <div class="max-w-4xl">
           <!-- Tagline -->
           <p class="tagline mb-8">
             <span class="highlight-brush">
@@ -331,6 +317,21 @@ const technologies = [
 </template>
 
 <style scoped>
+/* Hero - animation CSS (pas de dépendance JS, FCP/LCP non bloqué) */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.max-w-4xl > * {
+  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.max-w-4xl > *:nth-child(1) { animation-delay: 0ms; }
+.max-w-4xl > *:nth-child(2) { animation-delay: 150ms; }
+.max-w-4xl > *:nth-child(3) { animation-delay: 280ms; }
+.max-w-4xl > *:nth-child(4) { animation-delay: 400ms; }
+
 /* Tagline */
 .tagline {
   display: flex;

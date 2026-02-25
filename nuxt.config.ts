@@ -59,11 +59,12 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       // Display & Body - géométrique, moderne
-      { name: 'Plus Jakarta Sans', provider: 'google', weights: [400, 500, 600, 700, 800] },
-      // Accent - serif élégant pour italiques
-      { name: 'Playfair Display', provider: 'google', weights: [400, 500, 600], styles: ['italic'] },
-      // Mono - code
-      { name: 'Fira Code', provider: 'google', weights: [400, 500] },
+      // Réduit de 5 à 2 weights : CSS font-weight synthesis couvre 500/600
+      { name: 'Plus Jakarta Sans', provider: 'google', weights: [400, 700], preload: true },
+      // Accent - serif élégant pour italiques (1 seul weight nécessaire)
+      { name: 'Playfair Display', provider: 'google', weights: [400], styles: ['italic'] },
+      // Mono - code (1 seul weight, non-critique)
+      { name: 'Fira Code', provider: 'google', weights: [400], display: 'optional' },
     ],
   },
   i18n: {
