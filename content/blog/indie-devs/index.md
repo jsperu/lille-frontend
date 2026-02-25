@@ -3,7 +3,7 @@ title: "Le retour de l'âge d'or du web ?"
 description: "Projets persos, experiences, POCs : comment le vibe coding nous redonne un coup de jeune"
 tags: ["IA", "Développement", "Productivité", "indie", ]
 date: 2026-01-30
-cover: ./cover.jpg
+cover: ./cover.webp
 ---
 
 L'une des choses les plus inspirantes en ce moment avec l'IA, c'est peut-être un parfum un retour de l'internet des débuts. L'internet bricolo et rigolo, amateur, créatif, l'âge d'or à vrai dire 🥲 . Les CTO, les seniors, quinquas,ou quadras se remettent à coder, tout le monde semble essayer de construire des petits projets perso, des jeux, des petites choses un peu inutiles et donc complètement indispensables. 

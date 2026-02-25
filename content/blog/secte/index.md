@@ -3,7 +3,7 @@ title: "Le piège : dans les coulisses du développement personnel"
 description: "Une plongée en podcast dans les eaux troubles du coaching"
 tags: ["Podcast" , "Linkedin"]
 date: 2026-02-12
-cover: ./wild-wild-country.jpg
+cover: ./wild-wild-country.webp
 ---
 
 Je ne sais pas comment ce podcast a pu poper dans mes recommandations Spotify, je ne sais pas comment je dois le prendre, mais peu importe : [j’ai cliqué sur ce podcast de la RTBF](https://auvio.rtbf.be/emission/le-piege-dans-les-coulisses-du-developpement-personnel-28735){target="_blank" rel="noopener noreferrer"} : et ça m’a embarqué pendant presque 3 heures.
