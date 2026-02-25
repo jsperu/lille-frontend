@@ -3,7 +3,7 @@ title: "Comment Claude m'a convaincu"
 description: "De sceptique à accro : mon expérience avec l'IA pour coder"
 tags: ["IA", "Développement", "Productivité", "Claude Code", "Opus 4.5"]
 date: 2026-01-18
-cover: ./cover.jpg
+cover: ./cover.webp
 ---
 
 
