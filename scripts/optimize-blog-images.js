@@ -57,15 +57,15 @@ async function processArticle(slug) {
       unlinkSync(srcPath) // Remove source after conversion — keep only .webp
       converted++
 
-      // Update frontmatter cover reference in the article markdown
+      // Update all references to this image in the article markdown
       if (mdFile) {
         const mdPath  = join(srcDir, mdFile)
         const content = readFileSync(mdPath, 'utf-8')
         const escaped = file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-        const updated = content.replace(
-          new RegExp(`(cover:\\s*\\.\\/)${escaped}`, 'g'),
-          `$1${webpName}`,
-        )
+        // Update frontmatter cover: and inline markdown/HTML references
+        const updated = content
+          .replace(new RegExp(`(cover:\\s*\\.\\/)${escaped}`, 'g'), `$1${webpName}`)
+          .replace(new RegExp(escaped, 'g'), webpName)
         if (updated !== content) writeFileSync(mdPath, updated, 'utf-8')
       }
     }
