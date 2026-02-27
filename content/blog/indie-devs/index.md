@@ -1,6 +1,6 @@
 ---
 title: "Le retour de l'âge d'or du web ?"
-description: "Projets persos, experiences, POCs : comment le vibe coding nous redonne un coup de jeune"
+description: "L'IA relance le web artisanal : des POCs en quelques heures, des projets perso qu'on croyait perdus, et ce parfum de l'internet des débuts."
 tags: ["IA", "Développement", "Productivité", "indie", ]
 date: 2026-01-30
 cover: ./cover.webp

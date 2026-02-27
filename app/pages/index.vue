@@ -9,10 +9,23 @@ useSeoMeta({
   description: () => t("seo.home.description"),
   ogTitle: () => t("seo.home.title"),
   ogDescription: () => t("seo.home.description"),
-  ogImage: "https://lille-frontend.dev/og-image.png",
   twitterTitle: () => t("seo.home.title"),
   twitterDescription: () => t("seo.home.description"),
 });
+
+defineOgImage({
+  title: `${t("home.title.line1")} ${t("home.title.accent")}`,
+  description: t("home.subtitle"),
+});
+
+// FAQ items (source de vérité pour le rendu et le schema)
+const faqItems = computed(() => [
+  { question: t('home.faq.q1.question'), answer: t('home.faq.q1.answer') },
+  { question: t('home.faq.q2.question'), answer: t('home.faq.q2.answer') },
+  { question: t('home.faq.q3.question'), answer: t('home.faq.q3.answer') },
+  { question: t('home.faq.q4.question'), answer: t('home.faq.q4.answer') },
+  { question: t('home.faq.q5.question'), answer: t('home.faq.q5.answer') },
+])
 
 // Schema.org structured data
 useSchemaOrg([
@@ -21,10 +34,47 @@ useSchemaOrg([
     description: "Studio front-end créatif à Lille",
   }),
   defineWebPage({
+    '@type': ['WebPage', 'FAQPage'],
     name: "Accueil",
     description:
       "Studio front-end freelance à Lille. Développement d'interfaces web modernes, accessibles et performantes.",
+    mainEntity: () => faqItems.value.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
   }),
+]);
+
+// Schema.org - Services
+useSchemaOrg([
+  {
+    '@type': 'Service',
+    name: () => t('home.services.carte.title'),
+    description: () => t('home.services.carte.description'),
+    serviceType: 'Développement web frontend',
+    provider: { '@type': 'LocalBusiness', name: 'lille-frontend.dev', url: 'https://lille-frontend.dev' },
+    areaServed: ['Lille', 'Hauts-de-France', 'France'],
+    url: 'https://lille-frontend.dev/#service-creation',
+  },
+  {
+    '@type': 'Service',
+    name: () => t('home.services.renfort.title'),
+    description: () => t('home.services.renfort.description'),
+    serviceType: 'Renfort équipe frontend',
+    provider: { '@type': 'LocalBusiness', name: 'lille-frontend.dev', url: 'https://lille-frontend.dev' },
+    areaServed: ['Lille', 'Hauts-de-France', 'France'],
+    url: 'https://lille-frontend.dev/#service-renfort',
+  },
+  {
+    '@type': 'Service',
+    name: () => t('home.services.conseil.title'),
+    description: () => t('home.services.conseil.description'),
+    serviceType: 'Conseil et audit frontend',
+    provider: { '@type': 'LocalBusiness', name: 'lille-frontend.dev', url: 'https://lille-frontend.dev' },
+    areaServed: ['Lille', 'Hauts-de-France', 'France'],
+    url: 'https://lille-frontend.dev/#service-conseil',
+  },
 ]);
 
 // Refs
@@ -182,7 +232,7 @@ const technologies = [
     </section>
 
     <!-- Services Section -->
-    <section class="section bg-surface bg-lines-diagonal">
+    <section id="services" class="section bg-surface bg-lines-diagonal">
       <div class="container">
         <h2 class="title-lg text-center mb-16">
           {{ t("home.services.title") }}
@@ -191,6 +241,7 @@ const technologies = [
         <div ref="servicesCards" class="grid gap-8 md:grid-cols-3">
           <article
             v-for="(service, index) in services"
+            :id="`service-${service.key === 'carte' ? 'creation' : service.key}`"
             :key="service.key"
             class="card card-hover text-center"
           >
@@ -254,7 +305,7 @@ const technologies = [
                   :src="client.logo"
                   :alt="client.name"
                   class="client-img"
-                />
+                >
                 <span v-else class="client-text">{{ client.name }}</span>
               </div>
             </div>
@@ -284,6 +335,30 @@ const technologies = [
               {{ t(`home.values.${value.key}.description`) }}
             </p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-faq bg-dots-subtle">
+      <div class="container">
+        <div class="faq-content">
+          <h2 class="title-lg text-center mb-12">
+            {{ t('home.faq.title') }}
+          </h2>
+          <div class="faq-list">
+            <details
+              v-for="item in faqItems"
+              :key="item.question"
+              class="faq-item"
+            >
+              <summary class="faq-question">
+                {{ item.question }}
+                <span class="faq-icon" aria-hidden="true" />
+              </summary>
+              <p class="faq-answer">{{ item.answer }}</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -553,6 +628,89 @@ const technologies = [
   font-size: 0.875rem;
   color: var(--color-muted, #888);
   line-height: 1.6;
+}
+
+/* -- FAQ Section -- */
+.faq-content {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--color-border, #e5e7eb);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text, #111);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s ease;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question:hover {
+  color: var(--color-primary, #06b6d4);
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  position: relative;
+  transition: transform 0.25s ease;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  border-radius: 2px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.faq-icon::before {
+  width: 8px;
+  height: 1.5px;
+}
+
+.faq-icon::after {
+  width: 1.5px;
+  height: 8px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+details[open] .faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
+.faq-answer {
+  padding: 0 0 1.25rem;
+  color: var(--color-muted, #888);
+  line-height: 1.7;
+  font-size: 0.9375rem;
 }
 
 /* -- Stack Section -- */

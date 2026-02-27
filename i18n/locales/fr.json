@@ -32,7 +32,7 @@
       "line1": "Studio Front-End",
       "accent": "Créatif"
     },
-    "subtitle": "Conception et développement d'interfaces web modernes, accessibles et performantes.",
+    "subtitle": "Développeur front-end freelance à Lille. Conception et développement d'interfaces web modernes, accessibles et performantes.",
     "tagline_lille": "Lille",
     "tagline_freelance": "Freelance",
     "cta": {
@@ -82,6 +82,29 @@
     "stack": {
       "title": "Technologies Maîtrisées",
       "description": "Stack moderne et éprouvée pour des projets durables et évolutifs."
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "q1": {
+        "question": "Proposez-vous des devis gratuits ?",
+        "answer": "Oui, les devis sont entièrement gratuits. Envoyez-nous un email avec votre projet et nous vous répondrons sous 48h avec une première estimation."
+      },
+      "q2": {
+        "question": "Travaillez-vous à distance ou en présentiel ?",
+        "answer": "Nous travaillons principalement à distance, ce qui nous permet d'intervenir partout en France. Des missions en régie sont également possibles dans la métropole lilloise."
+      },
+      "q3": {
+        "question": "Quelles technologies maîtrisez-vous ?",
+        "answer": "Nos outils principaux sont Vue.js, Nuxt, Svelte, Astro pour les frameworks. CSS avancé, GSAP pour les animations, ainsi que Figma, Shopify et WordPress. Nous adaptons la stack à votre contexte et vos équipes."
+      },
+      "q4": {
+        "question": "Pouvez-vous intégrer une équipe existante ?",
+        "answer": "Absolument. Nous proposons des missions de renfort d'équipe en mode agile, avec intégration directe dans vos outils (Git, Jira, Slack) et vos méthodologies de travail."
+      },
+      "q5": {
+        "question": "Quel type de clients accompagnez-vous ?",
+        "answer": "Nous travaillons avec des startups, PME, grandes entreprises et agences digitales. Nous avons une appétence particulière pour les projets créatifs : maisons d'édition, labels musicaux, studios de création."
+      }
     }
   },
   "about": {
@@ -131,6 +154,25 @@
     }
   },
   "contact": {
+    "faq": {
+      "title": "Avant de nous écrire",
+      "q1": {
+        "question": "Quel est votre délai de réponse ?",
+        "answer": "Nous répondons à tous les messages sous 48h ouvrées. Pour les projets urgents, précisez-le dans votre email et nous ferons notre possible pour accélérer."
+      },
+      "q2": {
+        "question": "Quelles informations fournir pour un devis ?",
+        "answer": "Plus votre brief est précis, meilleure sera notre estimation : nature du projet, technologies envisagées, délais, budget approximatif. Une maquette ou un cahier des charges sont les bienvenus, mais pas obligatoires."
+      },
+      "q3": {
+        "question": "Êtes-vous disponible pour une mission démarrant rapidement ?",
+        "answer": "Notre disponibilité varie selon les projets en cours. Mentionnez votre date de démarrage souhaitée dans votre message et nous vous confirmerons notre agenda sous 48h."
+      },
+      "q4": {
+        "question": "Travaillez-vous avec des clients hors de France ?",
+        "answer": "Oui. Nous travaillons à distance avec des clients dans toute l'Europe. Nous pouvons communiquer en français et en anglais."
+      }
+    },
     "eyebrow": "Travaillons ensemble",
     "title": {
       "line1": "Parlons de",

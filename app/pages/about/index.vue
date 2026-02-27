@@ -15,13 +15,23 @@ useSeoMeta({
   description: () => t("seo.about.description"),
   ogTitle: () => t("seo.about.title"),
   ogDescription: () => t("seo.about.description"),
-  ogImage: "https://lille-frontend.dev/og-image.png",
   twitterTitle: () => t("seo.about.title"),
   twitterDescription: () => t("seo.about.description"),
 });
 
+defineOgImage({
+  title: t("about.hero.title"),
+  description: t("about.hero.description"),
+});
+
 // Schema.org structured data
 useSchemaOrg([
+  defineBreadcrumb({
+    itemListElement: [
+      { name: t('nav.home'), item: '/' },
+      { name: t('nav.about'), item: '/about' },
+    ],
+  }),
   defineWebPage({
     name: "À propos",
     description:
@@ -212,7 +222,7 @@ const clients = [
                 :src="client.logo"
                 :alt="client.name"
                 class="client-img"
-              />
+              >
               <span v-else class="client-text">{{ client.name }}</span>
             </div>
           </div>

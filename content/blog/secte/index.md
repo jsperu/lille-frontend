@@ -1,6 +1,6 @@
 ---
 title: "Le piège : dans les coulisses du développement personnel"
-description: "Une plongée en podcast dans les eaux troubles du coaching"
+description: "Coaching, sectes et système de Ponzi : ce podcast de la RTBF plonge dans les dérives du développement personnel. Fascinant, un peu flippant, très pertinent."
 tags: ["Podcast" , "Linkedin"]
 date: 2026-02-12
 cover: ./wild-wild-country.webp

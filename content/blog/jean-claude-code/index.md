@@ -1,6 +1,6 @@
 ---
 title: "Comment Claude m'a convaincu"
-description: "De sceptique à accro : mon expérience avec l'IA pour coder"
+description: "Après Copilot et Windsurf sans conviction, Claude Code avec Opus 4.5 a tout changé. Retour d'expérience honnête sur l'IA dans un contexte professionnel."
 tags: ["IA", "Développement", "Productivité", "Claude Code", "Opus 4.5"]
 date: 2026-01-18
 cover: ./cover.webp

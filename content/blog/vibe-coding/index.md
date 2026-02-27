@@ -1,6 +1,6 @@
 ---
 title: "Comment le vibe-coding va changer nos profils de développeurs"
-description: "Personas du développeur à l'heure agentique"
+description: "Le vibe-coding redéfinit nos rôles. Donneur d'ordre, responsable qualité, artiste ou plombier numérique : quels profils survivront à l'IA ?"
 tags: ["IA" , "développement", "agilité"]
 date: 2025-06-30
 cover: ./neon.webp
