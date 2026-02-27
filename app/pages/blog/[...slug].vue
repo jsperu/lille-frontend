@@ -44,17 +44,27 @@ useSeoMeta({
   ogDescription: () => page.value?.description || '',
   ogType: 'article',
   ogImage: () => coverImageAbsolute.value,
+  articlePublishedTime: () => page.value?.date ? new Date(page.value.date).toISOString() : undefined,
+  articleAuthor: 'https://lille-frontend.dev/about/jsperu',
   twitterTitle: () => page.value?.title || 'Blog',
   twitterDescription: () => page.value?.description || '',
 })
 
 // Schema.org structured data for BlogPosting
 useSchemaOrg([
+  defineBreadcrumb({
+    itemListElement: [
+      { name: 'Accueil', item: '/' },
+      { name: 'Blog', item: '/blog' },
+      { name: () => page.value?.title || '', item: () => route.path },
+    ],
+  }),
   defineArticle({
     '@type': 'BlogPosting',
     headline: () => page.value?.title || '',
     description: () => page.value?.description || '',
-    datePublished: () => page.value?.date || new Date().toISOString(),
+    datePublished: () => page.value?.date ? new Date(page.value.date).toISOString() : new Date().toISOString(),
+    dateModified: () => page.value?.updatedAt ? new Date(page.value.updatedAt).toISOString() : (page.value?.date ? new Date(page.value.date).toISOString() : new Date().toISOString()),
     author: {
       '@type': 'Person',
       name: 'Jean-Sébastien Peru',
@@ -72,7 +82,8 @@ useSchemaOrg([
       :src="coverImagePath"
       :alt="page.title"
       class="w-full mb-6 object-cover aspect-[5/1]"
-      loading="lazy"
+      loading="eager"
+      fetchpriority="high"
     >
 
     <UContainer>

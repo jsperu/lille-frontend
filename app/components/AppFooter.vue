@@ -7,7 +7,7 @@ const localePath = useLocalePath()
 const navItems = computed<NavigationMenuItem[]>(() => [
   { label: t('nav.home'), to: localePath('/') },
   { label: t('nav.about'), to: localePath('/about') },
-  { label: t('nav.blog'), to: localePath('/blog') }, // TODO: réactiver quand il y aura du contenu
+  { label: t('nav.blog'), to: localePath('/blog') },
   { label: t('nav.contact'), to: localePath('/contact') },
 ])
 
@@ -19,6 +19,9 @@ const currentYear = new Date().getFullYear()
     <template #left>
       <p class="text-sm text-slate-500 dark:text-slate-400">
         © {{ currentYear }} lille-frontend.dev
+        <NuxtLink to="/mentions-legales" class="ml-3 underline underline-offset-2 hover:text-slate-700 dark:hover:text-slate-300">
+          Mentions légales
+        </NuxtLink>
       </p>
     </template>
 

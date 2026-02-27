@@ -1,6 +1,6 @@
 ---
 title: "La (sur)-productivité à l'heure des agents"
-description: "Retour d'expérience au sein d'une équipe hyper-productive"
+description: "L'IA accélère le développement, mais pas les revues de code. Retour de terrain sur la sur-productivité en équipe agile et ses conséquences concrètes."
 tags: ["IA" , "développement", "agilité"]
 date: 2026-02-20
 cover: ./le-monde-apres-nous.webp

@@ -17,6 +17,13 @@ useSeoMeta({
 
 // Schema.org structured data for Person/CV
 useSchemaOrg([
+  defineBreadcrumb({
+    itemListElement: [
+      { name: t('nav.home'), item: '/' },
+      { name: t('nav.about'), item: '/about' },
+      { name: resume.basics?.name || 'Jean-Sébastien Peru', item: '/about/jsperu' },
+    ],
+  }),
   definePerson({
     name: resume.basics?.name || 'Jean-Sébastien Peru',
     jobTitle: resume.basics?.label || 'Développeur Front-End Senior',

@@ -7,10 +7,23 @@ useSeoMeta({
   description: () => t('seo.blog.description'),
   ogTitle: () => t('seo.blog.title'),
   ogDescription: () => t('seo.blog.description'),
-  ogImage: 'https://lille-frontend.dev/og-image.png',
   twitterTitle: () => t('seo.blog.title'),
   twitterDescription: () => t('seo.blog.description'),
 })
+
+defineOgImage({
+  title: t('blog.title'),
+  description: t('blog.description'),
+})
+
+// Schema.org structured data
+useSchemaOrg([
+  defineWebPage({
+    '@type': 'CollectionPage',
+    name: () => t('seo.blog.title'),
+    description: () => t('seo.blog.description'),
+  }),
+])
 
 const { data: articles } = await useAsyncData('blog-list', () => {
   return queryCollection('content')

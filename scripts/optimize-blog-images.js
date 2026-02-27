@@ -13,7 +13,7 @@ import sharp from 'sharp'
 import {
   readFileSync, writeFileSync,
   readdirSync, statSync,
-  existsSync, mkdirSync, copyFileSync,
+  existsSync, mkdirSync, copyFileSync, unlinkSync,
 } from 'node:fs'
 import { join, extname, basename, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -54,6 +54,7 @@ async function processArticle(slug) {
         .toFile(webpSrcPath)
 
       copyFileSync(webpSrcPath, webpPubPath)
+      unlinkSync(srcPath) // Remove source after conversion — keep only .webp
       converted++
 
       // Update frontmatter cover reference in the article markdown

@@ -92,10 +92,18 @@ export default defineNuxtConfig({
 
   schemaOrg: {
     identity: {
-      type: 'Person',
-      name: 'Jean-Sébastien Peru',
+      type: 'LocalBusiness',
+      name: 'lille-frontend.dev — Studio Front-End Créatif',
       url: 'https://lille-frontend.dev',
       logo: 'https://lille-frontend.dev/favicon.svg',
+      email: 'contact@lille-frontend.dev',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Lille',
+        addressRegion: 'Hauts-de-France',
+        addressCountry: 'FR',
+      },
+      areaServed: ['Lille', 'Hauts-de-France', 'France'],
       sameAs: [
         'https://www.linkedin.com/in/jsperu/',
         'https://github.com/jsMusic',
@@ -106,10 +114,7 @@ export default defineNuxtConfig({
 
   ogImage: {
     defaults: {
-      component: 'NuxtSeo',
-      props: {
-        colorMode: 'dark',
-      },
+      component: 'Default',
     },
   },
 

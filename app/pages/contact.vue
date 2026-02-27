@@ -7,13 +7,39 @@ useSeoMeta({
   description: () => t('seo.contact.description'),
   ogTitle: () => t('seo.contact.title'),
   ogDescription: () => t('seo.contact.description'),
-  ogImage: 'https://lille-frontend.dev/og-image.png',
   twitterTitle: () => t('seo.contact.title'),
   twitterDescription: () => t('seo.contact.description'),
 })
+
+defineOgImage({
+  title: `${t('contact.title.line1')} ${t('contact.title.line2')}`,
+  description: t('contact.description'),
+})
+
+const faqItems = computed(() => [
+  { question: t('contact.faq.q1.question'), answer: t('contact.faq.q1.answer') },
+  { question: t('contact.faq.q2.question'), answer: t('contact.faq.q2.answer') },
+  { question: t('contact.faq.q3.question'), answer: t('contact.faq.q3.answer') },
+  { question: t('contact.faq.q4.question'), answer: t('contact.faq.q4.answer') },
+])
+
+// Schema.org structured data
+useSchemaOrg([
+  defineWebPage({
+    '@type': ['ContactPage', 'FAQPage'],
+    name: () => t('seo.contact.title'),
+    description: () => t('seo.contact.description'),
+    mainEntity: () => faqItems.value.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  }),
+])
 </script>
 
 <template>
+  <div>
   <div class="contact-page">
     <!-- Background pattern -->
     <div class="contact-bg" />
@@ -137,6 +163,31 @@ useSeoMeta({
         </a>
       </div>
     </div>
+  </div>
+
+  <!-- FAQ Section -->
+  <section class="section bg-dots-subtle">
+    <div class="container">
+      <div class="faq-content">
+        <h2 class="title-lg text-center mb-12">
+          {{ t('contact.faq.title') }}
+        </h2>
+        <div class="faq-list">
+          <details
+            v-for="item in faqItems"
+            :key="item.question"
+            class="faq-item"
+          >
+            <summary class="faq-question">
+              {{ item.question }}
+              <span class="faq-icon" aria-hidden="true" />
+            </summary>
+            <p class="faq-answer">{{ item.answer }}</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
   </div>
 </template>
 
@@ -365,5 +416,87 @@ useSeoMeta({
     justify-content: space-between;
     min-height: 70vh;
   }
+}
+
+/* -- FAQ Section -- */
+.faq-content {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border, #e5e7eb);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s ease;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question:hover {
+  color: var(--color-primary);
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  position: relative;
+  transition: transform 0.25s ease;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  border-radius: 2px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.faq-icon::before {
+  width: 8px;
+  height: 1.5px;
+}
+
+.faq-icon::after {
+  width: 1.5px;
+  height: 8px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+details[open] .faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
+.faq-answer {
+  padding: 0 0 1.25rem;
+  color: var(--color-muted, #888);
+  line-height: 1.7;
+  font-size: 0.9375rem;
 }
 </style>

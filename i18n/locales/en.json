@@ -32,7 +32,7 @@
       "line1": "Creative Front-End",
       "accent": "Studio"
     },
-    "subtitle": "Design and development of modern, accessible and performant web interfaces.",
+    "subtitle": "Freelance front-end developer based in Lille. Design and development of modern, accessible and performant web interfaces.",
     "tagline_lille": "Lille",
     "tagline_freelance": "Freelance",
     "cta": {
@@ -81,6 +81,29 @@
     "stack": {
       "title": "Mastered Technologies",
       "description": "Modern and proven stack for sustainable and scalable projects."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": {
+        "question": "Do you offer free quotes?",
+        "answer": "Yes, quotes are completely free. Send us an email with your project and we'll get back to you within 48 hours with an initial estimate."
+      },
+      "q2": {
+        "question": "Do you work remotely or on-site?",
+        "answer": "We primarily work remotely, which allows us to work with clients anywhere in France. On-site missions are also possible in the Lille metropolitan area."
+      },
+      "q3": {
+        "question": "What technologies do you master?",
+        "answer": "Our main tools are Vue.js, Nuxt, React, TypeScript, advanced CSS, GSAP for animations, as well as Figma, Shopify and WordPress. We adapt the stack to your context and your teams."
+      },
+      "q4": {
+        "question": "Can you join an existing team?",
+        "answer": "Absolutely. We offer team reinforcement missions in agile mode, integrating directly into your tools (Git, Jira, Slack) and working methodologies."
+      },
+      "q5": {
+        "question": "What type of clients do you work with?",
+        "answer": "We work with startups, SMEs, large companies and digital agencies. We have a particular affinity for creative projects: publishing houses, music labels, creative studios."
+      }
     }
   },
   "about": {
@@ -130,6 +153,25 @@
     }
   },
   "contact": {
+    "faq": {
+      "title": "Before reaching out",
+      "q1": {
+        "question": "What is your response time?",
+        "answer": "We reply to all messages within 48 business hours. For urgent projects, mention it in your email and we'll do our best to respond faster."
+      },
+      "q2": {
+        "question": "What information should I provide for a quote?",
+        "answer": "The more precise your brief, the better our estimate: project type, desired technologies, timeline, approximate budget. A mockup or spec document is welcome but not required."
+      },
+      "q3": {
+        "question": "Are you available for a project starting soon?",
+        "answer": "Our availability varies depending on ongoing projects. Mention your desired start date in your message and we'll confirm our schedule within 48 hours."
+      },
+      "q4": {
+        "question": "Do you work with clients outside France?",
+        "answer": "Yes. We work remotely with clients throughout Europe. We can communicate in both French and English."
+      }
+    },
     "eyebrow": "Let's work together",
     "title": {
       "line1": "Let's talk",
