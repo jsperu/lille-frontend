@@ -6,7 +6,7 @@ date: 2026-02-27
 cover: ./sleaford-mods.webp
 ---
 
-::date-gated{until="2026-02-01"}
+::date-gated{until="2026-03-01"}
 > Note: Dernier jour pour voir ce documentaire sur Arte.tv ! : https://www.arte.tv/fr/videos/075202-000-A/bunch-of-kunst-sleaford-mods-le-plus-furieux-groupe-d-angleterre/
 
 <iframe title="Bunch&#x20;of&#x20;Kunst&#x20;-&#x20;Sleaford&#x20;Mods&#x20;&#x3A;&#x20;le&#x20;plus&#x20;furieux&#x20;groupe&#x20;d&#x27;Angleterre" allowfullscreen="true" style="border:none;width:100%;aspect-ratio:16/9;display:block;background-color:#000000;" src="https://www.arte.tv/embeds/fr/075202-000-A?autoplay=false&mute=0"></iframe>
