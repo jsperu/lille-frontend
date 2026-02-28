@@ -64,6 +64,8 @@ Et là, ce qui faisait le charme de la "formule" Sleaford Mods", le côté cheap
 
 Bon, en fait, ca continue à bien aller pour eux depuis 2017, on ne va pas trop s'inquieter. La recette n'a pas trop évolué, le discours sûrement un peu. Leur quotidien sans aucun doute.
 
-Mais je ressort de la vision de ce documentaire dans le meme état que la première fois. Ultra motivé, plein de force, l'inverse en somme d'un scroll déprimant sur Linkedin ou X...
+Mais je ressort de la vision de ce documentaire dans le meme état que la première fois. Ultra motivé, plein de force, l'inverse en somme d'un scroll déprimant sur les réseaux sociaux. 👇
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/V2zNGy0NFEQ?si=U1lJiGgNsi1j1ux9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 
