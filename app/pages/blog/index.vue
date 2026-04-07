@@ -34,6 +34,7 @@ const { data: articles } = await useAsyncData('blog-list', () => {
 
 const { resolveImagePath } = useBlogImage()
 
+
 const formatDate = (dateStr: string | Date) => {
   if (!dateStr) return ''
   return new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(dateStr))
@@ -60,6 +61,33 @@ const getCoverImagePath = (article: { path: string; cover?: string }) => {
       <p class="mt-4 text-gray-600 dark:text-gray-400">
         {{ t('blog.description') }}
       </p>
+
+      <!-- Encart 3points.app -->
+      <div class="mt-6 rounded-xl border border-primary/30 bg-primary/5 p-5">
+        <div class="flex items-start gap-4">
+          <div class="mt-0.5 text-2xl">✦</div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <UBadge color="primary" variant="soft" size="sm">{{ t('blog.moved.badge') }}</UBadge>
+              <p class="font-semibold text-primary">{{ t('blog.moved.title') }}</p>
+            </div>
+            <i18n-t keypath="blog.moved.body" tag="p" class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+              <template #link>
+                <a href="https://3points.app" target="_blank" rel="noopener" class="font-medium underline underline-offset-2 text-primary hover:text-primary/80">3 points</a>
+              </template>
+            </i18n-t>
+            <a
+              href="https://3points.app/blog"
+              target="_blank"
+              rel="noopener"
+              class="mt-3 inline-flex items-center text-sm font-semibold text-primary hover:text-primary/80 transition-colors"
+            >
+              {{ t('blog.moved.cta') }}
+            </a>
+          </div>
+        </div>
+      </div>
+
       <div class="mt-8 grid gap-6">
         <UCard v-for="article in articles" :key="article.path" class="overflow-hidden">
           <NuxtLink :to="article.path" class="block hover:opacity-90 transition-opacity">

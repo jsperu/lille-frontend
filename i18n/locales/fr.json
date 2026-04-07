@@ -187,7 +187,13 @@
     "title": "Blog",
     "description": "Articles et réflexions sur la tech, et sur la culture.",
     "empty": "Aucun article pour le moment.",
-    "by": "Par"
+    "by": "Par",
+    "moved": {
+      "badge": "Nouveau",
+      "title": "Le blog déménage !",
+      "body": " Nous venons de créer {link} qui travaillera sur du web design ET du web dév. Nous publierons dorénavant nos articles là bas.",
+      "cta": "Lire le blog sur 3points.app →"
+    }
   },
   "footer": {
     "social": {

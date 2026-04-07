@@ -186,7 +186,13 @@
     "title": "Blog",
     "description": "Articles and thoughts on web development.",
     "empty": "No articles yet.",
-    "by": "By"
+    "by": "By",
+    "moved": {
+      "badge": "New",
+      "title": "The blog is moving to 3points.app. ",
+      "body": "We just created {link} which will work on web design AND web development. We will from now on publish our articles there.",
+      "cta": "Read the blog on 3points.app →"
+    }
   },
   "footer": {
     "social": {
