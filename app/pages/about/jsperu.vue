@@ -53,21 +53,39 @@ const handlePrint = () => {
       <!-- Header -->
       <CvHeader v-if="resume.basics" :basics="resume.basics" />
 
-      <!-- Two-column layout -->
-      <div class="cv-layout grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-12 print:grid-cols-[180px_1fr] print:gap-6">
-        <!-- Sidebar -->
-        <aside class="cv-sidebar order-2 lg:order-1 print:order-1">
+      <!-- Single column layout for ATS-optimized CV -->
+      <div class="cv-layout grid grid-cols-1 gap-8 print:grid-cols-1 print:gap-6">
+        <!-- Header -->
+        
+        <!-- Compétences first -->
+        <section class="cv-section">
           <CvSkills v-if="resume.skills?.length" :skills="resume.skills" />
-          <CvLanguages v-if="resume.languages?.length" :languages="resume.languages" />
-          <CvEducation v-if="resume.education?.length" :education="resume.education" />
-          <CvCertificates v-if="resume.certificates?.length" :certificates="resume.certificates" />
-          <CvInterests v-if="resume.interests?.length" :interests="resume.interests" />
-        </aside>
+        </section>
 
-        <!-- Main content -->
-        <main class="cv-main order-1 lg:order-2 print:order-2">
+        <!-- Expériences après compétences -->
+        <main class="cv-main print:order-1">
           <CvExperience v-if="resume.work?.length" :work="resume.work" />
         </main>
+
+        <!-- Formation -->
+        <section class="cv-section">
+          <CvEducation v-if="resume.education?.length" :education="resume.education" />
+        </section>
+
+        <!-- Certifications -->
+        <section class="cv-section">
+          <CvCertificates v-if="resume.certificates?.length" :certificates="resume.certificates" />
+        </section>
+
+        <!-- Langues -->
+        <section class="cv-section">
+          <CvLanguages v-if="resume.languages?.length" :languages="resume.languages" />
+        </section>
+
+        <!-- Intérêts -->
+        <section class="cv-section">
+          <CvInterests v-if="resume.interests?.length" :interests="resume.interests" />
+        </section>
       </div>
 
       <!-- Print button -->

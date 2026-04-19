@@ -261,6 +261,11 @@
   ],
   "skills": [
     {
+      "name": "Design & UX/UI",
+      "level": "Expert",
+      "keywords": ["Figma", "Affinity", "Illustrator", "Design System", "Wireframing", "Prototyping"]
+    },
+    {
       "name": "Front-End",
       "level": "Expert",
       "keywords": ["JavaScript", "TypeScript", "Vue.js", "Nuxt", "React", "Svelte", "HTML5", "CSS3", "SASS"]
