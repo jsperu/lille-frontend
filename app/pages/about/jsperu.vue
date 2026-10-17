@@ -31,7 +31,7 @@ useSchemaOrg([
     email: resume.basics?.email,
     sameAs: [
       'https://www.linkedin.com/in/jsperu/',
-      'https://github.com/jsMusic',
+      'https://github.com/jsperu',
       'https://gitlab.com/jsperu',
     ],
     worksFor: {

@@ -1,12 +1,12 @@
 {
   "basics": {
-    "name": "Jean-Sébastien PERU",
-    "label": "Développeur Front-End",
+    "name": "Jean-Sébastien Peru",
+    "label": "Ingénieur logiciel / Software Engineer — Vue.js · TypeScript · Svelte · Design & Code",
     "image": "",
     "email": "jsperu@ik.me",
     "phone": "06 89 56 44 23",
     "url": "https://lille-frontend.dev",
-    "summary": "Fort d'une expérience de 15 ans dans le développement front-end, je peux contribuer à vos projets de transformation numériques.",
+    "summary": "Ingénieur logiciel et designer UI freelance basé à Lille, avec 15 ans d'expérience, dont une spécialisation en développement front-end, pour des grands comptes : Decathlon, Adeo (Leroy Merlin), Auchan, AXA et Verspieren. Spécialiste Vue.js 3, TypeScript et Svelte, je conçois des Design Systems et des librairies de composants, de la maquette Figma au code testé (Vitest, Playwright, Cypress). Certifié Opquast (qualité web) et Accessiweb (accessibilité), je pratique le développement assisté par IA (Claude Code, GitHub Copilot). Secteurs : retail, e-commerce, banque/assurance, logistique.",
     "location": {
       "city": "Lille",
       "postalCode": "59000",
@@ -23,10 +23,41 @@
         "network": "GitLab",
         "username": "jsperu",
         "url": "https://gitlab.com/jsperu"
+      },
+      {
+        "network": "GitHub",
+        "username": "jsperu",
+        "url": "https://github.com/jsperu"
       }
     ]
   },
   "work": [
+    {
+      "name": "Decathlon",
+      "location": "Lille",
+      "position": "Développeur Front-End (Svelte, TypeScript)",
+      "url": "",
+      "startDate": "2026-06",
+      "summary": "Mission freelance : évolution du module de paiement en ligne OnePay sur les sites et applications du groupe Decathlon, au sein de l'équipe OnePay (modules et plugins de paiement)",
+      "highlights": [
+        "Développement des modules et plugins de paiement en ligne OnePay en Svelte et TypeScript",
+        "Intégration des interfaces utilisateur à partir de prototypes Figma",
+        "Développement assisté par IA (GitHub Copilot)"
+      ]
+    },
+    {
+      "name": "3points",
+      "location": "Lille",
+      "position": "Fondateur & Product Builder",
+      "url": "https://3points.app",
+      "startDate": "2026-03",
+      "summary": "Studio de design, de développement et de stratégie numérique qui conçoit et réalise des produits numériques",
+      "highlights": [
+        "Conception et réalisation de produits numériques de bout en bout : cadrage, exploration, MVP",
+        "Design (identité, UX/UI, Design System) et code (Vue.js, Nuxt, Svelte, tests, accessibilité)",
+        "Intégration de l'IA dans le processus de conception et de développement"
+      ]
+    },
     {
       "name": "Adeo",
       "location": "Ronchin",
@@ -321,7 +352,7 @@
     }
   ],
   "meta": {
-    "version": "1.0.0",
-    "lastModified": "2025-12-26"
+    "version": "1.1.0",
+    "lastModified": "2026-10-17"
   }
 }

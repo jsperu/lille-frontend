@@ -19,6 +19,12 @@ const currentYear = new Date().getFullYear()
     <template #left>
       <p class="text-sm text-slate-500 dark:text-slate-400">
         © {{ currentYear }} lille-frontend.dev
+        <a
+          href="https://3points.app"
+          target="_blank"
+          rel="noopener"
+          class="ml-3 underline underline-offset-2 hover:text-slate-700 dark:hover:text-slate-300"
+        >3points.app</a>
         <NuxtLink to="/mentions-legales" class="ml-3 underline underline-offset-2 hover:text-slate-700 dark:hover:text-slate-300">
           Mentions légales
         </NuxtLink>

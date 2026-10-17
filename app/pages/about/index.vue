@@ -126,6 +126,17 @@ const clients = [
             <p class="body-lg text-muted max-w-2xl">
               {{ t("about.hero.description") }}
             </p>
+
+            <!-- CTA 3points -->
+            <a
+              href="https://3points.app"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline mt-8 inline-flex items-center gap-2"
+            >
+              {{ t("about.hero.cta3points") }}
+              <UIcon name="i-lucide-arrow-up-right" class="w-4 h-4" />
+            </a>
           </div>
 
           <!-- Hero Illustration -->
@@ -177,9 +188,12 @@ const clients = [
               </p>
               <p class="founder-passion">
                 {{ t("about.founder.passionStart") }}
-                <NuxtLink :to="localePath('/blog')" class="founder-link">{{
-                  t("about.founder.passionLink")
-                }}</NuxtLink
+                <a
+                  href="https://3points.app/blog"
+                  target="_blank"
+                  rel="noopener"
+                  class="founder-link"
+                >{{ t("about.founder.passionLink") }}</a
                 >{{ t("about.founder.passionEnd") }}
               </p>
               <p class="founder-hook">

@@ -111,7 +111,8 @@
     "hero": {
       "eyebrow": "Freelance UI · Lille",
       "title": "Conception d'interfaces depuis 2010",
-      "description": "Applications métier, e-commerce, landing pages. Disponible en régie ou à la mission."
+      "description": "Applications métier, e-commerce, landing pages. Disponible en régie ou à la mission.",
+      "cta3points": "Retrouvez-nous sur 3points.app"
     },
     "approach": {
       "title": "Une approche sur-mesure",
