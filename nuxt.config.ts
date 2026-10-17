@@ -106,8 +106,9 @@ export default defineNuxtConfig({
       areaServed: ['Lille', 'Hauts-de-France', 'France'],
       sameAs: [
         'https://www.linkedin.com/in/jsperu/',
-        'https://github.com/jsMusic',
+        'https://github.com/jsperu',
         'https://gitlab.com/jsperu',
+        'https://3points.app',
       ],
     },
   },
