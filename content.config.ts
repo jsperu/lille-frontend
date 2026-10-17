@@ -7,6 +7,8 @@ export default defineContentConfig({
       source: 'blog/**',
       schema: z.object({
         date: z.string().optional(),
+        updatedAt: z.string().optional(),
+        author: z.string().optional(),
         tags: z.array(z.string()).optional(),
         cover: z.string().optional(),
       }),

@@ -66,11 +66,6 @@ const getNetworkIcon = (network: string): string => {
               <UIcon name="i-lucide-phone" class="w-4 h-4" />
               Afficher le téléphone
             </button>
-            <!-- Version print : toujours visible -->
-            <span v-if="!phoneRevealed" class="hidden print:flex items-center gap-1.5">
-              <UIcon name="i-lucide-phone" class="w-4 h-4" />
-              {{ basics.phone }}
-            </span>
           </template>
           <a v-if="basics.email" :href="`mailto:${basics.email}`" class="flex items-center gap-1.5 hover:text-primary transition-colors">
             <UIcon name="i-lucide-mail" class="w-4 h-4" />

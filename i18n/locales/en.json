@@ -18,7 +18,7 @@
     },
     "cv": {
       "title": "Resume Jean-Sébastien Peru | Freelance Front-End Dev Lille France",
-      "description": "Freelance frontend developer Lille. 15 years fullstack experience. Vue.js, Nuxt, TypeScript expert. Auchan, Decathlon, AXA, Leroy Merlin."
+      "description": "Jean-Sébastien Peru, freelance software engineer in Lille, France (Vue.js, TypeScript, Svelte, design & code). 15 years of experience: Decathlon, Leroy Merlin, Auchan, AXA."
     }
   },
   "nav": {
@@ -201,5 +201,17 @@
       "github": "GitHub profile",
       "gitlab": "GitLab profile"
     }
+  },
+  "error": {
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist or has been moved."
+    },
+    "error": {
+      "title": "An error occurred",
+      "description": "An unexpected error occurred. Please try again later."
+    },
+    "backHome": "Back to home",
+    "contact": "Contact us"
   }
 }

@@ -15,6 +15,13 @@ useSeoMeta({
   twitterDescription: () => t('seo.cv.description'),
 })
 
+// Canonical vers 3points.app pour éviter le contenu dupliqué
+useHead({
+  link: [
+    { rel: 'canonical', href: 'https://3points.app/about/jsperu', tagPriority: 'high' },
+  ],
+})
+
 // Schema.org structured data for Person/CV
 useSchemaOrg([
   defineBreadcrumb({
@@ -26,18 +33,16 @@ useSchemaOrg([
   }),
   definePerson({
     name: resume.basics?.name || 'Jean-Sébastien Peru',
-    jobTitle: resume.basics?.label || 'Développeur Front-End Senior',
+    jobTitle: resume.basics?.label || 'Ingénieur logiciel / Software Engineer',
     url: 'https://lille-frontend.dev/about/jsperu',
     email: resume.basics?.email,
     sameAs: [
-      'https://www.linkedin.com/in/jsperu/',
-      'https://github.com/jsperu',
-      'https://gitlab.com/jsperu',
+      'https://3points.app/about/jsperu',
     ],
     worksFor: {
       '@type': 'Organization',
-      name: 'lille-frontend.dev',
-      url: 'https://lille-frontend.dev',
+      name: '3points',
+      url: 'https://3points.app',
     },
   }),
 ])
