@@ -29,7 +29,6 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/fonts',
     '@nuxt/hints',
-    '@nuxt/image',
     '@nuxt/scripts',
     '@nuxt/test-utils',
     '@nuxt/ui',
@@ -44,7 +43,7 @@ export default defineNuxtConfig({
       sqliteConnector: 'native',
     },
   },
-  devtools: { enabled: true },
+  devtools: { enabled: process.env.NODE_ENV !== 'production' },
   ui: {
     theme: {
       colors: ['primary', 'secondary', 'tertiary', 'success', 'warning', 'error', 'info'],
@@ -74,7 +73,8 @@ export default defineNuxtConfig({
 
   // SEO Configuration
   sitemap: {
-    exclude: ['/lab', '/lab/**'],
+    zeroRuntime: true,
+    exclude: ['/lab', '/lab/**', '/en/lab', '/en/lab/**'],
     xslColumns: [
       { label: 'URL', width: '65%' },
       { label: 'Last Modified', select: 'sitemap:lastmod', width: '25%' },
@@ -109,10 +109,50 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/blog/**': { ssr: true },
+    '/**': {
+      headers: {
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'X-Frame-Options': 'DENY',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+      },
+    },
+    // Public pages — SSG prerendered (FR default + EN prefix)
+    '/': { prerender: true },
+    '/about': { prerender: true },
+    '/about/jsperu': { prerender: true },
+    '/contact': { prerender: true },
+    '/mentions-legales': { prerender: true },
+    '/blog': {
+      prerender: true,
+      headers: { 'Cache-Control': 'public, max-age=0, must-revalidate' },
+    },
+    '/blog/*': {
+      prerender: true,
+      headers: { 'Cache-Control': 'public, max-age=0, must-revalidate' },
+    },
+    '/en': { prerender: true },
+    '/en/about': { prerender: true },
+    '/en/about/jsperu': { prerender: true },
+    '/en/contact': { prerender: true },
+    '/en/mentions-legales': { prerender: true },
+    '/en/blog': { prerender: true },
+    // Do not prerender dev-only lab routes or unlocalized /en/blog/* articles
+    '/lab/**': { prerender: false },
+    '/en/lab/**': { prerender: false },
+    '/en/blog/*': { prerender: false },
+    // Static media assets — long-term immutable browser cache
+    '/logos/**': {
+      headers: { 'Cache-Control': 'public, max-age=31536000, immutable' },
+    },
+    '/blog/**': {
+      headers: { 'Cache-Control': 'public, max-age=31536000, immutable' },
+    },
   },
 
   nitro: {
-    preset: 'vercel',
+    prerender: {
+      crawlLinks: true,
+    },
   },
 })
