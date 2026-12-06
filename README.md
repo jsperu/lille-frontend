@@ -75,3 +75,19 @@ bun run preview
 ```
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+
+## CI & Coolify
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on pull requests and pushes to `main`:
+
+```bash
+npm ci
+npx nuxt prepare
+npm run lint
+npm run test
+npm run build
+```
+
+Production on Coolify uses the root `Dockerfile` (`NITRO_PRESET=node-server`, port `3000`). After CI succeeds on `main`, the workflow can call a Coolify deploy webhook.
+
+Required GitHub Actions secrets and Coolify UI steps: [.github/DEPLOY.md](.github/DEPLOY.md).
