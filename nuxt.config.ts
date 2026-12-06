@@ -37,8 +37,8 @@ export default defineNuxtConfig({
     '@nuxtjs/seo',
   ],
 
-  // Content configuration - use native Node.js SQLite connector (Node 22+)
-  // Fixes better-sqlite3 binary compatibility issues on Vercel
+  // Nuxt Content indexes Markdown in SQLite. Use Node 22+ built-in
+  // node:sqlite so we do not need the optional better-sqlite3 native addon.
   content: {
     experimental: {
       sqliteConnector: 'native',
