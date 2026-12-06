@@ -78,4 +78,27 @@ describe('project smoke', () => {
     assert.match(aboutVue, /\.hero-content\s*>\s*\*:not\(h1\)/)
     assert.equal(existsSync(join(root, 'app/composables/useScrollReveal.ts')), true)
   })
+
+  it('removes dev-only /lab pages, middleware, and config workarounds', () => {
+    assert.equal(existsSync(join(root, 'app/pages/lab')), false)
+    assert.equal(existsSync(join(root, 'app/middleware/dev-only.global.ts')), false)
+
+    const config = readFileSync(join(root, 'nuxt.config.ts'), 'utf8')
+    assert.doesNotMatch(config, /['"]\/(?:en\/)?lab(?:\/|\*\*)?['"]/)
+  })
+
+  it('drops unused Fira Code, Space Grotesk, and Space Mono font references', () => {
+    const config = readFileSync(join(root, 'nuxt.config.ts'), 'utf8')
+    const mainCss = readFileSync(join(root, 'app/assets/css/main.css'), 'utf8')
+    const tokensCss = readFileSync(join(root, 'app/assets/css/tokens.css'), 'utf8')
+
+    for (const font of [/Fira Code/i, /Space Grotesk/i, /Space Mono/i]) {
+      assert.doesNotMatch(config, font)
+      assert.doesNotMatch(mainCss, font)
+      assert.doesNotMatch(tokensCss, font)
+    }
+
+    assert.match(config, /Plus Jakarta Sans/)
+    assert.match(config, /Playfair Display/)
+  })
 })

@@ -55,8 +55,6 @@ export default defineNuxtConfig({
       { name: 'Plus Jakarta Sans', provider: 'google', weights: [400, 700], preload: true },
       // Accent - serif élégant pour italiques (1 seul weight nécessaire)
       { name: 'Playfair Display', provider: 'google', weights: [400], styles: ['italic'] },
-      // Mono - code (1 seul weight, non-critique)
-      { name: 'Fira Code', provider: 'google', weights: [400], display: 'optional' },
     ],
   },
   i18n: {
@@ -72,15 +70,10 @@ export default defineNuxtConfig({
   // SEO Configuration
   sitemap: {
     zeroRuntime: true,
-    exclude: ['/lab', '/lab/**', '/en/lab', '/en/lab/**'],
     xslColumns: [
       { label: 'URL', width: '65%' },
       { label: 'Last Modified', select: 'sitemap:lastmod', width: '25%' },
     ],
-  },
-
-  robots: {
-    disallow: ['/lab', '/lab/'],
   },
 
   schemaOrg: {
@@ -135,9 +128,7 @@ export default defineNuxtConfig({
     '/en/contact': { prerender: true },
     '/en/mentions-legales': { prerender: true },
     '/en/blog': { prerender: true },
-    // Do not prerender dev-only lab routes or unlocalized /en/blog/* articles
-    '/lab/**': { prerender: false },
-    '/en/lab/**': { prerender: false },
+    // Do not prerender unlocalized /en/blog/* articles
     '/en/blog/*': { prerender: false },
     // Static media assets — long-term immutable browser cache
     '/logos/**': {

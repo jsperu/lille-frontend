@@ -10,7 +10,7 @@
 @theme {
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
-  --font-mono: 'Fira Code', ui-monospace, monospace;
+  --font-mono: ui-monospace, monospace;
 }
 
 /* ==========================================================================
