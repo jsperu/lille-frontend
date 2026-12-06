@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import * as locales from '@nuxt/ui/locale'
+import { fr, en } from '@nuxt/ui/locale'
 
 const { locale } = useI18n()
+const uiLocale = computed(() => (locale.value === 'en' ? en : fr))
 const route = useRoute()
 const { public: { siteUrl } } = useRuntimeConfig()
 
@@ -20,7 +21,7 @@ useHead(() => ({
 </script>
 
 <template>
-  <UApp :locale="locales[locale as keyof typeof locales]">
+  <UApp :locale="uiLocale">
     <NuxtRouteAnnouncer />
     <AppHeader />
     <UMain>
