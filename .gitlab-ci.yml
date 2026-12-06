@@ -1,7 +1,7 @@
 # GitLab CI pour jsperu.gitlab.io (Nuxt 4)
 # Déploiement géré par Vercel - Ce pipeline valide la qualité du code
 
-image: node:20
+image: node:22
 
 # Cache des dépendances npm
 cache:
