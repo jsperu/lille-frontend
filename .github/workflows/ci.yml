@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, test, and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Prepare Nuxt (ESLint flat config)
+        run: npx nuxt prepare
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm run test
+
+      - name: Build
+        run: npm run build
+        env:
+          # Match Coolify runtime (nuxt.config defaults to vercel for other hosts)
+          NITRO_PRESET: node-server
+
+  deploy:
+    name: Trigger Coolify deploy
+    needs: quality
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Resolve Coolify webhook configuration
+        id: coolify
+        env:
+          COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
+        run: |
+          if [ -z "$COOLIFY_WEBHOOK_URL" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "COOLIFY_WEBHOOK_URL is not set. Skipping deploy trigger."
+            echo "See .github/DEPLOY.md for required GitHub secrets and Coolify setup."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Call Coolify deploy webhook
+        if: steps.coolify.outputs.configured == 'true'
+        env:
+          COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          set -euo pipefail
+          args=(-fsS -X GET)
+          if [ -n "${COOLIFY_TOKEN:-}" ]; then
+            args+=(-H "Authorization: Bearer ${COOLIFY_TOKEN}")
+          fi
+          curl "${args[@]}" "$COOLIFY_WEBHOOK_URL"
+          echo "Coolify deploy webhook triggered."
