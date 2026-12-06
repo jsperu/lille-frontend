@@ -1,11 +1,4 @@
 <script setup lang="ts">
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-if (import.meta.client) {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
 const { t } = useI18n();
 const localePath = useLocalePath();
 
@@ -39,58 +32,11 @@ useSchemaOrg([
   }),
 ]);
 
-// Refs for animations
-const heroContent = ref<HTMLElement | null>(null);
+// Refs for scroll reveal animations
 const journeySection = ref<HTMLElement | null>(null);
 const founderSection = ref<HTMLElement | null>(null);
 
-onMounted(() => {
-  // Hero animation
-  if (heroContent.value) {
-    const children = heroContent.value.children;
-    gsap.fromTo(
-      children,
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: "power3.out" },
-    );
-  }
-
-  // Journey section animation
-  if (journeySection.value) {
-    gsap.fromTo(
-      journeySection.value,
-      { opacity: 0, y: 30 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: journeySection.value,
-          start: "top 80%",
-        },
-      },
-    );
-  }
-
-  // Founder section animation
-  if (founderSection.value) {
-    gsap.fromTo(
-      founderSection.value,
-      { opacity: 0, y: 30 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: founderSection.value,
-          start: "top 80%",
-        },
-      },
-    );
-  }
-});
+useScrollReveal([journeySection, founderSection]);
 
 // Client logos (reused from homepage)
 const clients = [
@@ -111,7 +57,7 @@ const clients = [
     <section class="section bg-dots-subtle">
       <div class="container">
         <div class="hero-grid">
-          <div ref="heroContent" class="hero-content">
+          <div class="hero-content">
             <!-- Eyebrow -->
             <p class="eyebrow mb-6">
               {{ t("about.hero.eyebrow") }}
@@ -259,6 +205,26 @@ const clients = [
 </template>
 
 <style scoped>
+/* Hero - animation CSS (LCP h1 visible immédiatement sans opacity: 0 ni délai) */
+@keyframes about-fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content > *:not(h1) {
+  animation: about-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-content > *:nth-child(1) { animation-delay: 0ms; }
+.hero-content > *:nth-child(3) { animation-delay: 120ms; }
+.hero-content > *:nth-child(4) { animation-delay: 220ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content > *:not(h1) {
+    animation: none;
+  }
+}
+
 /* Eyebrow */
 .eyebrow {
   font-size: 0.875rem;

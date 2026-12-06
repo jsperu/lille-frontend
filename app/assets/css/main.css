@@ -14,6 +14,41 @@
 }
 
 /* ==========================================================================
+   Scroll Reveal Animations (IntersectionObserver progressive enhancement)
+   ========================================================================== */
+
+@keyframes scroll-reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.scroll-reveal.is-visible {
+  animation: scroll-reveal-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .scroll-reveal.is-visible {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
    Print Styles for CV Page
    ========================================================================== */
 

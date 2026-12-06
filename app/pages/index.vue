@@ -78,54 +78,9 @@ useSchemaOrg([
 ]);
 
 // Refs
-const brushLille = ref<HTMLElement | null>(null);
-const brushFreelance = ref<HTMLElement | null>(null);
 const servicesCards = ref<HTMLElement | null>(null);
 
-onMounted(async () => {
-  const { default: gsap } = await import("gsap");
-  const { ScrollTrigger } = await import("gsap/ScrollTrigger");
-  gsap.registerPlugin(ScrollTrigger);
-
-  // Animation brushs uniquement (hero text visible via CSS)
-  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-  if (brushLille.value) {
-    tl.fromTo(
-      brushLille.value,
-      { scaleX: 0 },
-      { scaleX: 1, duration: 0.7, ease: "power2.out" },
-    );
-  }
-  if (brushFreelance.value) {
-    tl.fromTo(
-      brushFreelance.value,
-      { scaleX: 0 },
-      { scaleX: 1, duration: 0.7, ease: "power2.out" },
-      "+=0.2",
-    );
-  }
-
-  // Animation services au scroll
-  if (servicesCards.value) {
-    const cards = servicesCards.value.children;
-    gsap.fromTo(
-      cards,
-      { opacity: 0, y: 40 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        stagger: 0.12,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: servicesCards.value,
-          start: "top 80%",
-        },
-      },
-    );
-  }
-});
+useScrollReveal([servicesCards], { staggerChildren: true, staggerMs: 120 });
 
 const services = computed(() => [
   {
@@ -187,7 +142,6 @@ const technologies = [
           <p class="tagline mb-8">
             <span class="highlight-brush">
               <span
-                ref="brushLille"
                 class="highlight-brush__mark highlight-brush__mark--green"
                 aria-hidden="true"
               />
@@ -196,7 +150,6 @@ const technologies = [
             <span class="tagline__separator">·</span>
             <span class="highlight-brush">
               <span
-                ref="brushFreelance"
                 class="highlight-brush__mark highlight-brush__mark--cyan"
                 aria-hidden="true"
               />
@@ -392,20 +345,28 @@ const technologies = [
 </template>
 
 <style scoped>
-/* Hero - animation CSS (pas de dépendance JS, FCP/LCP non bloqué) */
+/* Hero - animation CSS (LCP h1 visible immédiatement sans opacity: 0 ni délai) */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(30px); }
+  from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.max-w-4xl > * {
-  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+.max-w-4xl > *:not(h1) {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .max-w-4xl > *:nth-child(1) { animation-delay: 0ms; }
-.max-w-4xl > *:nth-child(2) { animation-delay: 150ms; }
-.max-w-4xl > *:nth-child(3) { animation-delay: 280ms; }
-.max-w-4xl > *:nth-child(4) { animation-delay: 400ms; }
+.max-w-4xl > *:nth-child(3) { animation-delay: 120ms; }
+.max-w-4xl > *:nth-child(4) { animation-delay: 220ms; }
+
+@keyframes brush-reveal {
+  from {
+    transform: rotate(var(--brush-rotate, 0deg)) skewX(var(--brush-skew, 0deg)) scaleX(0);
+  }
+  to {
+    transform: rotate(var(--brush-rotate, 0deg)) skewX(var(--brush-skew, 0deg)) scaleX(1);
+  }
+}
 
 /* Tagline */
 .tagline {
@@ -436,10 +397,14 @@ const technologies = [
   transform-origin: left center;
   z-index: -1;
   pointer-events: none;
+  animation: brush-reveal 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 
 /* Variante verte - Lille */
 .highlight-brush__mark--green {
+  --brush-rotate: -1.5deg;
+  --brush-skew: -4deg;
+  animation-delay: 0.05s;
   background: linear-gradient(
     92deg,
     transparent 2%,
@@ -450,12 +415,14 @@ const technologies = [
     rgba(34, 197, 94, 0.35) 92%,
     transparent 98%
   );
-  transform: rotate(-1.5deg) skewX(-4deg);
   border-radius: 3px 2px 4px 2px;
 }
 
 /* Variante cyan - Freelance (plus épais, angle inversé) */
 .highlight-brush__mark--cyan {
+  --brush-rotate: 1.5deg;
+  --brush-skew: 3deg;
+  animation-delay: 0.9s;
   background: linear-gradient(
     88deg,
     transparent 3%,
@@ -466,10 +433,20 @@ const technologies = [
     rgba(6, 182, 212, 0.3) 90%,
     transparent 97%
   );
-  transform: rotate(1.5deg) skewX(3deg);
   border-radius: 4px 2px 3px 4px;
   top: 40%;
   height: 38%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .max-w-4xl > *:not(h1) {
+    animation: none;
+  }
+
+  .highlight-brush__mark {
+    animation: none;
+    transform: rotate(var(--brush-rotate, 0deg)) skewX(var(--brush-skew, 0deg)) scaleX(1);
+  }
 }
 
 /* Mode sombre */
