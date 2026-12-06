@@ -29,8 +29,6 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/fonts',
     '@nuxt/hints',
-    '@nuxt/scripts',
-    '@nuxt/test-utils',
     '@nuxt/ui',
     '@nuxtjs/i18n',
     '@nuxtjs/seo',
