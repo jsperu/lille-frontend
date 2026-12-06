@@ -11,7 +11,7 @@ useSeoMeta({
   twitterDescription: () => t('seo.contact.description'),
 })
 
-defineOgImage({
+defineOgImage('Default', {
   title: `${t('contact.title.line1')} ${t('contact.title.line2')}`,
   description: t('contact.description'),
 })

@@ -10,9 +10,6 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      htmlAttrs: {
-        lang: 'fr',
-      },
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
       ],
@@ -20,8 +17,6 @@ export default defineNuxtConfig({
         { name: 'author', content: 'Jean-Sébastien Peru' },
         { name: 'theme-color', content: '#0D0D0D' },
         // Open Graph
-        { property: 'og:site_name', content: 'lille-frontend.dev' },
-        { property: 'og:type', content: 'website' },
         { property: 'og:locale', content: 'fr_FR' },
         { property: 'og:locale:alternate', content: 'en_US' },
         // Twitter
@@ -110,12 +105,6 @@ export default defineNuxtConfig({
         'https://gitlab.com/jsperu',
         'https://3points.app',
       ],
-    },
-  },
-
-  ogImage: {
-    defaults: {
-      component: 'Default',
     },
   },
 

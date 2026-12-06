@@ -19,7 +19,7 @@ useSeoMeta({
   twitterDescription: () => t("seo.about.description"),
 });
 
-defineOgImage({
+defineOgImage('Default', {
   title: t("about.hero.title"),
   description: t("about.hero.description"),
 });

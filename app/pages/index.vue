@@ -13,7 +13,7 @@ useSeoMeta({
   twitterDescription: () => t("seo.home.description"),
 });
 
-defineOgImage({
+defineOgImage('Default', {
   title: `${t("home.title.line1")} ${t("home.title.accent")}`,
   description: t("home.subtitle"),
 });
