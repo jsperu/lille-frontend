@@ -3,6 +3,16 @@
 
 FROM node:22-bookworm-slim AS deps
 WORKDIR /app
+
+# node-gyp / better-sqlite3 need a compiler toolchain on slim images.
+# Runtime stage stays slim: only .output is copied (native Node SQLite via Nuxt Content).
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends \
+    python3 \
+    make \
+    g++ \
+  && rm -rf /var/lib/apt/lists/*
+
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci --prefer-offline --no-audit
 
