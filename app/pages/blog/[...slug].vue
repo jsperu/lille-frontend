@@ -81,9 +81,12 @@ useSchemaOrg([
       v-if="coverImagePath"
       :src="coverImagePath"
       :alt="page.title"
+      width="1200"
+      height="240"
       class="w-full mb-6 object-cover aspect-[5/1]"
       loading="eager"
       fetchpriority="high"
+      decoding="async"
     >
 
     <UContainer>

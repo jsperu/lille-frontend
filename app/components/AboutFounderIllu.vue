@@ -1,15 +1,19 @@
 <script setup lang="ts">
-// Avatar Founder avec PNG réel sur fond vert
+// Avatar Founder en WebP sur fond vert
 </script>
 
 <template>
   <div class="avatar-container">
     <div class="avatar-blob">
-      <img 
-        src="/avatar-founder.png" 
+      <img
+        src="/avatar-founder.webp"
         alt="Jean-Sébastien Peru"
+        width="240"
+        height="240"
+        loading="lazy"
+        decoding="async"
         class="avatar-image"
-      />
+      >
     </div>
   </div>
 </template>

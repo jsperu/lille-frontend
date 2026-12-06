@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
 /**
- * Optimize all blog images before build.
- * - Converts PNG/JPEG to WebP (max 1600px, quality 82)
- * - Updates `cover` frontmatter references accordingly
- * - Copies all images (WebP, SVG…) to public/blog/
+ * Optimize raster blog images stored in public/blog/<slug>/ before build.
+ * - Single source of truth: public/blog/<slug>/ (never duplicate into content/blog/)
+ * - Converts PNG/JPEG to WebP (max 1600px wide, quality 82) in-place
+ * - Updates matching image references in content/blog/<slug>/*.md
  *
  * Runs automatically via `prebuild` in package.json.
  */
@@ -13,7 +13,7 @@ import sharp from 'sharp'
 import {
   readFileSync, writeFileSync,
   readdirSync, statSync,
-  existsSync, mkdirSync, copyFileSync, unlinkSync,
+  existsSync, unlinkSync,
 } from 'node:fs'
 import { join, extname, basename, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -21,58 +21,46 @@ import { fileURLToPath } from 'node:url'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = join(__dirname, '..')
 const contentBlogDir = join(root, 'content', 'blog')
-const publicBlogDir  = join(root, 'public', 'blog')
+const publicBlogDir = join(root, 'public', 'blog')
 
 const CONVERTIBLE = ['.png', '.jpg', '.jpeg']
-const COPY_AS_IS  = ['.webp', '.svg', '.gif', '.avif']
-const MAX_WIDTH   = 1600
-const QUALITY     = 82
+const MAX_WIDTH = 1600
+const QUALITY = 82
 
 async function processArticle(slug) {
-  const srcDir = join(contentBlogDir, slug)
   const pubDir = join(publicBlogDir, slug)
+  const contentDir = join(contentBlogDir, slug)
+  const files = readdirSync(pubDir)
+  const mdFile = existsSync(contentDir)
+    ? readdirSync(contentDir).find(f => f.endsWith('.md'))
+    : undefined
 
-  if (!existsSync(pubDir)) mkdirSync(pubDir, { recursive: true })
-
-  const files  = readdirSync(srcDir)
-  const mdFile = files.find(f => f.endsWith('.md'))
   let converted = 0
 
   for (const file of files) {
-    const ext      = extname(file).toLowerCase()
-    const srcPath  = join(srcDir, file)
+    const ext = extname(file).toLowerCase()
+    if (!CONVERTIBLE.includes(ext)) continue
 
-    // Convert raster images → WebP
-    if (CONVERTIBLE.includes(ext)) {
-      const webpName    = basename(file, ext) + '.webp'
-      const webpSrcPath = join(srcDir, webpName)
-      const webpPubPath = join(pubDir, webpName)
+    const srcPath = join(pubDir, file)
+    const webpName = basename(file, ext) + '.webp'
+    const webpPath = join(pubDir, webpName)
 
-      await sharp(srcPath)
-        .resize({ width: MAX_WIDTH, withoutEnlargement: true })
-        .webp({ quality: QUALITY })
-        .toFile(webpSrcPath)
+    await sharp(srcPath)
+      .resize({ width: MAX_WIDTH, withoutEnlargement: true })
+      .webp({ quality: QUALITY })
+      .toFile(webpPath)
 
-      copyFileSync(webpSrcPath, webpPubPath)
-      unlinkSync(srcPath) // Remove source after conversion — keep only .webp
-      converted++
+    unlinkSync(srcPath)
+    converted++
 
-      // Update all references to this image in the article markdown
-      if (mdFile) {
-        const mdPath  = join(srcDir, mdFile)
-        const content = readFileSync(mdPath, 'utf-8')
-        const escaped = file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-        // Update frontmatter cover: and inline markdown/HTML references
-        const updated = content
-          .replace(new RegExp(`(cover:\\s*\\.\\/)${escaped}`, 'g'), `$1${webpName}`)
-          .replace(new RegExp(escaped, 'g'), webpName)
-        if (updated !== content) writeFileSync(mdPath, updated, 'utf-8')
-      }
-    }
-
-    // Copy already-optimized formats as-is
-    if (COPY_AS_IS.includes(ext)) {
-      copyFileSync(srcPath, join(pubDir, file))
+    if (mdFile) {
+      const mdPath = join(contentDir, mdFile)
+      const content = readFileSync(mdPath, 'utf-8')
+      const escaped = file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      const updated = content
+        .replace(new RegExp(`(cover:\\s*\\.\\/)${escaped}`, 'g'), `$1${webpName}`)
+        .replace(new RegExp(escaped, 'g'), webpName)
+      if (updated !== content) writeFileSync(mdPath, updated, 'utf-8')
     }
   }
 
@@ -80,14 +68,12 @@ async function processArticle(slug) {
 }
 
 async function main() {
-  if (!existsSync(contentBlogDir)) return
+  if (!existsSync(publicBlogDir)) return
 
-  const articles = readdirSync(contentBlogDir)
-    .filter(item => statSync(join(contentBlogDir, item)).isDirectory())
+  const articles = readdirSync(publicBlogDir)
+    .filter(item => statSync(join(publicBlogDir, item)).isDirectory())
 
   if (articles.length === 0) return
-
-  console.log(`🖼️  Optimizing blog images…`)
 
   let total = 0
   for (const slug of articles) {
@@ -96,10 +82,12 @@ async function main() {
     total += n
   }
 
-  console.log(`✅ Done: ${total} image(s) optimized`)
+  if (total > 0) {
+    console.log(`✅ Optimized ${total} blog image(s) in public/blog/`)
+  }
 }
 
-main().catch(err => {
+main().catch((err) => {
   console.error('❌ Image optimization failed:', err.message)
   process.exit(1)
 })

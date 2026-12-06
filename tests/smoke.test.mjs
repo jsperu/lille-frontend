@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -100,5 +100,99 @@ describe('project smoke', () => {
 
     assert.match(config, /Plus Jakarta Sans/)
     assert.match(config, /Playfair Display/)
+  })
+
+  it('optimizes adeo.svg under 4 KB with clean vector markup', () => {
+    const adeoPath = join(root, 'public/logos/adeo.svg')
+    assert.equal(existsSync(adeoPath), true)
+    const size = statSync(adeoPath).size
+    assert.ok(size < 4096, `public/logos/adeo.svg should be < 4 KB, got ${size} bytes`)
+    const svg = readFileSync(adeoPath, 'utf8')
+    assert.match(svg, /<svg[^>]+viewBox="0 0 122\.2 63"/)
+    assert.doesNotMatch(svg, /<metadata>|ns_sfw/)
+  })
+
+  it('purges unused dead assets in public/ and content/resume/', () => {
+    const removed = [
+      'public/jsperu.PNG',
+      'public/jsperu.jpg',
+      'public/CV_JSPERU.pdf',
+      'public/CV_JSPERU_12_25.pdf',
+      'public/cv_jsperu_12_2025.md',
+      'public/cv_resume_jsperu.json',
+      'public/collab.svg',
+      'public/og-image.svg',
+      'public/README.md',
+      'public/avatar-founder.png',
+      'public/blog/sleaford-mods/sleafod-mods.webp',
+      'public/blog/sleaford-mods/sleaford-mods-intro.webp',
+      'content/resume/CV_JSPERU_12_25.pdf',
+      'content/resume/cv_jsperu_12_2025.md',
+      'content/resume/cv_resume_jsperu.json',
+    ]
+
+    for (const rel of removed) {
+      assert.equal(existsSync(join(root, rel)), false, `${rel} should be removed`)
+    }
+    assert.equal(existsSync(join(root, 'content/resume/jsperu.json')), true)
+    assert.equal(existsSync(join(root, 'public/og-image.png')), true)
+    assert.equal(existsSync(join(root, 'public/favicon.svg')), true)
+  })
+
+  it('keeps blog images only in public/blog/ and removes redundant copy scripts/plugins', () => {
+    const contentBlogDir = join(root, 'content/blog')
+    for (const slug of readdirSync(contentBlogDir)) {
+      const slugDir = join(contentBlogDir, slug)
+      if (!statSync(slugDir).isDirectory()) continue
+      const imageFiles = readdirSync(slugDir).filter(f => /\.(webp|png|jpe?g|gif|svg|avif)$/i.test(f))
+      assert.deepEqual(imageFiles, [], `content/blog/${slug} should not contain duplicated images`)
+    }
+
+    assert.equal(existsSync(join(root, 'server/plugins/copy-blog-images.ts')), false)
+    assert.equal(existsSync(join(root, 'scripts/copy-blog-images.js')), false)
+    assert.equal(existsSync(join(root, 'scripts/optimize-blog-image.js')), false)
+    assert.equal(existsSync(join(root, 'scripts/README.md')), false)
+
+    const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+    assert.equal(pkg.scripts['blog:copy'], undefined)
+    assert.equal(pkg.scripts['blog:image'], undefined)
+  })
+
+  it('resizes oversized blog covers and founder avatar with explicit image attributes', () => {
+    const jccCover = statSync(join(root, 'public/blog/jean-claude-code/cover.webp')).size
+    const indieCover = statSync(join(root, 'public/blog/indie-devs/cover.webp')).size
+    const avatar = statSync(join(root, 'public/avatar-founder.webp')).size
+
+    assert.ok(jccCover < 65 * 1024, `jean-claude-code cover should be < 65 KB, got ${jccCover} bytes`)
+    assert.ok(indieCover < 40 * 1024, `indie-devs cover should be < 40 KB, got ${indieCover} bytes`)
+    assert.ok(avatar < 15 * 1024, `avatar-founder.webp should be < 15 KB, got ${avatar} bytes`)
+
+    const founderVue = readFileSync(join(root, 'app/components/AboutFounderIllu.vue'), 'utf8')
+    assert.match(founderVue, /src="\/avatar-founder\.webp"/)
+    assert.match(founderVue, /width="240"/)
+    assert.match(founderVue, /height="240"/)
+    assert.match(founderVue, /loading="lazy"/)
+
+    const blogIndex = readFileSync(join(root, 'app/pages/blog/index.vue'), 'utf8')
+    assert.match(blogIndex, /width="1200"/)
+    assert.match(blogIndex, /height="300"/)
+    assert.match(blogIndex, /:loading=/)
+
+    const blogSlug = readFileSync(join(root, 'app/pages/blog/[...slug].vue'), 'utf8')
+    assert.match(blogSlug, /width="1200"/)
+    assert.match(blogSlug, /height="240"/)
+    assert.match(blogSlug, /fetchpriority="high"/)
+  })
+
+  it('replaces raw YouTube iframe and expired DateGated block with click-to-load facade', () => {
+    const md = readFileSync(join(root, 'content/blog/sleaford-mods/index.md'), 'utf8')
+    assert.doesNotMatch(md, /<iframe/i)
+    assert.doesNotMatch(md, /::date-gated/)
+    assert.match(md, /::youtube-embed\{id="V2zNGy0NFEQ"/)
+
+    assert.equal(existsSync(join(root, 'app/components/content/DateGated.vue')), false)
+    const facade = readFileSync(join(root, 'app/components/content/YoutubeEmbed.vue'), 'utf8')
+    assert.match(facade, /youtube-nocookie\.com\/embed\//)
+    assert.match(facade, /v-if="isLoaded"/)
   })
 })

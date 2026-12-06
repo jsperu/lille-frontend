@@ -89,13 +89,18 @@ const getCoverImagePath = (article: { path: string; cover?: string }) => {
       </div>
 
       <div class="mt-8 grid gap-6">
-        <UCard v-for="article in articles" :key="article.path" class="overflow-hidden">
+        <UCard v-for="(article, index) in articles" :key="article.path" class="overflow-hidden">
           <NuxtLink :to="article.path" class="block hover:opacity-90 transition-opacity">
             <!-- Image de couverture -->
             <img
               v-if="getCoverImagePath(article)"
               :src="getCoverImagePath(article)"
               :alt="article.title"
+              width="1200"
+              height="300"
+              :loading="index === 0 ? 'eager' : 'lazy'"
+              :fetchpriority="index === 0 ? 'high' : undefined"
+              decoding="async"
               class="w-full object-cover rounded-t-lg aspect-[4/1] max-h-24"
             >
             <div class="p-4">

@@ -9,9 +9,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "lint": "eslint .",
-    "test": "node --test tests/**/*.test.mjs",
-    "blog:image": "node scripts/optimize-blog-image.js",
-    "blog:copy": "node server/plugins/copy-blog-images.ts"
+    "test": "node --test tests/**/*.test.mjs"
   },
   "dependencies": {
     "@nuxt/content": "^3.17.0",
