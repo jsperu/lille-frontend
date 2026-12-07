@@ -5,7 +5,7 @@
 
 <template>
   <div class="illustration-container">
-    <svg viewBox="0 0 200 200" class="illustration-svg">
+    <svg viewBox="0 0 200 200" class="illustration-svg" aria-hidden="true" focusable="false">
       <!-- Ampoule - verre -->
       <path
         d="M100 35

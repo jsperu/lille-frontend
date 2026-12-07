@@ -31,7 +31,7 @@ const currentYear = new Date().getFullYear()
       </p>
     </template>
 
-    <UNavigationMenu :items="navItems" variant="link" />
+    <UNavigationMenu :items="navItems" variant="link" :aria-label="t('nav.footer')" />
 
     <template #right>
       <UButton

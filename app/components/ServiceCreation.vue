@@ -5,7 +5,7 @@
 
 <template>
   <div class="illustration-container">
-    <svg viewBox="0 0 200 200" class="illustration-svg">
+    <svg viewBox="0 0 200 200" class="illustration-svg" aria-hidden="true" focusable="false">
       <!-- Fond blob -->
       <rect x="10" y="10" width="180" height="180" rx="20" fill="#FF7A50" />
       

@@ -39,7 +39,7 @@ watch(() => route.path, () => {
 
         <div class="flex items-center gap-4">
           <div class="hidden md:flex items-center gap-4">
-            <nav class="nav-pill">
+            <nav class="nav-pill" :aria-label="t('nav.main')">
               <NuxtLink
                 v-for="item in navItems"
                 :key="item.to"
@@ -84,7 +84,7 @@ watch(() => route.path, () => {
       class="mobile-menu fixed inset-0 z-40 md:hidden"
       @click.self="menuOpen = false"
     >
-      <nav class="mobile-nav">
+      <nav class="mobile-nav" :aria-label="t('nav.mobile')">
         <NuxtLink
           v-for="item in navItems"
           :key="item.to"
@@ -163,7 +163,7 @@ header {
 
 .nav-link.router-link-active {
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-primary-fg);
 }
 
 .bg-surface {

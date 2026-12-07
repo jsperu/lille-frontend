@@ -307,12 +307,12 @@ const clients = [
 }
 
 .founder-bio {
-  color: var(--color-muted, #888);
+  color: var(--color-text-muted);
   line-height: 1.6;
 }
 
 .founder-passion {
-  color: var(--color-muted, #888);
+  color: var(--color-text-muted);
   line-height: 1.6;
   margin-top: 1rem;
 }
@@ -339,7 +339,7 @@ const clients = [
 }
 
 .founder-network {
-  color: var(--color-muted, #888);
+  color: var(--color-text-muted);
   line-height: 1.6;
   margin-top: 1rem;
 }
@@ -414,17 +414,12 @@ const clients = [
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--color-text, #111);
-  opacity: 0.35;
-  transition: opacity 0.3s ease;
+  color: var(--color-text-muted);
+  transition: color 0.3s ease;
 }
 
 .client-text:hover {
-  opacity: 0.7;
-}
-
-:global(.dark) .client-text {
-  color: var(--color-text, #fff);
+  color: var(--color-text);
 }
 </style>
 

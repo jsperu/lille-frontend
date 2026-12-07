@@ -4,7 +4,7 @@
 
 <template>
   <div class="illustration-container">
-    <svg viewBox="0 0 415 443" class="illustration-svg">
+    <svg viewBox="0 0 415 443" class="illustration-svg" aria-hidden="true" focusable="false">
       <g transform="matrix(1,0,0,1,-1103.686574,-1207.082182)">
         <g transform="matrix(1.004883,0,0,1.004883,804,894)">
           <g>
