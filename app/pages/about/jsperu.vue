@@ -15,10 +15,11 @@ useSeoMeta({
   twitterDescription: () => t('seo.cv.description'),
 })
 
-// Canonical vers 3points.app pour éviter le contenu dupliqué
+// Canonical vers 3points.app pour éviter le contenu dupliqué.
+// Global hreflang is disabled for this route in app.vue (cross-domain conflict).
 useHead({
   link: [
-    { rel: 'canonical', href: 'https://3points.app/about/jsperu', tagPriority: 'high' },
+    { rel: 'canonical', href: 'https://3points.app/about/jsperu', tagPriority: 'critical' },
   ],
 })
 

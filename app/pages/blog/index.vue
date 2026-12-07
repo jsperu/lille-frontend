@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 
 // SEO
 useSeoMeta({
@@ -90,7 +91,7 @@ const getCoverImagePath = (article: { path: string; cover?: string }) => {
 
       <div class="mt-8 grid gap-6">
         <UCard v-for="(article, index) in articles" :key="article.path" class="overflow-hidden">
-          <NuxtLink :to="article.path" class="block hover:opacity-90 transition-opacity">
+          <NuxtLink :to="localePath(article.path)" class="block hover:opacity-90 transition-opacity">
             <!-- Image de couverture -->
             <img
               v-if="getCoverImagePath(article)"

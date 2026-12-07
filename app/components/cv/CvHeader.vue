@@ -71,7 +71,7 @@ const getNetworkIcon = (network: string): string => {
             <UIcon name="i-lucide-mail" class="w-4 h-4" />
             {{ basics.email }}
           </a>
-          <a v-if="basics.url" :href="basics.url" target="_blank" class="flex items-center gap-1.5 hover:text-primary transition-colors">
+          <a v-if="basics.url" :href="basics.url" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-primary transition-colors">
             <UIcon name="i-lucide-globe" class="w-4 h-4" />
             {{ basics.url.replace('https://', '') }}
           </a>
@@ -84,6 +84,7 @@ const getNetworkIcon = (network: string): string => {
             :key="profile.network"
             :href="profile.url"
             target="_blank"
+            rel="noopener noreferrer"
             class="icon-btn"
             :aria-label="profile.network"
           >

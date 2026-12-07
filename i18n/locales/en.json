@@ -199,13 +199,58 @@
       "cta": "Read the blog on 3points.app →"
     }
   },
+  "schema": {
+    "websiteDescription": "Creative front-end studio in Lille, France",
+    "serviceTypes": {
+      "carte": "Frontend web development",
+      "renfort": "Frontend team reinforcement",
+      "conseil": "Frontend consulting and audit"
+    }
+  },
+  "legal": {
+    "title": "Legal notice",
+    "seo": {
+      "title": "Legal notice | lille-frontend.dev",
+      "description": "Legal notice for lille-frontend.dev — publisher, hosting, intellectual property, personal data."
+    },
+    "publisher": {
+      "title": "Site publisher",
+      "nameLabel": "Name:",
+      "statusLabel": "Status:",
+      "siretLabel": "SIRET:",
+      "addressLabel": "Address:",
+      "emailLabel": "Email:"
+    },
+    "director": {
+      "title": "Publication director"
+    },
+    "hosting": {
+      "title": "Hosting",
+      "providerLabel": "Provider:",
+      "provider": "Self-hosted infrastructure (Coolify)",
+      "platformLabel": "Deployment platform:",
+      "platform": "Coolify (Nitro node-server)",
+      "siteLabel": "Website:"
+    },
+    "ip": {
+      "title": "Intellectual property",
+      "body": "All content on this site (text, images, code) is protected by copyright. Any reproduction, even partial, is prohibited without prior authorization."
+    },
+    "privacy": {
+      "title": "Personal data",
+      "body": "This site does not collect personal data through forms. Contact is by email only, with no automated processing. No tracking cookies are used.",
+      "rights": "Under the GDPR, you have the right to access, rectify, and delete your data by contacting {email}."
+    }
+  },
   "footer": {
+    "legal": "Legal notice",
     "social": {
       "linkedin": "LinkedIn profile",
       "github": "GitHub profile",
       "gitlab": "GitLab profile"
     }
   },
+
   "error": {
     "notFound": {
       "title": "Page not found",
