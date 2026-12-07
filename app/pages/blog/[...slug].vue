@@ -1,15 +1,23 @@
 <script setup lang="ts">
 const route = useRoute()
 const { t, locale } = useI18n()
+const { public: { siteUrl } } = useRuntimeConfig()
 
 const formatDate = (dateStr: string | Date) => {
   if (!dateStr) return ''
   return new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(dateStr))
 }
 
-const { data: page } = await useAsyncData('page-' + route.path, () => {
-  return queryCollection('content').path(route.path).first()
+// Content lives under /blog/<slug> only (FR). EN URLs reuse the same articles.
+const contentPath = computed(() => {
+  const stripped = route.path.replace(/^\/en(?=\/|$)/, '') || '/'
+  return stripped.startsWith('/blog') ? stripped : `/blog${stripped === '/' ? '' : stripped}`
 })
+
+const { data: page } = await useAsyncData(
+  () => `blog-page-${contentPath.value}`,
+  () => queryCollection('content').path(contentPath.value).first(),
+)
 
 if (!page.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
@@ -17,7 +25,7 @@ if (!page.value) {
 
 // Extraire le slug de l'article depuis le path
 const articleSlug = computed(() => {
-  const pathParts = route.path.split('/').filter(Boolean)
+  const pathParts = contentPath.value.split('/').filter(Boolean)
   return pathParts[pathParts.length - 1] || ''
 })
 
@@ -35,6 +43,13 @@ const coverImageAbsolute = computed(() =>
     ? getAbsoluteImageUrl(page.value.cover, articleSlug.value)
     : 'https://lille-frontend.dev/og-image.png'
 )
+
+// Canonical always points at the FR article (source of truth; EN is a locale mirror).
+useHead({
+  link: [
+    { rel: 'canonical', href: `${siteUrl}${contentPath.value}`, tagPriority: 'critical' },
+  ],
+})
 
 // SEO dynamique basé sur le contenu de l'article
 useSeoMeta({
@@ -54,9 +69,9 @@ useSeoMeta({
 useSchemaOrg([
   defineBreadcrumb({
     itemListElement: [
-      { name: 'Accueil', item: '/' },
-      { name: 'Blog', item: '/blog' },
-      { name: () => page.value?.title || '', item: () => route.path },
+      { name: () => t('nav.home'), item: '/' },
+      { name: () => t('nav.blog'), item: '/blog' },
+      { name: () => page.value?.title || '', item: () => contentPath.value },
     ],
   }),
   defineArticle({

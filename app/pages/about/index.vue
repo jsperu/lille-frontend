@@ -274,7 +274,7 @@ const clients = [
 }
 
 .hero-content {
-  max-width: 3xl;
+  max-width: 48rem;
 }
 
 .hero-illustration {

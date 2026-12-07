@@ -25,8 +25,8 @@ const currentYear = new Date().getFullYear()
           rel="noopener"
           class="ml-3 underline underline-offset-2 hover:text-slate-700 dark:hover:text-slate-300"
         >3points.app</a>
-        <NuxtLink to="/mentions-legales" class="ml-3 underline underline-offset-2 hover:text-slate-700 dark:hover:text-slate-300">
-          Mentions légales
+        <NuxtLink :to="localePath('/mentions-legales')" class="ml-3 underline underline-offset-2 hover:text-slate-700 dark:hover:text-slate-300">
+          {{ t('footer.legal') }}
         </NuxtLink>
       </p>
     </template>

@@ -27,32 +27,27 @@ const faqItems = computed(() => [
   { question: t('home.faq.q5.question'), answer: t('home.faq.q5.answer') },
 ])
 
-// Schema.org structured data
+// Schema.org structured data (single call — site, page/FAQ, services)
 useSchemaOrg([
   defineWebSite({
-    name: "lille-frontend.dev",
-    description: "Studio front-end créatif à Lille",
+    name: 'lille-frontend.dev',
+    description: () => t('schema.websiteDescription'),
   }),
   defineWebPage({
     '@type': ['WebPage', 'FAQPage'],
-    name: "Accueil",
-    description:
-      "Studio front-end freelance à Lille. Développement d'interfaces web modernes, accessibles et performantes.",
+    name: () => t('nav.home'),
+    description: () => t('seo.home.description'),
     mainEntity: () => faqItems.value.map(item => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
   }),
-]);
-
-// Schema.org - Services
-useSchemaOrg([
   {
     '@type': 'Service',
     name: () => t('home.services.carte.title'),
     description: () => t('home.services.carte.description'),
-    serviceType: 'Développement web frontend',
+    serviceType: () => t('schema.serviceTypes.carte'),
     provider: { '@type': 'LocalBusiness', name: 'lille-frontend.dev', url: 'https://lille-frontend.dev' },
     areaServed: ['Lille', 'Hauts-de-France', 'France'],
     url: 'https://lille-frontend.dev/#service-creation',
@@ -61,7 +56,7 @@ useSchemaOrg([
     '@type': 'Service',
     name: () => t('home.services.renfort.title'),
     description: () => t('home.services.renfort.description'),
-    serviceType: 'Renfort équipe frontend',
+    serviceType: () => t('schema.serviceTypes.renfort'),
     provider: { '@type': 'LocalBusiness', name: 'lille-frontend.dev', url: 'https://lille-frontend.dev' },
     areaServed: ['Lille', 'Hauts-de-France', 'France'],
     url: 'https://lille-frontend.dev/#service-renfort',
@@ -70,7 +65,7 @@ useSchemaOrg([
     '@type': 'Service',
     name: () => t('home.services.conseil.title'),
     description: () => t('home.services.conseil.description'),
-    serviceType: 'Conseil et audit frontend',
+    serviceType: () => t('schema.serviceTypes.conseil'),
     provider: { '@type': 'LocalBusiness', name: 'lille-frontend.dev', url: 'https://lille-frontend.dev' },
     areaServed: ['Lille', 'Hauts-de-France', 'France'],
     url: 'https://lille-frontend.dev/#service-conseil',

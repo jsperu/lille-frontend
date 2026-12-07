@@ -200,13 +200,58 @@
       "cta": "Lire le blog sur 3points.app →"
     }
   },
+  "schema": {
+    "websiteDescription": "Studio front-end créatif à Lille",
+    "serviceTypes": {
+      "carte": "Développement web frontend",
+      "renfort": "Renfort équipe frontend",
+      "conseil": "Conseil et audit frontend"
+    }
+  },
+  "legal": {
+    "title": "Mentions légales",
+    "seo": {
+      "title": "Mentions légales | lille-frontend.dev",
+      "description": "Mentions légales du site lille-frontend.dev — éditeur, hébergement, propriété intellectuelle, données personnelles."
+    },
+    "publisher": {
+      "title": "Éditeur du site",
+      "nameLabel": "Nom :",
+      "statusLabel": "Statut :",
+      "siretLabel": "SIRET :",
+      "addressLabel": "Adresse :",
+      "emailLabel": "Email :"
+    },
+    "director": {
+      "title": "Directeur de la publication"
+    },
+    "hosting": {
+      "title": "Hébergement",
+      "providerLabel": "Prestataire :",
+      "provider": "Infrastructure auto-hébergée (Coolify)",
+      "platformLabel": "Plateforme de déploiement :",
+      "platform": "Coolify (Nitro node-server)",
+      "siteLabel": "Site :"
+    },
+    "ip": {
+      "title": "Propriété intellectuelle",
+      "body": "L'ensemble du contenu de ce site (textes, images, code) est protégé par le droit d'auteur. Toute reproduction, même partielle, est interdite sans autorisation préalable."
+    },
+    "privacy": {
+      "title": "Données personnelles",
+      "body": "Ce site ne collecte aucune donnée personnelle via formulaire. Les prises de contact s'effectuent par email, sans traitement automatisé. Aucun cookie de traçage n'est utilisé.",
+      "rights": "Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données en contactant {email}."
+    }
+  },
   "footer": {
+    "legal": "Mentions légales",
     "social": {
       "linkedin": "Profil LinkedIn",
       "github": "Profil GitHub",
       "gitlab": "Profil GitLab"
     }
   },
+
   "error": {
     "notFound": {
       "title": "Page introuvable",

@@ -128,8 +128,11 @@ export default defineNuxtConfig({
     '/en/contact': { prerender: true },
     '/en/mentions-legales': { prerender: true },
     '/en/blog': { prerender: true },
-    // Do not prerender unlocalized /en/blog/* articles
-    '/en/blog/*': { prerender: false },
+    // EN blog articles mirror FR content (canonical stays on /blog/*)
+    '/en/blog/*': {
+      prerender: true,
+      headers: { 'Cache-Control': 'public, max-age=0, must-revalidate' },
+    },
     // Static media assets — long-term immutable browser cache
     '/logos/**': {
       headers: { 'Cache-Control': 'public, max-age=31536000, immutable' },

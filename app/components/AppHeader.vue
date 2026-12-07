@@ -7,10 +7,14 @@ const route = useRoute()
 const menuOpen = ref(false)
 const scrolled = ref(false)
 
+const onScroll = () => { scrolled.value = window.scrollY > 20 }
+
 onMounted(() => {
-  const onScroll = () => { scrolled.value = window.scrollY > 20 }
   window.addEventListener('scroll', onScroll, { passive: true })
-  onUnmounted(() => window.removeEventListener('scroll', onScroll))
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
 })
 
 const navItems = computed(() => [
@@ -50,16 +54,21 @@ watch(() => route.path, () => {
               </NuxtLink>
             </nav>
             <LanguageSwitcher />
-            <button
-              class="icon-btn bg-surface"
-              :aria-label="colorMode.value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
-              @click="toggleColorMode"
-            >
-              <UIcon
-                :name="colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon'"
-                class="w-5 h-5"
-              />
-            </button>
+            <ClientOnly>
+              <button
+                class="icon-btn bg-surface"
+                :aria-label="colorMode.value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+                @click="toggleColorMode"
+              >
+                <UIcon
+                  :name="colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon'"
+                  class="w-5 h-5"
+                />
+              </button>
+              <template #fallback>
+                <span class="icon-btn bg-surface" aria-hidden="true" />
+              </template>
+            </ClientOnly>
           </div>
 
           <button
@@ -96,16 +105,21 @@ watch(() => route.path, () => {
 
         <div class="mobile-nav-controls">
           <LanguageSwitcher />
-          <button
-            class="icon-btn bg-surface"
-            :aria-label="colorMode.value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
-            @click="toggleColorMode"
-          >
-            <UIcon
-              :name="colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon'"
-              class="w-5 h-5"
-            />
-          </button>
+          <ClientOnly>
+            <button
+              class="icon-btn bg-surface"
+              :aria-label="colorMode.value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+              @click="toggleColorMode"
+            >
+              <UIcon
+                :name="colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon'"
+                class="w-5 h-5"
+              />
+            </button>
+            <template #fallback>
+              <span class="icon-btn bg-surface" aria-hidden="true" />
+            </template>
+          </ClientOnly>
         </div>
       </nav>
     </div>
