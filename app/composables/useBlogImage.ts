@@ -1,6 +1,6 @@
 /**
- * Composable pour gérer les images de blog co-localisées avec le contenu
- * Les images sont automatiquement copiées de /content/blog vers /public/blog via le plugin server
+ * Composable pour résoudre les URLs des images d'articles de blog
+ * Source unique de vérité : /public/blog/<slug>/
  */
 export const useBlogImage = () => {
   const config = useRuntimeConfig()

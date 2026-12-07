@@ -99,12 +99,12 @@ const services = computed(() => [
 
 // Logos clients - SVG locaux ou texte fallback
 const clients = [
-  { name: "Auchan", logo: "/logos/auchan.svg" },
-  { name: "Decathlon", logo: "/logos/decathlon.svg" },
-  { name: "Leroy Merlin", logo: "/logos/leroymerlin.svg" },
-  { name: "AXA", logo: "/logos/axa.svg" },
-  { name: "Accenture", logo: "/logos/accenture.svg" },
-  { name: "Adeo", logo: "/logos/adeo.svg" },
+  { name: "Auchan", logo: "/logos/auchan.svg", width: 28, height: 28 },
+  { name: "Decathlon", logo: "/logos/decathlon.svg", width: 96, height: 19 },
+  { name: "Leroy Merlin", logo: "/logos/leroymerlin.svg", width: 28, height: 28 },
+  { name: "AXA", logo: "/logos/axa.svg", width: 28, height: 28 },
+  { name: "Accenture", logo: "/logos/accenture.svg", width: 28, height: 28 },
+  { name: "Adeo", logo: "/logos/adeo.svg", width: 54, height: 28 },
   { name: "SQLI", logo: null },
   { name: "Verspieren", logo: null },
 ];
@@ -257,6 +257,10 @@ const technologies = [
                   v-if="client.logo"
                   :src="client.logo"
                   :alt="client.name"
+                  :width="client.width"
+                  :height="client.height"
+                  loading="lazy"
+                  decoding="async"
                   class="client-img"
                 >
                 <span v-else class="client-text">{{ client.name }}</span>

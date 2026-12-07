@@ -6,12 +6,6 @@ date: 2026-02-27
 cover: ./sleaford-mods.webp
 ---
 
-::date-gated{until="2026-03-01"}
-> Note: Dernier jour pour voir ce documentaire sur Arte.tv ! : https://www.arte.tv/fr/videos/075202-000-A/bunch-of-kunst-sleaford-mods-le-plus-furieux-groupe-d-angleterre/
-
-<iframe title="Bunch&#x20;of&#x20;Kunst&#x20;-&#x20;Sleaford&#x20;Mods&#x20;&#x3A;&#x20;le&#x20;plus&#x20;furieux&#x20;groupe&#x20;d&#x27;Angleterre" allowfullscreen="true" style="border:none;width:100%;aspect-ratio:16/9;display:block;background-color:#000000;" src="https://www.arte.tv/embeds/fr/075202-000-A?autoplay=false&mute=0"></iframe>
-::
-
 Vous allez dire que j'abuse si je vois des lecons professionnelles et du developpement personnel dans Sleaford Mods. Et vous aurez certainement un peu raison. 
 
 Je suis retomnbé sur ce documentaire en trainant sur l'appli arte et c'etait la deuxième fois que je voyais ce film. Je me souviens  à l'époque (2017 ?), ça passait en direct après un épisode de  Tracks (ah les vendredi soir à zoner sur Arte jusqu'à 2h du mat'... larme à l'oeil).
@@ -66,6 +60,7 @@ Bon, en fait, ca continue à bien aller pour eux depuis 2017, on ne va pas trop 
 
 Mais je ressort de la vision de ce documentaire dans le meme état que la première fois. Ultra motivé, plein de force, l'inverse en somme d'un scroll déprimant sur les réseaux sociaux. 👇
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/V2zNGy0NFEQ?si=U1lJiGgNsi1j1ux9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+::youtube-embed{id="V2zNGy0NFEQ" title="Sleaford Mods — Bunch of Kunst" poster="/blog/sleaford-mods/sleaford-mods-live.webp"}
+::
 
 
