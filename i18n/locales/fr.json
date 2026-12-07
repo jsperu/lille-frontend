@@ -25,7 +25,11 @@
     "home": "Accueil",
     "about": "À propos",
     "contact": "Contact",
-    "blog": "Blog"
+    "blog": "Blog",
+    "main": "Navigation principale",
+    "mobile": "Navigation mobile",
+    "footer": "Navigation pied de page",
+    "switchLocale": "Passer en {locale}"
   },
   "home": {
     "title": {

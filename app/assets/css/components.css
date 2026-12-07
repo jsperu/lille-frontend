@@ -29,7 +29,7 @@
 /* Primary - Orange filled */
 .btn-primary {
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-primary-fg);
 }
 
 .btn-primary:hover {
@@ -135,7 +135,7 @@
 
 .nav-pill a.active {
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-primary-fg);
 }
 
 /* -------------------------------------------------------------------------
@@ -156,7 +156,7 @@
 
 .badge-primary {
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-primary-fg);
   border-color: var(--color-primary);
 }
 

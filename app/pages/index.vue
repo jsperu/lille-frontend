@@ -337,9 +337,10 @@ const technologies = [
               v-for="tech in technologies"
               :key="tech.name"
               class="tech-item"
-              :title="tech.name"
+              role="img"
+              :aria-label="tech.name"
             >
-              <UIcon :name="tech.icon" class="tech-icon" />
+              <UIcon :name="tech.icon" class="tech-icon" aria-hidden="true" />
             </div>
           </div>
         </div>
@@ -492,7 +493,7 @@ const technologies = [
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-muted, #888);
+  color: var(--color-text-muted);
   margin-bottom: 1.5rem;
 }
 
@@ -537,17 +538,12 @@ const technologies = [
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--color-text, #111);
-  opacity: 0.35;
-  transition: opacity 0.3s ease;
+  color: var(--color-text-muted);
+  transition: color 0.3s ease;
 }
 
 .client-text:hover {
-  opacity: 0.7;
-}
-
-:global(.dark) .client-text {
-  color: var(--color-text, #fff);
+  color: var(--color-text);
 }
 
 /* -- Values Section -- */
@@ -589,7 +585,7 @@ const technologies = [
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
-  background: rgba(var(--color-primary-rgb, 6, 182, 212), 0.1);
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
   margin-bottom: 1rem;
 }
 
@@ -607,7 +603,7 @@ const technologies = [
 
 .value-description {
   font-size: 0.875rem;
-  color: var(--color-muted, #888);
+  color: var(--color-text-muted);
   line-height: 1.6;
 }
 
@@ -689,7 +685,7 @@ details[open] .faq-icon::after {
 
 .faq-answer {
   padding: 0 0 1.25rem;
-  color: var(--color-muted, #888);
+  color: var(--color-text-muted);
   line-height: 1.7;
   font-size: 0.9375rem;
 }
@@ -706,7 +702,7 @@ details[open] .faq-icon::after {
 }
 
 .stack-description {
-  color: var(--color-muted, #888);
+  color: var(--color-text-muted);
   margin-bottom: 3rem;
 }
 

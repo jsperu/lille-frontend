@@ -10,8 +10,13 @@
   --color-surface: #FFFFFF;
   --color-text: #1A1A1A;
   --color-text-muted: #6B6B6B;
-  --color-primary: #FF6B3D;
-  --color-primary-hover: #E55A2D;
+  /* Alias kept for any lingering references; prefer --color-text-muted */
+  --color-muted: var(--color-text-muted);
+  /* #C84317: white text 4.92:1 (AA+), on #F5F5F3 4.50:1 (AA) */
+  --color-primary: #C84317;
+  --color-primary-hover: #A83410;
+  --color-primary-fg: #FFFFFF;
+  --color-primary-rgb: 200, 67, 23;
   --color-secondary: #1D8348;
   --color-secondary-hover: #166638;
   --color-border: #E5E5E3;
@@ -84,8 +89,12 @@
   --color-surface: #1A1A1A;
   --color-text: #F5F5F3;
   --color-text-muted: #999999;
+  --color-muted: var(--color-text-muted);
+  /* Keep vivid orange; use dark foreground for AA/AAA on primary surfaces */
   --color-primary: #FF7A50;
   --color-primary-hover: #FF8B66;
+  --color-primary-fg: #1A1A1A;
+  --color-primary-rgb: 255, 122, 80;
   --color-secondary: #7DCEA0;
   --color-secondary-hover: #A9DFBF;
   --color-border: #333333;

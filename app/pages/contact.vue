@@ -45,7 +45,7 @@ useSchemaOrg([
     <div class="contact-bg" />
 
     <!-- Decorative envelope illustration - hand-drawn style -->
-    <svg class="deco-illustration" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="deco-illustration" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       <!-- Enveloppe - contour principal (légèrement irrégulier) -->
       <path
         d="M45 65c-2 1-5 4-5 8l1 152c0 6 4 11 10 12l298 2c7 0 12-5 12-11l-1-155c0-5-3-9-7-10l-151-1-157 3z"
@@ -149,7 +149,7 @@ useSchemaOrg([
           class="contact-cta"
         >
           <span>{{ t('contact.cta') }}</span>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M5 12h14M12 5l7 7-7 7"/>
           </svg>
         </a>
@@ -343,7 +343,7 @@ useSchemaOrg([
   font-family: var(--font-display);
   font-size: var(--text-body-lg);
   font-weight: 700;
-  color: white;
+  color: var(--color-primary-fg);
   background: var(--color-primary);
   padding: 1.25rem 2.5rem;
   border-radius: var(--radius-full);
@@ -354,7 +354,7 @@ useSchemaOrg([
 .contact-cta:hover {
   background: var(--color-primary-hover);
   transform: translateY(-3px);
-  box-shadow: 0 10px 30px rgba(255, 107, 61, 0.3);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--color-primary) 30%, transparent);
 }
 
 .contact-cta svg {
@@ -495,8 +495,30 @@ details[open] .faq-icon::after {
 
 .faq-answer {
   padding: 0 0 1.25rem;
-  color: var(--color-muted, #888);
+  color: var(--color-text-muted);
   line-height: 1.7;
   font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-body,
+  .envelope-flap,
+  .envelope-line1,
+  .envelope-line2,
+  .seal-outer,
+  .seal-inner,
+  .seal-star {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+
+  .contact-cta:hover {
+    transform: none;
+  }
+
+  .contact-cta:hover svg {
+    transform: none;
+  }
 }
 </style>

@@ -5,7 +5,7 @@
 
 <template>
   <div class="illustration-container">
-    <svg viewBox="0 0 400 400" class="illustration-svg">
+    <svg viewBox="0 0 400 400" class="illustration-svg" aria-hidden="true" focusable="false">
       <!-- Fond -->
 
       <!-- Grand écran central -->
